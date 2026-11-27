@@ -47,6 +47,7 @@ type Tab = 'nudges' | 'faq';
 export const RoutineCoachWidget: React.FC = () => {
   const { language, t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
+  const [isHiddenByOther, setIsHiddenByOther] = useState(false);
   const [activeTab, setActiveTab] = useState<Tab>('nudges');
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [loading, setLoading] = useState(false);
@@ -55,6 +56,23 @@ export const RoutineCoachWidget: React.FC = () => {
   const [nudges, setNudges] = useState<UVNudge[]>([]);
   const [todayTip, setTodayTip] = useState('');
   const [hasUnread, setHasUnread] = useState(true);
+
+  // Synchronize with AI Chat widget to prevent mobile overlay collisions
+  useEffect(() => {
+    const handler = (e: any) => {
+      if (e.detail?.widget === 'chat') {
+        setIsHiddenByOther(!!e.detail.open);
+      }
+    };
+    window.addEventListener('dermalytics:widget-toggle', handler);
+    return () => window.removeEventListener('dermalytics:widget-toggle', handler);
+  }, []);
+
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent('dermalytics:widget-toggle', {
+      detail: { widget: 'coach', open: isOpen }
+    }));
+  }, [isOpen]);
 
   const loadWeather = useCallback(async () => {
     setLoading(true);
@@ -83,17 +101,21 @@ export const RoutineCoachWidget: React.FC = () => {
   }, [loadWeather]);
 
   return (
-    <div className="fixed bottom-6 left-6 z-50 print:hidden font-sans">
+    <div className={`fixed z-50 print:hidden font-sans transition-all duration-300 ${
+      isOpen 
+        ? 'inset-x-3 bottom-3 sm:inset-x-auto sm:bottom-6 sm:left-6 flex justify-start' 
+        : 'bottom-6 left-6'
+    } ${isHiddenByOther && !isOpen ? 'hidden sm:block' : ''}`}>
       
       {/* Trigger Button */}
       {!isOpen && (
         <button
           onClick={() => { setIsOpen(true); setHasUnread(false); }}
-          className="group flex items-center space-x-3 bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-white px-5 py-4 rounded-full shadow-2xl hover:shadow-orange-500/40 hover:scale-105 transition-all duration-300 border-2 border-white/30"
+          className="group flex items-center space-x-3 bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-white px-4 py-3.5 sm:px-5 sm:py-4 rounded-full shadow-2xl hover:shadow-orange-500/40 hover:scale-105 transition-all duration-300 border-2 border-white/30 backdrop-blur-md"
           title="Open Daily Routine Coach"
         >
           <div className="relative">
-            <Sun className="w-7 h-7" />
+            <Sun className="w-6 h-6 sm:w-7 sm:h-7" />
             {hasUnread && (
               <span className="absolute -top-1 -right-1 w-3 h-3 bg-emerald-400 border-2 border-white rounded-full animate-ping" />
             )}
@@ -111,7 +133,7 @@ export const RoutineCoachWidget: React.FC = () => {
 
       {/* Coach Panel */}
       {isOpen && (
-        <div className="w-[94vw] sm:w-[420px] bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[88vh] text-base">
+        <div className="w-full sm:w-[420px] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[85vh] sm:max-h-[88vh] text-base backdrop-blur-xl">
           
           {/* Header */}
           <div className="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white px-6 py-5">
@@ -175,13 +197,13 @@ export const RoutineCoachWidget: React.FC = () => {
           </div>
 
           {/* Tabs */}
-          <div className="flex border-b border-slate-200 bg-slate-50">
+          <div className="flex border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60">
             <button
               onClick={() => setActiveTab('nudges')}
               className={`flex-1 flex items-center justify-center space-x-2 py-3 text-sm font-extrabold transition-all ${
                 activeTab === 'nudges'
-                  ? 'text-orange-600 border-b-2 border-orange-500 bg-white'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'text-orange-600 dark:text-orange-400 border-b-2 border-orange-500 bg-white dark:bg-slate-900'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               } ${language === 'ur' ? 'font-urdu' : ''}`}
             >
               <Bell className="w-4 h-4" />
@@ -191,8 +213,8 @@ export const RoutineCoachWidget: React.FC = () => {
               onClick={() => setActiveTab('faq')}
               className={`flex-1 flex items-center justify-center space-x-2 py-3 text-sm font-extrabold transition-all ${
                 activeTab === 'faq'
-                  ? 'text-sky-600 border-b-2 border-sky-500 bg-white'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'text-sky-600 dark:text-sky-400 border-b-2 border-sky-500 bg-white dark:bg-slate-900'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               } ${language === 'ur' ? 'font-urdu' : ''}`}
             >
               <HelpCircle className="w-4 h-4" />
@@ -201,7 +223,7 @@ export const RoutineCoachWidget: React.FC = () => {
           </div>
 
           {/* Content */}
-          <div className="flex-1 overflow-y-auto">
+          <div className="flex-1 overflow-y-auto bg-white dark:bg-slate-900">
 
             {/* NUDGES TAB */}
             {activeTab === 'nudges' && (

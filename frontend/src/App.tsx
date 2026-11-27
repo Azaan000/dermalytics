@@ -14,6 +14,8 @@ import { DoctorPortal } from './components/doctors/DoctorPortal';
 import { AuthModal } from './components/auth/AuthModal';
 import { AiChatWidget } from './components/chat/AiChatWidget';
 import { RoutineCoachWidget } from './components/coach/RoutineCoachWidget';
+import { ScanCalendarModal } from './components/calendar/ScanCalendarModal';
+import { DoctorReviewModal } from './components/doctors/DoctorReviewModal';
 import { Assessment } from './types/assessment';
 import { SAMPLE_CASES } from './utils/sampleData';
 import { useAuth } from './context/AuthContext';
@@ -23,6 +25,9 @@ export function App() {
   const [currentTab, setCurrentTab] = useState<string>('landing');
   const [activeAssessment, setActiveAssessment] = useState<any | null>(null);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState<boolean>(false);
+  const [isCalendarOpen, setIsCalendarOpen] = useState<boolean>(false);
+  const [isDoctorReviewOpen, setIsDoctorReviewOpen] = useState<boolean>(false);
+  const [reviewAssessment, setReviewAssessment] = useState<any | null>(null);
   const [history, setHistory] = useState<Assessment[]>([]);
 
   const { isAuthenticated, user } = useAuth();
@@ -130,7 +135,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans relative">
+    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans relative transition-colors duration-200">
       
       {/* Navigation Header */}
       <Header
@@ -140,6 +145,7 @@ export function App() {
           setCurrentTab(tab);
         }}
         onOpenAuth={() => setIsAuthModalOpen(true)}
+        onOpenCalendar={() => setIsCalendarOpen(true)}
       />
 
       {/* Main Content Area */}
@@ -170,6 +176,7 @@ export function App() {
                 onNavigate={(tab) => setCurrentTab(tab)}
                 recentAssessments={history}
                 onSelectAssessment={handleSelectAssessment}
+                onOpenCalendar={() => setIsCalendarOpen(true)}
               />
             )}
 
@@ -230,6 +237,35 @@ export function App() {
 
       {/* Floating Daily Routine Coach Widget (bottom-left) */}
       <RoutineCoachWidget />
+
+      {/* Scan Timeline Calendar Modal */}
+      <ScanCalendarModal
+        isOpen={isCalendarOpen}
+        onClose={() => setIsCalendarOpen(false)}
+        assessments={history}
+        onSelectAssessment={(a) => {
+          setIsCalendarOpen(false);
+          handleSelectAssessment(a);
+        }}
+        onRequestReview={(a) => {
+          setReviewAssessment(a);
+          setIsDoctorReviewOpen(true);
+        }}
+      />
+
+      {/* Doctor Review Request Modal */}
+      {isDoctorReviewOpen && reviewAssessment && (
+        <DoctorReviewModal
+          assessment={reviewAssessment}
+          onClose={() => {
+            setIsDoctorReviewOpen(false);
+            setReviewAssessment(null);
+          }}
+          onSuccess={() => {
+            // refresh history if needed
+          }}
+        />
+      )}
 
       {/* Authentication Modal */}
       <AuthModal

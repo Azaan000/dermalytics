@@ -190,11 +190,11 @@ export const DoctorReviewCard: React.FC<DoctorReviewCardProps> = ({
 
           <button
             onClick={() => setShowModal(true)}
-            className="px-6 py-3.5 bg-white text-sky-900 hover:bg-sky-50 rounded-2xl text-xs sm:text-sm font-black shadow-lg transition-all flex items-center space-x-2 flex-shrink-0 hover:scale-105 active:scale-95"
+            className="px-6 py-3.5 bg-gradient-to-r from-amber-400 via-amber-300 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 rounded-2xl text-xs sm:text-sm font-black shadow-[0_0_20px_rgba(251,191,36,0.45)] hover:shadow-[0_0_30px_rgba(251,191,36,0.7)] transition-all flex items-center space-x-2 flex-shrink-0 hover:scale-105 active:scale-95 border border-amber-200/60"
           >
-            <Sparkles className="w-4 h-4 text-sky-600" />
+            <Sparkles className="w-4 h-4 text-slate-900" />
             <span>Request Specialist Review</span>
-            <ChevronRight className="w-4 h-4 text-slate-400" />
+            <ChevronRight className="w-4 h-4 text-slate-900" />
           </button>
         </div>
 

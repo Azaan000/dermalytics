@@ -12,11 +12,11 @@
     -moz-osx-font-smoothing: grayscale;
   }
   body {
-    @apply font-sans bg-slate-50 text-slate-900 leading-relaxed;
+    @apply font-sans bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 leading-relaxed transition-colors duration-200;
   }
   /* Ensure headings are prominent and clear */
   h1, h2, h3, h4, h5, h6 {
-    @apply tracking-tight font-extrabold text-slate-900;
+    @apply tracking-tight font-extrabold text-slate-900 dark:text-white;
   }
 }
 
