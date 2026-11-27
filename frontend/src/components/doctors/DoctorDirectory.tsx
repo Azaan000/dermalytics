@@ -179,18 +179,18 @@ export const DoctorDirectory: React.FC<DoctorDirectoryProps> = ({
             disabled={locating}
             className={`px-4 py-2.5 rounded-xl border text-sm font-semibold transition flex items-center justify-center space-x-2 ${
               userLocation
-                ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
-                : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300'
+                : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
             }`}
           >
-            <Navigation className={`w-4 h-4 ${locating ? 'animate-spin' : userLocation ? 'text-emerald-600' : 'text-slate-500'}`} />
+            <Navigation className={`w-4 h-4 ${locating ? 'animate-spin' : userLocation ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'}`} />
             <span>{locating ? 'Locating...' : userLocation ? 'Nearest to Me' : 'Sort by Proximity'}</span>
           </button>
         </form>
 
         {/* Filter Pills */}
-        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 text-xs">
-          <div className="flex items-center space-x-1.5 text-slate-500 font-bold mr-2">
+        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+          <div className="flex items-center space-x-1.5 text-slate-500 dark:text-slate-400 font-bold mr-2">
             <Filter className="w-3.5 h-3.5" />
             <span>Filters:</span>
           </div>
@@ -202,7 +202,7 @@ export const DoctorDirectory: React.FC<DoctorDirectoryProps> = ({
               setSelectedCity(e.target.value);
               setSelectedArea('All');
             }}
-            className="bg-slate-50 border border-slate-200 text-slate-700 rounded-lg px-2.5 py-1.5 font-medium focus:outline-none focus:ring-1 focus:ring-sky-500"
+            className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-lg px-2.5 py-1.5 font-medium focus:outline-none focus:ring-1 focus:ring-sky-500"
           >
             <option value="All">All Cities</option>
             <option value="Karachi">Karachi</option>
@@ -215,7 +215,7 @@ export const DoctorDirectory: React.FC<DoctorDirectoryProps> = ({
             <select
               value={selectedArea}
               onChange={(e) => setSelectedArea(e.target.value)}
-              className="bg-slate-50 border border-slate-200 text-slate-700 rounded-lg px-2.5 py-1.5 font-medium focus:outline-none focus:ring-1 focus:ring-sky-500"
+              className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-lg px-2.5 py-1.5 font-medium focus:outline-none focus:ring-1 focus:ring-sky-500"
             >
               <option value="All">All Karachi Areas</option>
               <option value="Clifton">Clifton</option>
@@ -230,7 +230,7 @@ export const DoctorDirectory: React.FC<DoctorDirectoryProps> = ({
           <select
             value={selectedSpecialty}
             onChange={(e) => setSelectedSpecialty(e.target.value)}
-            className="bg-slate-50 border border-slate-200 text-slate-700 rounded-lg px-2.5 py-1.5 font-medium focus:outline-none focus:ring-1 focus:ring-sky-500"
+            className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-lg px-2.5 py-1.5 font-medium focus:outline-none focus:ring-1 focus:ring-sky-500"
           >
             <option value="All">All Specialties</option>
             <option value="Dermatologist">Dermatologist</option>
@@ -239,7 +239,7 @@ export const DoctorDirectory: React.FC<DoctorDirectoryProps> = ({
             <option value="Pediatric Dermatologist">Pediatric Dermatologist</option>
           </select>
 
-          <span className="ml-auto text-slate-400 font-medium">
+          <span className="ml-auto text-slate-400 dark:text-slate-500 font-medium">
             Found <strong>{total}</strong> verified specialist{total !== 1 ? 's' : ''}
           </span>
         </div>
@@ -249,24 +249,24 @@ export const DoctorDirectory: React.FC<DoctorDirectoryProps> = ({
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[1, 2, 3, 4, 5, 6].map((i) => (
-            <div key={i} className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm animate-pulse space-y-4">
+            <div key={i} className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm animate-pulse space-y-4">
               <div className="flex items-center space-x-3">
-                <div className="w-14 h-14 rounded-2xl bg-slate-200" />
+                <div className="w-14 h-14 rounded-2xl bg-slate-200 dark:bg-slate-800" />
                 <div className="space-y-2 flex-1">
-                  <div className="h-4 bg-slate-200 rounded w-3/4" />
-                  <div className="h-3 bg-slate-200 rounded w-1/2" />
+                  <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded w-3/4" />
+                  <div className="h-3 bg-slate-200 dark:bg-slate-800 rounded w-1/2" />
                 </div>
               </div>
-              <div className="h-16 bg-slate-100 rounded-xl" />
-              <div className="h-10 bg-slate-200 rounded-xl" />
+              <div className="h-16 bg-slate-100 dark:bg-slate-800 rounded-xl" />
+              <div className="h-10 bg-slate-200 dark:bg-slate-800 rounded-xl" />
             </div>
           ))}
         </div>
       ) : doctors.length === 0 ? (
-        <div className="bg-white rounded-3xl p-12 text-center border border-slate-200 space-y-3">
-          <Stethoscope className="w-12 h-12 text-slate-300 mx-auto" />
-          <h3 className="text-base font-bold text-slate-800">No doctors match your filter criteria</h3>
-          <p className="text-xs text-slate-500 max-w-md mx-auto">
+        <div className="bg-white dark:bg-slate-900 rounded-3xl p-12 text-center border border-slate-200 dark:border-slate-800 space-y-3">
+          <Stethoscope className="w-12 h-12 text-slate-300 dark:text-slate-600 mx-auto" />
+          <h3 className="text-base font-bold text-slate-800 dark:text-slate-100">No doctors match your filter criteria</h3>
+          <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
             Try resetting your city, area, or specialty filters to see all available specialists across Pakistan.
           </p>
           <button
@@ -276,7 +276,7 @@ export const DoctorDirectory: React.FC<DoctorDirectoryProps> = ({
               setSelectedSpecialty('All');
               setSearchQuery('');
             }}
-            className="px-4 py-2 bg-sky-50 text-sky-700 rounded-xl text-xs font-bold hover:bg-sky-100 transition"
+            className="px-4 py-2 bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 rounded-xl text-xs font-bold hover:bg-sky-100 dark:hover:bg-sky-900 transition"
           >
             Clear Filters
           </button>
@@ -286,7 +286,7 @@ export const DoctorDirectory: React.FC<DoctorDirectoryProps> = ({
           {doctors.map((doc) => (
             <div
               key={doc.id}
-              className="bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all duration-200 p-6 flex flex-col justify-between space-y-5 group hover:border-sky-300"
+              className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all duration-200 p-6 flex flex-col justify-between space-y-5 group hover:border-sky-300 dark:hover:border-sky-700"
             >
               {/* Doctor Header */}
               <div className="space-y-3">
@@ -297,21 +297,21 @@ export const DoctorDirectory: React.FC<DoctorDirectoryProps> = ({
                     </div>
                     <div>
                       <div className="flex items-center space-x-1.5">
-                        <h3 className="font-extrabold text-slate-900 text-base group-hover:text-sky-700 transition">
+                        <h3 className="font-extrabold text-slate-900 dark:text-white text-base group-hover:text-sky-700 dark:group-hover:text-sky-400 transition">
                           {doc.full_name}
                         </h3>
                         {doc.is_verified && (
                           <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />
                         )}
                       </div>
-                      <span className="text-[11px] font-mono text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md border border-sky-200 font-bold">
+                      <span className="text-[11px] font-mono text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/60 px-2 py-0.5 rounded-md border border-sky-200 dark:border-sky-800 font-bold">
                         PMDC #{doc.pmdc_number}
                       </span>
                     </div>
                   </div>
 
                   {/* Rating Badge */}
-                  <div className="flex items-center space-x-1 bg-amber-50 px-2 py-1 rounded-lg border border-amber-200 text-xs font-black text-amber-800">
+                  <div className="flex items-center space-x-1 bg-amber-50 dark:bg-amber-950/60 px-2 py-1 rounded-lg border border-amber-200 dark:border-amber-800 text-xs font-black text-amber-800 dark:text-amber-300">
                     <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
                     <span>{doc.rating.toFixed(1)}</span>
                   </div>
@@ -319,12 +319,12 @@ export const DoctorDirectory: React.FC<DoctorDirectoryProps> = ({
 
                 {/* Qualifications & Specialty Tags */}
                 <div>
-                  <p className="text-xs text-slate-600 font-semibold">{doc.qualifications}</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 font-semibold">{doc.qualifications}</p>
                   <div className="flex flex-wrap gap-1.5 mt-2">
                     {doc.specialties.map((spec, idx) => (
                       <span
                         key={idx}
-                        className="text-[10px] font-semibold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md"
+                        className="text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded-md"
                       >
                         {spec}
                       </span>
@@ -333,17 +333,17 @@ export const DoctorDirectory: React.FC<DoctorDirectoryProps> = ({
                 </div>
 
                 {/* Location & Hospital Info */}
-                <div className="space-y-1.5 pt-2 text-xs text-slate-600 border-t border-slate-100">
+                <div className="space-y-1.5 pt-2 text-xs text-slate-600 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800">
                   <div className="flex items-start space-x-2">
-                    <Award className="w-4 h-4 text-sky-600 flex-shrink-0 mt-0.5" />
-                    <span className="font-bold text-slate-800">{doc.hospital_affiliation}</span>
+                    <Award className="w-4 h-4 text-sky-600 dark:text-sky-400 flex-shrink-0 mt-0.5" />
+                    <span className="font-bold text-slate-800 dark:text-slate-200">{doc.hospital_affiliation}</span>
                   </div>
                   <div className="flex items-start space-x-2">
-                    <MapPin className="w-4 h-4 text-slate-400 flex-shrink-0 mt-0.5" />
-                    <span className="text-[11px] text-slate-500 line-clamp-1">{doc.clinic_address}</span>
+                    <MapPin className="w-4 h-4 text-slate-400 dark:text-slate-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">{doc.clinic_address}</span>
                   </div>
                   {doc.distance_km !== undefined && doc.distance_km !== null && (
-                    <div className="flex items-center space-x-1.5 text-emerald-700 text-[11px] font-bold bg-emerald-50 px-2 py-0.5 rounded-md w-fit">
+                    <div className="flex items-center space-x-1.5 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-md w-fit">
                       <Navigation className="w-3 h-3" />
                       <span>{doc.distance_km.toFixed(1)} km away from you</span>
                     </div>
@@ -351,16 +351,16 @@ export const DoctorDirectory: React.FC<DoctorDirectoryProps> = ({
                 </div>
 
                 {/* Consultation Fee & Hours */}
-                <div className="grid grid-cols-2 gap-2 p-3 bg-slate-50 rounded-2xl border border-slate-100 text-xs">
+                <div className="grid grid-cols-2 gap-2 p-3 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-100 dark:border-slate-700/60 text-xs">
                   <div>
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Fee</span>
-                    <span className="text-slate-900 font-extrabold text-sm">
+                    <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider block">Fee</span>
+                    <span className="text-slate-900 dark:text-white font-extrabold text-sm">
                       PKR {doc.consultation_fee.toLocaleString()}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Telehealth</span>
-                    <span className={`text-[11px] font-bold ${doc.is_available_online ? 'text-teal-700' : 'text-slate-400'}`}>
+                    <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider block">Telehealth</span>
+                    <span className={`text-[11px] font-bold ${doc.is_available_online ? 'text-teal-700 dark:text-teal-400' : 'text-slate-400 dark:text-slate-500'}`}>
                       {doc.is_available_online ? '● Online Available' : '○ Clinic Only'}
                     </span>
                   </div>
@@ -372,7 +372,7 @@ export const DoctorDirectory: React.FC<DoctorDirectoryProps> = ({
                 <div className="grid grid-cols-3 gap-2">
                   <a
                     href={`tel:${doc.phone}`}
-                    className="flex items-center justify-center space-x-1 py-2 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"
+                    className="flex items-center justify-center space-x-1 py-2 px-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition"
                     title="Call Clinic"
                   >
                     <Phone className="w-3.5 h-3.5" />
@@ -382,7 +382,7 @@ export const DoctorDirectory: React.FC<DoctorDirectoryProps> = ({
                     href={getWhatsAppUrl(doc.phone, doc.full_name)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center space-x-1 py-2 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold border border-emerald-200 transition"
+                    className="flex items-center justify-center space-x-1 py-2 px-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 text-xs font-bold border border-emerald-200 dark:border-emerald-800 transition"
                     title="WhatsApp Consultation"
                   >
                     <MessageCircle className="w-3.5 h-3.5" />
@@ -392,7 +392,7 @@ export const DoctorDirectory: React.FC<DoctorDirectoryProps> = ({
                     href={getGoogleMapsUrl(doc)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center space-x-1 py-2 px-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-bold border border-sky-200 transition"
+                    className="flex items-center justify-center space-x-1 py-2 px-2 rounded-xl bg-sky-50 dark:bg-sky-950/50 hover:bg-sky-100 dark:hover:bg-sky-900/60 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800 transition"
                     title="Open in Google Maps"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />

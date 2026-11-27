@@ -51,35 +51,35 @@ export const GradCAMViewer: React.FC<GradCAMViewerProps> = ({
   }, [imageUrl, opacity, palette, splitPos, assessmentType]);
 
   return (
-    <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-6 text-base">
+    <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-6 text-base transition-colors">
       
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
         <div>
           <div className="flex items-center space-x-3">
-            <div className="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 flex items-center justify-center">
               <Layers className="w-5 h-5" />
             </div>
-            <h3 className="text-lg font-black text-slate-900">
+            <h3 className="text-lg font-black text-slate-900 dark:text-white">
               AI Vision Map (See Where the AI Looked)
             </h3>
           </div>
-          <p className="text-sm text-slate-500 mt-1">
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
             This colorful overlay reveals the exact areas in your photo the AI analyzed to make its decision.
           </p>
         </div>
 
         {/* Palette Selector */}
-        <div className="flex items-center space-x-2 bg-slate-100 p-1.5 rounded-2xl self-start sm:self-auto text-xs font-bold">
-          <span className="text-slate-500 px-2 text-xs">Colors:</span>
+        <div className="flex items-center space-x-2 bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl self-start sm:self-auto text-xs font-bold">
+          <span className="text-slate-500 dark:text-slate-400 px-2 text-xs">Colors:</span>
           {(['jet', 'turbo', 'plasma', 'hot'] as ColorPalette[]).map((p) => (
             <button
               key={p}
               onClick={() => setPalette(p)}
               className={`px-3 py-1.5 rounded-xl uppercase text-xs tracking-wider transition-all ${
                 palette === p
-                  ? 'bg-white text-sky-700 shadow-sm font-extrabold'
-                  : 'text-slate-500 hover:text-slate-900'
+                  ? 'bg-white dark:bg-slate-700 text-sky-700 dark:text-sky-300 shadow-sm font-extrabold'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               {p}
@@ -138,7 +138,7 @@ export const GradCAMViewer: React.FC<GradCAMViewerProps> = ({
             </div>
           </div>
 
-          <p className="text-xs text-slate-500 mt-3 font-medium text-center">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-3 font-medium text-center">
             👉 <strong>Slide left or right</strong> across the picture to see your real photo underneath!
           </p>
         </div>
@@ -148,12 +148,12 @@ export const GradCAMViewer: React.FC<GradCAMViewerProps> = ({
           
           {/* Slider 1: Split Comparison */}
           <div className="space-y-2">
-            <div className="flex justify-between text-sm font-bold text-slate-800">
+            <div className="flex justify-between text-sm font-bold text-slate-800 dark:text-slate-200">
               <span className="flex items-center space-x-2">
-                <Eye className="w-4 h-4 text-slate-500" />
+                <Eye className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                 <span>Slider Position</span>
               </span>
-              <span className="text-sky-600 font-extrabold">{Math.round(splitPos)}%</span>
+              <span className="text-sky-600 dark:text-sky-400 font-extrabold">{Math.round(splitPos)}%</span>
             </div>
             <input
               type="range"
@@ -161,18 +161,18 @@ export const GradCAMViewer: React.FC<GradCAMViewerProps> = ({
               max="100"
               value={splitPos}
               onChange={(e) => setSplitPos(Number(e.target.value))}
-              className="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-sky-600"
+              className="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-sky-600"
             />
           </div>
 
           {/* Slider 2: Opacity */}
           <div className="space-y-2">
-            <div className="flex justify-between text-sm font-bold text-slate-800">
+            <div className="flex justify-between text-sm font-bold text-slate-800 dark:text-slate-200">
               <span className="flex items-center space-x-2">
-                <Layers className="w-4 h-4 text-slate-500" />
+                <Layers className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                 <span>Color Map Brightness</span>
               </span>
-              <span className="text-sky-600 font-extrabold">{Math.round(opacity * 100)}%</span>
+              <span className="text-sky-600 dark:text-sky-400 font-extrabold">{Math.round(opacity * 100)}%</span>
             </div>
             <input
               type="range"
@@ -181,17 +181,17 @@ export const GradCAMViewer: React.FC<GradCAMViewerProps> = ({
               step="0.05"
               value={opacity}
               onChange={(e) => setOpacity(Number(e.target.value))}
-              className="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-sky-600"
+              className="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-sky-600"
             />
           </div>
 
           {/* Plain English Meaning */}
-          <div className="bg-sky-50/80 border border-sky-200 rounded-2xl p-4 space-y-2">
-            <div className="flex items-center space-x-2 text-xs font-black text-sky-900 uppercase tracking-wider">
-              <Sparkles className="w-4 h-4 text-sky-600" />
+          <div className="bg-sky-50/80 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 rounded-2xl p-4 space-y-2">
+            <div className="flex items-center space-x-2 text-xs font-black text-sky-900 dark:text-sky-300 uppercase tracking-wider">
+              <Sparkles className="w-4 h-4 text-sky-600 dark:text-sky-400" />
               <span>What Caught the AI's Eye</span>
             </div>
-            <p className="text-sm text-slate-800 leading-relaxed font-medium">
+            <p className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed font-medium">
               {rationale || (
                 assessmentType === 'skin'
                   ? `The warm red and yellow zones show the primary texture and border clues the AI inspected when identifying this as ${predictedClass || 'this skin spot'}.`
@@ -201,14 +201,14 @@ export const GradCAMViewer: React.FC<GradCAMViewerProps> = ({
           </div>
 
           {/* Easy Colormap Legend */}
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
-            <p className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+          <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 space-y-2">
+            <p className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
               How to Read the Colors:
             </p>
             <div className="h-3 rounded-full bg-gradient-to-r from-blue-600 via-emerald-400 via-amber-400 to-rose-600" />
             <div className="flex justify-between text-xs font-semibold pt-1">
-              <span className="text-blue-700">🔵 Blue = Normal skin / hair</span>
-              <span className="text-rose-700 font-bold">🔴 Red = Strongest AI focus</span>
+              <span className="text-blue-700 dark:text-blue-400">🔵 Blue = Normal skin / hair</span>
+              <span className="text-rose-700 dark:text-rose-400 font-bold">🔴 Red = Strongest AI focus</span>
             </div>
           </div>
 

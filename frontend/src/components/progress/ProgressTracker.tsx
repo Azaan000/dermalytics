@@ -133,14 +133,14 @@ interface BarChartProps {
 
 const HorizBar: React.FC<BarChartProps> = ({ label, value, max = 100, color }) => (
   <div className="flex items-center space-x-2 text-xs">
-    <span className="w-24 text-slate-600 truncate">{label}</span>
+    <span className="w-24 text-slate-600 dark:text-slate-300 truncate">{label}</span>
     <div className="flex-1 bg-slate-100 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
       <div
         className="h-full rounded-full transition-all duration-700"
         style={{ width: `${Math.min(100, (value / max) * 100)}%`, backgroundColor: color }}
       />
     </div>
-    <span className="w-10 text-right font-bold text-slate-700">{value.toFixed(1)}</span>
+    <span className="w-10 text-right font-bold text-slate-700 dark:text-slate-200">{value.toFixed(1)}</span>
   </div>
 );
 
@@ -150,7 +150,7 @@ const HorizBar: React.FC<BarChartProps> = ({ label, value, max = 100, color }) =
 const TrendBadge: React.FC<{ delta: number; unit?: string }> = ({ delta, unit = '' }) => {
   if (Math.abs(delta) < 0.1)
     return (
-      <span className="inline-flex items-center space-x-1 text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
+      <span className="inline-flex items-center space-x-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">
         <Minus className="w-3 h-3" /> <span>Stable</span>
       </span>
     );
@@ -179,7 +179,7 @@ const CompareCard: React.FC<{ a: Assessment; onDeselect: () => void }> = ({ a, o
   const pred = a.prediction;
 
   return (
-    <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col">
+    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm flex flex-col">
       {/* Header strip */}
       <div
         className={`px-4 py-2 flex items-center justify-between ${
@@ -199,7 +199,7 @@ const CompareCard: React.FC<{ a: Assessment; onDeselect: () => void }> = ({ a, o
       </div>
 
       {/* Scan preview */}
-      <div className="w-full h-36 bg-slate-100 overflow-hidden relative">
+      <div className="w-full h-36 bg-slate-100 dark:bg-slate-800 overflow-hidden relative">
         {a.image_url ? (
           <img src={a.image_url} alt="scan" className="w-full h-full object-cover" />
         ) : (
@@ -217,11 +217,11 @@ const CompareCard: React.FC<{ a: Assessment; onDeselect: () => void }> = ({ a, o
         {skin ? (
           <>
             <div>
-              <p className="text-[10px] text-slate-500 uppercase font-bold tracking-wide">Diagnosis</p>
-              <p className="text-sm font-extrabold text-slate-900 leading-tight">
+              <p className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold tracking-wide">Diagnosis</p>
+              <p className="text-sm font-extrabold text-slate-900 dark:text-white leading-tight">
                 {pred?.class || pred?.full_name || 'N/A'}
               </p>
-              <p className="text-[10px] text-slate-500">{pred?.code || ''}</p>
+              <p className="text-[10px] text-slate-500 dark:text-slate-400">{pred?.code || ''}</p>
             </div>
             <HorizBar
               label="Confidence"
@@ -229,7 +229,7 @@ const CompareCard: React.FC<{ a: Assessment; onDeselect: () => void }> = ({ a, o
               color="#0284c7"
             />
             <div className="flex items-center justify-between">
-              <span className="text-[11px] text-slate-600 font-medium">Risk Level</span>
+              <span className="text-[11px] text-slate-600 dark:text-slate-300 font-medium">Risk Level</span>
               <span
                 className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border ${
                   RISK_COLOR[pred?.risk_level ?? 'low'] || RISK_COLOR.low
@@ -248,10 +248,10 @@ const CompareCard: React.FC<{ a: Assessment; onDeselect: () => void }> = ({ a, o
         ) : (
           <>
             <div>
-              <p className="text-[10px] text-slate-500 uppercase font-bold tracking-wide">
+              <p className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold tracking-wide">
                 Thinning Stage
               </p>
-              <p className="text-sm font-extrabold text-slate-900 leading-tight">
+              <p className="text-sm font-extrabold text-slate-900 dark:text-white leading-tight">
                 {pred?.thinning_stage || 'N/A'}
               </p>
             </div>
@@ -267,15 +267,15 @@ const CompareCard: React.FC<{ a: Assessment; onDeselect: () => void }> = ({ a, o
               color="#f59e0b"
             />
             <div className="flex items-center justify-between">
-              <span className="text-[11px] text-slate-600 font-medium">Severity</span>
-              <span className="text-[10px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full">
+              <span className="text-[11px] text-slate-600 dark:text-slate-300 font-medium">Severity</span>
+              <span className="text-[10px] font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">
                 {pred?.severity ?? '—'}
               </span>
             </div>
           </>
         )}
         {pred?.diagnostic_rationale && (
-          <p className="text-[10px] text-slate-500 italic leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-2">
+          <p className="text-[10px] text-slate-500 dark:text-slate-400 italic leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-2">
             "{pred.diagnostic_rationale}"
           </p>
         )}
@@ -411,8 +411,8 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
         <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-sky-100 to-teal-100 flex items-center justify-center">
           <TrendingUp className="w-8 h-8 text-sky-600" />
         </div>
-        <h2 className="text-xl font-extrabold text-slate-900">No Assessments Yet</h2>
-        <p className="text-sm text-slate-500 max-w-sm leading-relaxed">
+        <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">No Assessments Yet</h2>
+        <p className="text-sm text-slate-500 dark:text-slate-400 max-w-sm leading-relaxed">
           Run your first Skin Lesion AI or Scalp & Hair analysis to start tracking your progress over
           time.
         </p>
@@ -425,16 +425,16 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
       {/* Page header */}
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
-          <h1 className="text-3xl font-black text-slate-900 flex items-center space-x-3">
+          <h1 className="text-3xl font-black text-slate-900 dark:text-white flex items-center space-x-3">
             <TrendingUp className="w-8 h-8 text-sky-600" />
             <span>Track Your Progress</span>
           </h1>
-          <p className="text-base text-slate-600 mt-1">
+          <p className="text-base text-slate-600 dark:text-slate-300 mt-1">
             See how your skin and hair are doing over time, compare past photos, and keep up your healthy routine!
           </p>
         </div>
-        <div className="flex items-center space-x-2 text-sm text-slate-700 bg-slate-100 px-4 py-2 rounded-2xl border border-slate-200 font-semibold">
-          <Calendar className="w-4 h-4 text-slate-500" />
+        <div className="flex items-center space-x-2 text-sm text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-4 py-2 rounded-2xl border border-slate-200 dark:border-slate-800 font-semibold">
+          <Calendar className="w-4 h-4 text-slate-500 dark:text-slate-400" />
           <span>
             {history.length} total check{history.length !== 1 ? 's' : ''} ({skinItems.length} skin, {hairItems.length} hair)
           </span>
@@ -477,27 +477,27 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
             key={c.label}
             className={`${c.bg} border-2 ${c.border} rounded-3xl p-5 flex items-center space-x-4 shadow-sm`}
           >
-            <div className="w-12 h-12 rounded-2xl bg-white flex items-center justify-center shadow-xs flex-shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-white dark:bg-slate-900 flex items-center justify-center shadow-xs flex-shrink-0">
               {c.icon}
             </div>
             <div>
-              <p className="text-3xl font-black text-slate-900">{c.value}</p>
-              <p className="text-xs text-slate-600 font-bold leading-tight mt-0.5">{c.label}</p>
+              <p className="text-3xl font-black text-slate-900 dark:text-white">{c.value}</p>
+              <p className="text-xs text-slate-600 dark:text-slate-300 font-bold leading-tight mt-0.5">{c.label}</p>
             </div>
           </div>
         ))}
       </div>
 
       {/* Tabs */}
-      <div className="flex space-x-2 bg-slate-100 p-1.5 rounded-2xl border border-slate-200 overflow-x-auto no-scrollbar">
+      <div className="flex space-x-2 bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto no-scrollbar">
         {TABS.map((t) => (
           <button
             key={t.id}
             onClick={() => setActiveTab(t.id)}
             className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all ${
               activeTab === t.id
-                ? 'bg-white text-sky-700 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                ? 'bg-white dark:bg-slate-900 text-sky-700 shadow-sm'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 hover:bg-white/60'
             }`}
           >
             {t.icon}
@@ -511,11 +511,11 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
 
           {/* Skin Confidence Trend */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center space-x-2">
                 <Stethoscope className="w-4 h-4 text-sky-600" />
-                <h3 className="text-sm font-bold text-slate-900">Skin Confidence Trend</h3>
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">Skin Confidence Trend</h3>
               </div>
               <TrendBadge delta={skinDelta} unit="%" />
             </div>
@@ -535,11 +535,11 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
           </div>
 
           {/* Hair Density Trend */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center space-x-2">
                 <Sparkles className="w-4 h-4 text-teal-600" />
-                <h3 className="text-sm font-bold text-slate-900">Hair Density Score Trend</h3>
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">Hair Density Score Trend</h3>
               </div>
               <TrendBadge delta={hairDelta} unit=" pts" />
             </div>
@@ -559,10 +559,10 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
           </div>
 
           {/* Skin Class Distribution */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
             <div className="flex items-center space-x-2 mb-4">
               <Activity className="w-4 h-4 text-indigo-600" />
-              <h3 className="text-sm font-bold text-slate-900">Skin Lesion Class Distribution</h3>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">Skin Lesion Class Distribution</h3>
             </div>
             {classDist.length > 0 ? (
               <div className="space-y-2">
@@ -582,17 +582,17 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
           </div>
 
           {/* Timeline of all scans */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
             <div className="flex items-center space-x-2 mb-4">
-              <Calendar className="w-4 h-4 text-slate-600" />
-              <h3 className="text-sm font-bold text-slate-900">Assessment Timeline</h3>
+              <Calendar className="w-4 h-4 text-slate-600 dark:text-slate-300" />
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">Assessment Timeline</h3>
             </div>
             <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
               {[...sorted].reverse().map((a) => (
                 <button
                   key={a.id}
                   onClick={() => onSelectAssessment?.(a)}
-                  className="w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 border border-slate-100 transition-all text-left group"
+                  className="w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/80 border border-slate-100 dark:border-slate-800 transition-all text-left group"
                 >
                   <div
                     className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${
@@ -606,7 +606,7 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
                     )}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs font-bold text-slate-800 truncate">
+                    <p className="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">
                       {isSkin(a)
                         ? a.prediction?.class || a.prediction?.code || 'Skin Scan'
                         : a.prediction?.thinning_stage || 'Hair Scan'}
@@ -663,19 +663,19 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
                 ].map((s) => (
                   <div
                     key={s.label}
-                    className="bg-white border border-slate-200 rounded-2xl p-4 text-center shadow-sm"
+                    className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 text-center shadow-sm"
                   >
-                    <p className="text-xl font-extrabold text-slate-900">{s.value}</p>
-                    <p className="text-[11px] text-slate-500 mt-0.5">{s.label}</p>
+                    <p className="text-xl font-extrabold text-slate-900 dark:text-white">{s.value}</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{s.label}</p>
                   </div>
                 ))}
               </div>
 
               {/* Confidence chart */}
               {skinItems.length >= 2 && (
-                <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-sm font-bold text-slate-900">Prediction Confidence Over Time</h3>
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white">Prediction Confidence Over Time</h3>
                     <TrendBadge delta={skinDelta} unit="%" />
                   </div>
                   <div className="overflow-x-auto">
@@ -692,19 +692,19 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
               )}
 
               {/* Detailed scan table */}
-              <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
-                <div className="px-5 py-3 border-b border-slate-100 flex items-center justify-between">
-                  <h3 className="text-sm font-bold text-slate-900">All Skin Assessments</h3>
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+                <div className="px-5 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">All Skin Assessments</h3>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs">
-                    <thead className="bg-slate-50 border-b border-slate-100">
+                    <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-100 dark:border-slate-800">
                       <tr>
-                        <th className="text-left px-5 py-2.5 font-bold text-slate-600">Date</th>
-                        <th className="text-left px-4 py-2.5 font-bold text-slate-600">Diagnosis</th>
-                        <th className="text-left px-4 py-2.5 font-bold text-slate-600">Confidence</th>
-                        <th className="text-left px-4 py-2.5 font-bold text-slate-600">Risk</th>
-                        <th className="text-left px-4 py-2.5 font-bold text-slate-600">Change</th>
+                        <th className="text-left px-5 py-2.5 font-bold text-slate-600 dark:text-slate-300">Date</th>
+                        <th className="text-left px-4 py-2.5 font-bold text-slate-600 dark:text-slate-300">Diagnosis</th>
+                        <th className="text-left px-4 py-2.5 font-bold text-slate-600 dark:text-slate-300">Confidence</th>
+                        <th className="text-left px-4 py-2.5 font-bold text-slate-600 dark:text-slate-300">Risk</th>
+                        <th className="text-left px-4 py-2.5 font-bold text-slate-600 dark:text-slate-300">Change</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -715,11 +715,11 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
                         return (
                           <tr
                             key={a.id}
-                            className="border-b border-slate-50 hover:bg-slate-50 cursor-pointer transition-colors"
+                            className="border-b border-slate-50 hover:bg-slate-50 dark:hover:bg-slate-800/80 cursor-pointer transition-colors"
                             onClick={() => onSelectAssessment?.(a)}
                           >
-                            <td className="px-5 py-3 text-slate-500">{fmt(a.created_at)}</td>
-                            <td className="px-4 py-3 font-bold text-slate-800">
+                            <td className="px-5 py-3 text-slate-500 dark:text-slate-400">{fmt(a.created_at)}</td>
+                            <td className="px-4 py-3 font-bold text-slate-800 dark:text-slate-100">
                               {a.prediction?.class || a.prediction?.code || '—'}
                             </td>
                             <td className="px-4 py-3">
@@ -730,7 +730,7 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
                                     style={{ width: `${conf}%` }}
                                   />
                                 </div>
-                                <span className="font-bold text-slate-700">{conf.toFixed(1)}%</span>
+                                <span className="font-bold text-slate-700 dark:text-slate-200">{conf.toFixed(1)}%</span>
                               </div>
                             </td>
                             <td className="px-4 py-3">
@@ -786,19 +786,19 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
                 ].map((s) => (
                   <div
                     key={s.label}
-                    className="bg-white border border-slate-200 rounded-2xl p-4 text-center shadow-sm"
+                    className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 text-center shadow-sm"
                   >
-                    <p className="text-xl font-extrabold text-slate-900">{s.value}</p>
-                    <p className="text-[11px] text-slate-500 mt-0.5">{s.label}</p>
+                    <p className="text-xl font-extrabold text-slate-900 dark:text-white">{s.value}</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{s.label}</p>
                   </div>
                 ))}
               </div>
 
               {/* Density chart */}
               {hairItems.length >= 2 && (
-                <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-sm font-bold text-slate-900">Density Score Over Time</h3>
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white">Density Score Over Time</h3>
                     <TrendBadge delta={hairDelta} unit=" pts" />
                   </div>
                   <div className="overflow-x-auto">
@@ -816,8 +816,8 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
 
               {/* Multi-metric comparison chart */}
               {hairItems.length >= 2 && (
-                <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-                  <h3 className="text-sm font-bold text-slate-900 mb-4">Coverage % Over Time</h3>
+                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-4">Coverage % Over Time</h3>
                   <SparkLine
                     values={hairItems.map((a) => a.prediction?.metrics?.coverage_percentage ?? 0)}
                     color="#6366f1"
@@ -829,8 +829,8 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
 
               {/* Stage distribution */}
               {stageDist.length > 0 && (
-                <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-                  <h3 className="text-sm font-bold text-slate-900 mb-4">Thinning Stage Distribution</h3>
+                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-4">Thinning Stage Distribution</h3>
                   <div className="space-y-2">
                     {stageDist.map(([stage, count]) => (
                       <HorizBar
@@ -846,19 +846,19 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
               )}
 
               {/* Detailed table */}
-              <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
-                <div className="px-5 py-3 border-b border-slate-100">
-                  <h3 className="text-sm font-bold text-slate-900">All Hair Assessments</h3>
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+                <div className="px-5 py-3 border-b border-slate-100 dark:border-slate-800">
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">All Hair Assessments</h3>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs">
-                    <thead className="bg-slate-50 border-b border-slate-100">
+                    <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-100 dark:border-slate-800">
                       <tr>
-                        <th className="text-left px-5 py-2.5 font-bold text-slate-600">Date</th>
-                        <th className="text-left px-4 py-2.5 font-bold text-slate-600">Stage</th>
-                        <th className="text-left px-4 py-2.5 font-bold text-slate-600">Density</th>
-                        <th className="text-left px-4 py-2.5 font-bold text-slate-600">Coverage</th>
-                        <th className="text-left px-4 py-2.5 font-bold text-slate-600">Δ Density</th>
+                        <th className="text-left px-5 py-2.5 font-bold text-slate-600 dark:text-slate-300">Date</th>
+                        <th className="text-left px-4 py-2.5 font-bold text-slate-600 dark:text-slate-300">Stage</th>
+                        <th className="text-left px-4 py-2.5 font-bold text-slate-600 dark:text-slate-300">Density</th>
+                        <th className="text-left px-4 py-2.5 font-bold text-slate-600 dark:text-slate-300">Coverage</th>
+                        <th className="text-left px-4 py-2.5 font-bold text-slate-600 dark:text-slate-300">Δ Density</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -869,11 +869,11 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
                         return (
                           <tr
                             key={a.id}
-                            className="border-b border-slate-50 hover:bg-slate-50 cursor-pointer transition-colors"
+                            className="border-b border-slate-50 hover:bg-slate-50 dark:hover:bg-slate-800/80 cursor-pointer transition-colors"
                             onClick={() => onSelectAssessment?.(a)}
                           >
-                            <td className="px-5 py-3 text-slate-500">{fmt(a.created_at)}</td>
-                            <td className="px-4 py-3 font-bold text-slate-800 max-w-[160px] truncate">
+                            <td className="px-5 py-3 text-slate-500 dark:text-slate-400">{fmt(a.created_at)}</td>
+                            <td className="px-4 py-3 font-bold text-slate-800 dark:text-slate-100 max-w-[160px] truncate">
                               {a.prediction?.thinning_stage || '—'}
                             </td>
                             <td className="px-4 py-3">
@@ -884,10 +884,10 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
                                     style={{ width: `${dens}%` }}
                                   />
                                 </div>
-                                <span className="font-bold text-slate-700">{dens.toFixed(1)}</span>
+                                <span className="font-bold text-slate-700 dark:text-slate-200">{dens.toFixed(1)}</span>
                               </div>
                             </td>
-                            <td className="px-4 py-3 text-slate-700">
+                            <td className="px-4 py-3 text-slate-700 dark:text-slate-200">
                               {a.prediction?.metrics?.coverage_percentage?.toFixed(0) ?? '—'}%
                             </td>
                             <td className="px-4 py-3">
@@ -961,9 +961,9 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
           )}
 
           {/* Selection picker grid */}
-          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
-            <div className="px-5 py-3 border-b border-slate-100 flex items-center justify-between">
-              <h3 className="text-sm font-bold text-slate-900">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+            <div className="px-5 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 Select Scans to Compare{' '}
                 <span className="text-slate-400 font-medium">({selectedIds.length}/3 selected)</span>
               </h3>
@@ -992,7 +992,7 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
                         ? 'bg-sky-50 border-l-4 border-sky-500'
                         : disabled
                         ? 'opacity-40 cursor-not-allowed'
-                        : 'hover:bg-slate-50 border-l-4 border-transparent'
+                        : 'hover:bg-slate-50 dark:hover:bg-slate-800/80 border-l-4 border-transparent'
                     }`}
                   >
                     {/* Checkbox */}
@@ -1000,7 +1000,7 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
                       className={`w-5 h-5 rounded-lg border-2 flex items-center justify-center flex-shrink-0 transition-all ${
                         selected
                           ? 'bg-sky-600 border-sky-600'
-                          : 'border-slate-300 bg-white'
+                          : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900'
                       }`}
                     >
                       {selected && <CheckCircle2 className="w-3.5 h-3.5 text-white" />}
@@ -1021,7 +1021,7 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
 
                     {/* Info */}
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs font-bold text-slate-800 truncate">
+                      <p className="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">
                         {skin
                           ? a.prediction?.class || a.prediction?.code || 'Skin Scan'
                           : a.prediction?.thinning_stage || 'Hair Scan'}
@@ -1096,25 +1096,25 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
               streak.daysSinceLastScan === 0
                 ? 'bg-sky-50 border-sky-200'
                 : streak.daysSinceLastScan <= 7
-                ? 'bg-slate-50 border-slate-200'
+                ? 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-800'
                 : 'bg-rose-50 border-rose-200'
             }`}>
-              <Calendar className={`w-7 h-7 ${streak.daysSinceLastScan === 0 ? 'text-sky-500' : streak.daysSinceLastScan <= 7 ? 'text-slate-500' : 'text-rose-500'}`} />
-              <p className={`text-3xl font-black ${streak.daysSinceLastScan === 0 ? 'text-sky-700' : streak.daysSinceLastScan <= 7 ? 'text-slate-700' : 'text-rose-700'}`}>
+              <Calendar className={`w-7 h-7 ${streak.daysSinceLastScan === 0 ? 'text-sky-500' : streak.daysSinceLastScan <= 7 ? 'text-slate-500 dark:text-slate-400' : 'text-rose-500'}`} />
+              <p className={`text-3xl font-black ${streak.daysSinceLastScan === 0 ? 'text-sky-700' : streak.daysSinceLastScan <= 7 ? 'text-slate-700 dark:text-slate-200' : 'text-rose-700'}`}>
                 {streak.daysSinceLastScan}
               </p>
-              <p className={`text-[11px] font-bold uppercase tracking-wide ${streak.daysSinceLastScan === 0 ? 'text-sky-600' : streak.daysSinceLastScan <= 7 ? 'text-slate-500' : 'text-rose-600'}`}>
+              <p className={`text-[11px] font-bold uppercase tracking-wide ${streak.daysSinceLastScan === 0 ? 'text-sky-600' : streak.daysSinceLastScan <= 7 ? 'text-slate-500 dark:text-slate-400' : 'text-rose-600'}`}>
                 {streak.daysSinceLastScan === 0 ? 'Scanned Today!' : 'Days Since Scan'}
               </p>
             </div>
           </div>
 
           {/* Consistency Progress Bar */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
                 <Zap className="w-4 h-4 text-amber-500" />
-                <h3 className="text-sm font-bold text-slate-900">Weekly Consistency Score</h3>
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">Weekly Consistency Score</h3>
               </div>
               <span className="text-sm font-extrabold text-emerald-700">{consistency}%</span>
             </div>
@@ -1126,7 +1126,7 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
                 style={{ width: `${consistency}%` }}
               />
             </div>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
               {consistency >= 90
                 ? '🏆 Excellent — you scan almost every week. Keep it up!'
                 : consistency >= 60
@@ -1160,11 +1160,11 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
           )}
 
           {/* Badges Grid */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
             <div className="flex items-center space-x-2 mb-4">
               <Star className="w-4 h-4 text-amber-500" />
-              <h3 className="text-sm font-bold text-slate-900">Achievement Badges</h3>
-              <span className="text-[11px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full font-medium">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">Achievement Badges</h3>
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full font-medium">
                 {badges.filter(b => b.unlocked).length}/{badges.length} unlocked
               </span>
             </div>
@@ -1172,12 +1172,12 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
               {badges.map((badge) => {
                 const TIER_RING: Record<string, string> = {
                   bronze:   'border-amber-300 bg-amber-50',
-                  silver:   'border-slate-400 bg-slate-50',
+                  silver:   'border-slate-400 bg-slate-50 dark:bg-slate-800/60',
                   gold:     'border-yellow-400 bg-yellow-50',
                   platinum: 'border-sky-400 bg-sky-50',
                 };
                 const TIER_LABEL: Record<string, string> = {
-                  bronze: 'text-amber-700', silver: 'text-slate-600', gold: 'text-yellow-700', platinum: 'text-sky-700',
+                  bronze: 'text-amber-700', silver: 'text-slate-600 dark:text-slate-300', gold: 'text-yellow-700', platinum: 'text-sky-700',
                 };
                 return (
                   <div
@@ -1185,7 +1185,7 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
                     className={`rounded-2xl border-2 p-3 flex flex-col items-center text-center space-y-1.5 transition-all ${
                       badge.unlocked
                         ? TIER_RING[badge.tier]
-                        : 'border-slate-200 bg-slate-50 opacity-40 grayscale'
+                        : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 opacity-40 grayscale'
                     }`}
                     title={badge.description}
                   >
@@ -1193,7 +1193,7 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
                     <p className={`text-[11px] font-extrabold leading-tight ${badge.unlocked ? TIER_LABEL[badge.tier] : 'text-slate-400'}`}>
                       {badge.name}
                     </p>
-                    <p className="text-[10px] text-slate-500 leading-tight">{badge.description}</p>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight">{badge.description}</p>
                     {badge.unlocked && (
                       <span className={`text-[9px] uppercase font-black tracking-wide ${TIER_LABEL[badge.tier]}`}>
                         {badge.tier}
@@ -1206,18 +1206,18 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
           </div>
 
           {/* ── TIMELAPSE GENERATOR ── */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
             <div className="flex items-center space-x-2">
               <Video className="w-4 h-4 text-indigo-600" />
-              <h3 className="text-sm font-bold text-slate-900">Journey Timelapse Video</h3>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">Journey Timelapse Video</h3>
             </div>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
               Compile your chronological assessments into a smooth 5-second timelapse video with
               crossfade transitions. Downloads as a <code className="text-indigo-700 bg-indigo-50 px-1 rounded text-[11px]">.webm</code> file.
             </p>
 
             <div className="flex items-center space-x-2">
-              <span className="text-xs font-bold text-slate-700">Filter by:</span>
+              <span className="text-xs font-bold text-slate-700 dark:text-slate-200">Filter by:</span>
               {(['all', 'skin', 'hair'] as const).map((t) => (
                 <button
                   key={t}
@@ -1225,7 +1225,7 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
                   className={`px-3 py-1 rounded-xl text-xs font-bold border transition-all ${
                     timelapseType === t
                       ? 'bg-indigo-600 text-white border-indigo-600'
-                      : 'border-slate-300 text-slate-600 hover:border-indigo-400 hover:text-indigo-600'
+                      : 'border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-400 hover:text-indigo-600'
                   }`}
                 >
                   {t === 'all' ? 'All Scans' : t === 'skin' ? '🔬 Skin' : '💈 Hair'}
@@ -1233,7 +1233,7 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
               ))}
             </div>
 
-            <div className="flex items-center space-x-3 text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+            <div className="flex items-center space-x-3 text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2">
               <Info className="w-4 h-4 flex-shrink-0 text-slate-400" />
               <span>
                 {history.filter(a => timelapseType === 'all' || a.type === timelapseType).length} scan
@@ -1248,7 +1248,7 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
             {timelapseProgress && (
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-slate-600 font-medium">{timelapseProgress.stage}</span>
+                  <span className="text-slate-600 dark:text-slate-300 font-medium">{timelapseProgress.stage}</span>
                   <span className="text-indigo-700 font-bold">{timelapseProgress.percent}%</span>
                 </div>
                 <div className="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
@@ -1275,7 +1275,7 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
               }
               className={`w-full flex items-center justify-center space-x-2 py-3 rounded-2xl text-sm font-bold transition-all shadow-sm ${
                 timelapseLoading || history.filter(a => timelapseType === 'all' || a.type === timelapseType).length < 2
-                  ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                  ? 'bg-slate-100 dark:bg-slate-800 text-slate-400 cursor-not-allowed'
                   : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-indigo-600/20 hover:scale-[1.02]'
               }`}
             >

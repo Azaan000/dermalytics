@@ -91,7 +91,7 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
-      <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[94vh]">
+      <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-4xl w-full shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[94vh]">
         
         {/* Top Control Toolbar (Hidden in Print) */}
         <div className="p-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3 print:hidden">
@@ -136,34 +136,34 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
         </div>
 
         {/* Printable Medical Document Body */}
-        <div className="p-8 sm:p-10 space-y-6 overflow-y-auto print:p-0 print:overflow-visible text-slate-900 font-sans print:m-0">
+        <div className="p-8 sm:p-10 space-y-6 overflow-y-auto print:p-0 print:overflow-visible text-slate-900 dark:text-white font-sans print:m-0">
           
           {/* Header with Hospital & Academic Branding */}
           <div className="flex justify-between items-start border-b-2 border-slate-900 pb-5">
             <div className="space-y-1">
               <div className="flex items-center space-x-2">
-                <span className="text-2xl font-black tracking-tight text-slate-900 uppercase">
+                <span className="text-2xl font-black tracking-tight text-slate-900 dark:text-white uppercase">
                   DERMALYTICS
                 </span>
                 <span className="text-xs font-bold uppercase tracking-widest text-sky-700 bg-sky-100 border border-sky-200 px-2 py-0.5 rounded">
                   Clinical Telemetry
                 </span>
               </div>
-              <p className="text-xs font-bold text-slate-700">
+              <p className="text-xs font-bold text-slate-700 dark:text-slate-200">
                 AI-Driven Dermatological & Trichological Assessment System
               </p>
-              <p className="text-[11px] text-slate-500 font-medium">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
                 Hamdard University Faculty of Engineering Sciences & Technology (FEST) • Karachi, Pakistan
               </p>
               <p className="text-[10px] text-slate-400 font-mono mt-1">
-                Report ID: <span className="font-bold text-slate-700">{reportId}</span> • Issue Date: {formatDate(timestamp)}
+                Report ID: <span className="font-bold text-slate-700 dark:text-slate-200">{reportId}</span> • Issue Date: {formatDate(timestamp)}
               </p>
             </div>
 
             {/* Scannable QR Code Box */}
-            <div className="text-center flex flex-col items-center pl-4 border-l border-slate-200">
+            <div className="text-center flex flex-col items-center pl-4 border-l border-slate-200 dark:border-slate-800">
               {qrCodeUrl ? (
-                <div className="p-1 bg-white border border-slate-300 rounded-xl shadow-sm">
+                <div className="p-1 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl shadow-sm">
                   <img 
                     src={qrCodeUrl} 
                     alt="Authentic Verification QR Code" 
@@ -171,11 +171,11 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
                   />
                 </div>
               ) : (
-                <div className="w-24 h-24 bg-slate-100 rounded-xl flex items-center justify-center text-slate-400 text-xs">
+                <div className="w-24 h-24 bg-slate-100 dark:bg-slate-800 rounded-xl flex items-center justify-center text-slate-400 text-xs">
                   Loading QR...
                 </div>
               )}
-              <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500 mt-1 block">
+              <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-1 block">
                 Scan to Verify Record
               </span>
               <span className="text-[8px] font-mono text-slate-400 block max-w-[110px] truncate" title={verificationHash}>
@@ -185,12 +185,12 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
           </div>
 
           {/* Patient & Exam Metadata Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 text-xs">
             <div>
               <span className="text-slate-400 font-bold block text-[10px] uppercase tracking-wider">
                 {isUrdu ? 'مریض کا نام (Patient)' : 'Patient Name'}
               </span>
-              <span className="font-bold text-slate-800 text-sm">
+              <span className="font-bold text-slate-800 dark:text-slate-100 text-sm">
                 {user?.first_name ? `${user.first_name} ${user.last_name || ''}` : 'Ayesha Khan (Demo)'}
               </span>
               <span className="text-[10px] text-slate-400 block">ID: {user?.id || 'PT-9428'}</span>
@@ -200,7 +200,7 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
               <span className="text-slate-400 font-bold block text-[10px] uppercase tracking-wider">
                 {isUrdu ? 'معائنے کی قسم (Domain)' : 'Domain Analyzed'}
               </span>
-              <span className="font-bold text-slate-800 text-sm">
+              <span className="font-bold text-slate-800 dark:text-slate-100 text-sm">
                 {isSkin ? 'Skin Lesion (HAM10000)' : 'Scalp Trichoscopy'}
               </span>
               <span className="text-[10px] text-slate-400 block">
@@ -212,7 +212,7 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
               <span className="text-slate-400 font-bold block text-[10px] uppercase tracking-wider">
                 {isUrdu ? 'اے آئی ماڈل (Model)' : 'AI Architecture'}
               </span>
-              <span className="font-bold text-slate-800 text-sm">
+              <span className="font-bold text-slate-800 dark:text-slate-100 text-sm">
                 {prediction.model_name || (isSkin ? 'EfficientNetB3' : 'MobileNetV3')}
               </span>
               <span className="text-[10px] text-slate-400 block">
@@ -242,10 +242,10 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
               <span className="text-[10px] font-black uppercase tracking-widest text-sky-800 block">
                 {isUrdu ? 'بنیادی نتیجہ (Primary Classification)' : 'Primary Algorithmic Classification'}
               </span>
-              <h3 className={`text-xl font-black text-slate-900 mt-0.5 ${isUrdu ? 'font-urdu' : ''}`}>
+              <h3 className={`text-xl font-black text-slate-900 dark:text-white mt-0.5 ${isUrdu ? 'font-urdu' : ''}`}>
                 {conditionName}
               </h3>
-              <p className="text-xs text-slate-600 mt-0.5">
+              <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
                 {isUrdu 
                   ? 'کمپیوٹر ماڈل نے تصویر کے خدوخال اور رنگوں کے تجزیے سے یہ نتیجہ اخذ کیا۔'
                   : 'Feature maps indicate pigment architecture consistent with standard dermatoscopic baselines.'}
@@ -253,7 +253,7 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
             </div>
 
             <div className="text-right flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-sky-200">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 Statistical Confidence
               </span>
               <span className="text-2xl font-black text-sky-700">
@@ -265,26 +265,26 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
           {/* Photographic & Explainable AI (Grad-CAM) Visual Evidence */}
           <div className="space-y-2.5 print:break-inside-avoid">
             <div className="flex justify-between items-center">
-              <h4 className="text-xs font-black uppercase tracking-wider text-slate-800">
+              <h4 className="text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-100">
                 {isUrdu ? 'طبی تصویر اور ایکسرے طرز کا توجہ نقشہ (Grad-CAM)' : 'Photographic & Explainable AI (Grad-CAM) Visual Evidence'}
               </h4>
-              <span className="text-[10px] text-slate-500">Dual-Channel Resolution</span>
+              <span className="text-[10px] text-slate-500 dark:text-slate-400">Dual-Channel Resolution</span>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <div className="border border-slate-300 rounded-2xl overflow-hidden p-2.5 bg-slate-50 dark:bg-slate-800/60 text-center">
+              <div className="border border-slate-300 dark:border-slate-700 rounded-2xl overflow-hidden p-2.5 bg-slate-50 dark:bg-slate-800/60 text-center">
                 <img
                   src={assessment.image_url}
                   alt="Original Clinical Scan"
                   className="w-full h-48 sm:h-52 object-cover rounded-xl mx-auto shadow-sm"
                 />
-                <span className="text-[11px] font-bold text-slate-700 mt-2 block">
+                <span className="text-[11px] font-bold text-slate-700 dark:text-slate-200 mt-2 block">
                   Original Clinical Telemetry Photograph
                 </span>
                 <span className="text-[9px] text-slate-400 block">Raw Capture (Standardized Lighting)</span>
               </div>
 
-              <div className="border border-slate-300 rounded-2xl overflow-hidden p-2.5 bg-slate-50 dark:bg-slate-800/60 text-center">
+              <div className="border border-slate-300 dark:border-slate-700 rounded-2xl overflow-hidden p-2.5 bg-slate-50 dark:bg-slate-800/60 text-center">
                 <img
                   src={assessment.grad_cam_url || assessment.image_url}
                   alt="Grad-CAM Activation Heatmap"
@@ -293,7 +293,7 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
                 <span className="text-[11px] font-bold text-sky-700 mt-2 block">
                   Grad-CAM Visual Attention Heatmap
                 </span>
-                <span className="text-[9px] text-slate-500 block">
+                <span className="text-[9px] text-slate-500 dark:text-slate-400 block">
                   Red/Yellow = Maximum Model Influence • Blue = Normal Tissue
                 </span>
               </div>
@@ -303,20 +303,20 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
           {/* Dermatological Clinical Criteria Table */}
           {isSkin ? (
             <div className="space-y-2 print:break-inside-avoid">
-              <h4 className="text-xs font-black uppercase tracking-wider text-slate-800">
+              <h4 className="text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-100">
                 Dermatological ABCD Morphological Feature Analysis
               </h4>
-              <div className="border border-slate-200 rounded-2xl overflow-hidden text-xs">
+              <div className="border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden text-xs">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="bg-slate-100 text-slate-600 border-b border-slate-200">
+                    <tr className="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">
                       <th className="py-2.5 px-3 font-bold">Criteria</th>
                       <th className="py-2.5 px-3 font-bold">Clinical Observation</th>
                       <th className="py-2.5 px-3 font-bold">Score / Metric</th>
                       <th className="py-2.5 px-3 font-bold">Risk Assessment</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 text-slate-700">
+                  <tbody className="divide-y divide-slate-100 text-slate-700 dark:text-slate-200">
                     <tr>
                       <td className="py-2 px-3 font-bold">A - Asymmetry</td>
                       <td className="py-2 px-3">Bilateral contour symmetry observed across principal axes</td>
@@ -347,13 +347,13 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
             </div>
           ) : (
             <div className="space-y-2 print:break-inside-avoid">
-              <h4 className="text-xs font-black uppercase tracking-wider text-slate-800">
+              <h4 className="text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-100">
                 Trichological Quantitative Follicular Assessment
               </h4>
-              <div className="grid grid-cols-3 gap-3 border border-slate-200 rounded-2xl p-3 bg-slate-50 dark:bg-slate-800/60 text-xs text-center">
+              <div className="grid grid-cols-3 gap-3 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 bg-slate-50 dark:bg-slate-800/60 text-xs text-center">
                 <div>
                   <span className="text-slate-400 font-semibold block text-[10px]">Follicle Density</span>
-                  <span className="text-lg font-black text-slate-800">{prediction.metrics?.follicle_density || 82} / cm²</span>
+                  <span className="text-lg font-black text-slate-800 dark:text-slate-100">{prediction.metrics?.follicle_density || 82} / cm²</span>
                 </div>
                 <div>
                   <span className="text-slate-400 font-semibold block text-[10px]">Shaft Caliber (Diameter)</span>
@@ -368,11 +368,11 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
           )}
 
           {/* Plain-Language Patient Summary (English & Urdu) */}
-          <div className="p-4 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 space-y-1.5 print:break-inside-avoid">
-            <span className="text-[10px] font-black uppercase tracking-wider text-slate-500 block">
+          <div className="p-4 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-1.5 print:break-inside-avoid">
+            <span className="text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
               {isUrdu ? 'مریض اور اہل خانہ کے لیے آسان وضاحت:' : 'Plain-Language Patient Understanding Summary:'}
             </span>
-            <p className={`text-xs text-slate-700 leading-relaxed font-medium ${isUrdu ? 'font-urdu' : ''}`}>
+            <p className={`text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-medium ${isUrdu ? 'font-urdu' : ''}`}>
               {isUrdu 
                 ? 'یہ معائنہ ظاہر کرتا ہے کہ جلد کا یہ نشان فی الوقت پرسکون اور بے ضرر ہے۔ تاہم احتیاط کے طور پر مہینے میں ایک بار خود اس کی تصویر لے کر تسلسل چیک کریں اور تیز دھوپ میں سن سکرین کا استعمال کریں۔ اگر تل کے رنگ یا سائز میں تبدیلی نظر آئے تو فوراً ڈاکٹر کو دکھائیں۔'
                 : 'This lesion exhibits features consistent with a benign, stable spot. Routine monthly self-monitoring and sun protection (SPF 30+) are advised. If you ever notice abrupt changes in size, itching, bleeding, or color darkening, consult a physician promptly.'}
@@ -380,9 +380,9 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
           </div>
 
           {/* Attending Physician Review & Clinical Action Orders */}
-          <div className="border-2 border-slate-300 rounded-2xl p-5 space-y-5 bg-white print:break-inside-avoid">
-            <div className="flex justify-between items-center border-b border-slate-200 pb-2">
-              <span className="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center space-x-1.5">
+          <div className="border-2 border-slate-300 dark:border-slate-700 rounded-2xl p-5 space-y-5 bg-white dark:bg-slate-900 print:break-inside-avoid">
+            <div className="flex justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-2">
+              <span className="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white flex items-center space-x-1.5">
                 <Stethoscope className="w-4 h-4 text-sky-600" />
                 <span>Physician / Dermatologist Clinical Review & Action Plan</span>
               </span>
@@ -390,7 +390,7 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
             </div>
 
             {/* Doctor Checkbox Options */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-slate-700">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-slate-700 dark:text-slate-200">
               <label className="flex items-center space-x-2">
                 <input type="checkbox" className="rounded text-sky-600" defaultChecked={prediction.risk_level === 'low'} />
                 <span>Routine 6-Month Review</span>
@@ -415,34 +415,34 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
                 Doctor’s Diagnostic Notes / Clinical Impression:
               </span>
               {doctorReview?.status === 'completed' || doctorReview?.status === 'reviewed' ? (
-                <div className="p-3 bg-emerald-50/60 rounded-xl border border-emerald-200 text-xs text-slate-800 space-y-1">
+                <div className="p-3 bg-emerald-50/60 rounded-xl border border-emerald-200 text-xs text-slate-800 dark:text-slate-100 space-y-1">
                   <p className="font-bold text-emerald-950">
                     Impression: {doctorReview.clinical_impression}
                   </p>
                   {doctorReview.doctor_notes && (
-                    <p className="text-slate-600 italic">
+                    <p className="text-slate-600 dark:text-slate-300 italic">
                       "{doctorReview.doctor_notes}"
                     </p>
                   )}
                   {doctorReview.recommended_action && (
-                    <p className="text-slate-700 text-[11px] font-semibold">
+                    <p className="text-slate-700 dark:text-slate-200 text-[11px] font-semibold">
                       Plan: {doctorReview.recommended_action} (Follow-up: {doctorReview.follow_up_days || 30} days)
                     </p>
                   )}
                 </div>
               ) : (
                 <>
-                  <div className="h-10 border-b border-dashed border-slate-300"></div>
-                  <div className="h-6 border-b border-dashed border-slate-300"></div>
+                  <div className="h-10 border-b border-dashed border-slate-300 dark:border-slate-700"></div>
+                  <div className="h-6 border-b border-dashed border-slate-300 dark:border-slate-700"></div>
                 </>
               )}
             </div>
 
             {/* Signature & Hospital Stamp Blocks */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-4 border-t border-slate-200 text-xs text-slate-600">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-4 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300">
               <div>
                 <span className="text-slate-400 block text-[10px] uppercase">Examining Dermatologist</span>
-                <span className="font-bold text-slate-800 block mt-1">
+                <span className="font-bold text-slate-800 dark:text-slate-100 block mt-1">
                   {doctorReview?.doctor?.full_name || 'Dr. _______________________'}
                 </span>
                 <span className="text-[10px] text-slate-400">
@@ -461,7 +461,7 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
               <div className={`border rounded-xl p-2 text-center flex flex-col items-center justify-center text-[10px] ${
                 (doctorReview?.status === 'completed' || doctorReview?.status === 'reviewed')
                   ? 'border-emerald-400 bg-emerald-50 text-emerald-800 font-bold'
-                  : 'border-dashed border-slate-300 bg-slate-50 text-slate-400'
+                  : 'border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-400'
               }`}>
                 {doctorReview?.status === 'completed' || doctorReview?.status === 'reviewed' ? (
                   <>
@@ -476,7 +476,7 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
           </div>
 
           {/* Medical Device & Software Legal Disclaimer */}
-          <div className="pt-2 text-[9.5px] text-slate-400 leading-normal border-t border-slate-200">
+          <div className="pt-2 text-[9.5px] text-slate-400 leading-normal border-t border-slate-200 dark:border-slate-800">
             <strong>REGULATORY ADVISORY & ETHICAL AI DISCLAIMER:</strong> This clinical telemetry document was generated by the Dermalytics Explainable AI Platform at Hamdard University. It serves strictly as an assistive second-opinion tool for certified healthcare providers and does not replace in-person histopathological diagnosis. If acute melanoma or rapid lesion transformation is suspected, physical clinical excision and pathology remain the gold standard.
           </div>
 

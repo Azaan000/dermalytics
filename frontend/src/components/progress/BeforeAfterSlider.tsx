@@ -109,20 +109,20 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
     : primaryAfter.image_url;
 
   return (
-    <div className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden space-y-5 p-6 animate-fadeIn text-base">
+    <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden space-y-5 p-6 animate-fadeIn text-base transition-colors">
       
       {/* Header & Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
         <div className="space-y-1">
           <div className="flex items-center space-x-2">
-            <div className="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold">
+            <div className="w-9 h-9 rounded-xl bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 flex items-center justify-center font-bold">
               <SplitSquareVertical className="w-5 h-5" />
             </div>
             <div>
-              <h3 className={`text-lg font-black text-slate-900 ${isUrdu ? 'font-urdu' : ''}`}>
+              <h3 className={`text-lg font-black text-slate-900 dark:text-white ${isUrdu ? 'font-urdu' : ''}`}>
                 {isUrdu ? 'انٹرایکٹو بیفور / آفٹر موازنہ سلائیڈر' : 'Interactive Before & After Evolution Slider'}
               </h3>
-              <p className="text-xs text-slate-500 font-medium">
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                 {isUrdu 
                   ? 'سلائیڈر کو دائیں اور بائیں گھما کر وقت کے ساتھ تبدیلی کا براہ راست معائنہ کریں'
                   : 'Drag the split divider left and right to inspect structural progression over time'}
@@ -134,13 +134,13 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
         {/* Action Controls */}
         <div className="flex flex-wrap items-center gap-2">
           {/* Photo vs Grad-CAM View Switch */}
-          <div className="bg-slate-100 p-1 rounded-xl flex space-x-1 text-xs font-bold border border-slate-200">
+          <div className="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex space-x-1 text-xs font-bold border border-slate-200 dark:border-slate-700">
             <button
               onClick={() => setViewMode('photo')}
               className={`px-3 py-1.5 rounded-lg transition-all ${
                 viewMode === 'photo'
-                  ? 'bg-white text-sky-700 shadow-sm'
-                  : 'text-slate-500 hover:text-slate-900'
+                  ? 'bg-white dark:bg-slate-700 text-sky-700 dark:text-sky-300 shadow-sm'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               📷 Photo
@@ -149,11 +149,11 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
               onClick={() => setViewMode('gradcam')}
               className={`px-3 py-1.5 rounded-lg transition-all flex items-center space-x-1 ${
                 viewMode === 'gradcam'
-                  ? 'bg-white text-indigo-700 shadow-sm'
-                  : 'text-slate-500 hover:text-slate-900'
+                  ? 'bg-white dark:bg-slate-700 text-indigo-700 dark:text-indigo-300 shadow-sm'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              <Layers className="w-3.5 h-3.5 text-indigo-600" />
+              <Layers className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
               <span>Grad-CAM</span>
             </button>
           </div>
@@ -161,17 +161,17 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
           {/* Swap Button */}
           <button
             onClick={() => setSwapped(!swapped)}
-            className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5"
+            className="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5"
             title="Swap Before & After images"
           >
-            <ArrowLeftRight className="w-3.5 h-3.5 text-slate-600" />
+            <ArrowLeftRight className="w-3.5 h-3.5 text-slate-600 dark:text-slate-300" />
             <span className={isUrdu ? 'font-urdu' : ''}>{isUrdu ? 'ترتیب بدلیں' : 'Swap'}</span>
           </button>
 
           {onClose && (
             <button
               onClick={onClose}
-              className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition-colors"
+              className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors"
             >
               <X className="w-5 h-5" />
             </button>

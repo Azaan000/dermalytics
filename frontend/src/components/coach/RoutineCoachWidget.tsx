@@ -111,18 +111,15 @@ export const RoutineCoachWidget: React.FC = () => {
       {!isOpen && (
         <button
           onClick={() => { setIsOpen(true); setHasUnread(false); }}
-          className="group flex items-center space-x-2 bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-white p-3.5 sm:px-4 sm:py-3 rounded-full shadow-2xl hover:shadow-orange-500/40 hover:scale-105 transition-all duration-300 border-2 border-white/30 backdrop-blur-md"
+          className="group flex items-center justify-center bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-white p-3.5 rounded-full shadow-2xl hover:shadow-orange-500/40 hover:scale-105 transition-all duration-300 border-2 border-white/30 backdrop-blur-md"
           title="Open Daily Routine Coach"
         >
           <div className="relative flex-shrink-0">
-            <Sun className="w-5 h-5 sm:w-6 sm:h-6" />
+            <Sun className="w-6 h-6" />
             {hasUnread && (
               <span className="absolute -top-1 -right-1 w-2 h-2 bg-emerald-400 border border-white rounded-full animate-ping" />
             )}
           </div>
-          <span className={`text-xs font-black tracking-wide hidden sm:block whitespace-nowrap ${language === 'ur' ? 'font-urdu' : ''}`}>
-            {language === 'ur' ? 'سن کیئر' : 'Daily Coach'}
-          </span>
         </button>
       )}
 

@@ -28,19 +28,19 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart, onExploreDemo
       {/* Hero Section */}
       <section className="relative pt-6 sm:pt-12 pb-16 text-center max-w-4xl mx-auto px-4 space-y-6">
         
-        <div className="inline-flex items-center space-x-2 bg-sky-50 border border-sky-200 px-4 py-1.5 rounded-full text-xs font-bold text-sky-800 shadow-sm animate-bounce">
-          <GraduationCap className="w-4 h-4 text-sky-600" />
+        <div className="inline-flex items-center space-x-2 bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 px-4 py-1.5 rounded-full text-xs font-bold text-sky-800 dark:text-sky-300 shadow-sm animate-bounce">
+          <GraduationCap className="w-4 h-4 text-sky-600 dark:text-sky-400" />
           <span>Final Year Project — Hamdard University Karachi</span>
         </div>
 
-        <h1 className="text-4xl sm:text-6xl font-black text-slate-900 tracking-tight leading-[1.1] font-sans">
+        <h1 className="text-4xl sm:text-6xl font-black text-slate-900 dark:text-white tracking-tight leading-[1.1] font-sans">
           Intelligent AI Skin & Hair <br className="hidden sm:inline" />
-          <span className="bg-gradient-to-r from-sky-600 via-sky-700 to-teal-600 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-sky-600 via-sky-700 to-teal-600 dark:from-sky-400 dark:via-sky-300 dark:to-teal-400 bg-clip-text text-transparent">
             Health Assessment Platform
           </span>
         </h1>
 
-        <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+        <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
           Combining deep convolutional neural networks with <strong>Grad-CAM Explainable AI</strong> to deliver transparent skin lesion screening, trichological hair density telemetry, and longitudinal health tracking.
         </p>
 
@@ -65,14 +65,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart, onExploreDemo
 
           <button
             onClick={onExploreDemo}
-            className="w-full sm:w-auto px-6 py-4 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-2xl text-sm font-bold border border-slate-300 transition-all"
+            className="w-full sm:w-auto px-6 py-4 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-white rounded-2xl text-sm font-bold border border-slate-300 dark:border-slate-700 transition-all"
           >
             Launch Live Demo
           </button>
         </div>
 
         {/* Confidence & Disclaimer Tag */}
-        <p className="text-xs text-slate-400 font-medium">
+        <p className="text-xs text-slate-400 dark:text-slate-500 font-medium">
           Preliminary screening aid • 100% Client-side anonymization • Calibrated on HAM10000 & ISIC benchmark datasets
         </p>
       </section>
@@ -80,48 +80,48 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart, onExploreDemo
       {/* 4 Pillars Grid */}
       <section className="max-w-6xl mx-auto px-4">
         <div className="text-center space-y-2 mb-12">
-          <h2 className="text-xs font-bold uppercase tracking-widest text-sky-600">Core Architecture</h2>
-          <h3 className="text-2xl sm:text-3xl font-black text-slate-900">Why Dermalytics Sets A New Standard</h3>
+          <h2 className="text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-sky-400">Core Architecture</h2>
+          <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Why Dermalytics Sets A New Standard</h3>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           
-          <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-3 hover:border-sky-300 transition-colors">
-            <div className="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center font-bold">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-3 hover:border-sky-300 dark:hover:border-sky-700 transition-colors">
+            <div className="w-12 h-12 rounded-2xl bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-400 flex items-center justify-center font-bold">
               <Stethoscope className="w-6 h-6" />
             </div>
-            <h4 className="text-base font-bold text-slate-900">Dual-Domain Diagnosis</h4>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <h4 className="text-base font-bold text-slate-900 dark:text-white">Dual-Domain Diagnosis</h4>
+            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
               Unified assessment pipeline supporting 7-class dermoscopic classification and trichological hair loss staging in one platform.
             </p>
           </div>
 
-          <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-3 hover:border-sky-300 transition-colors">
-            <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center font-bold">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-3 hover:border-sky-300 dark:hover:border-sky-700 transition-colors">
+            <div className="w-12 h-12 rounded-2xl bg-teal-50 dark:bg-teal-950 text-teal-600 dark:text-teal-400 flex items-center justify-center font-bold">
               <Layers className="w-6 h-6" />
             </div>
-            <h4 className="text-base font-bold text-slate-900">Grad-CAM Explainability</h4>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <h4 className="text-base font-bold text-slate-900 dark:text-white">Grad-CAM Explainability</h4>
+            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
               Eliminates the "black-box" dilemma with interactive spatial saliency heatmaps highlighting exact regions driving model predictions.
             </p>
           </div>
 
-          <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-3 hover:border-sky-300 transition-colors">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-3 hover:border-sky-300 dark:hover:border-sky-700 transition-colors">
+            <div className="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold">
               <Clock className="w-6 h-6" />
             </div>
-            <h4 className="text-base font-bold text-slate-900">Longitudinal History</h4>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <h4 className="text-base font-bold text-slate-900 dark:text-white">Longitudinal History</h4>
+            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
               Structured scan-to-scan comparisons and density trajectory monitoring to objectively measure treatment response over months.
             </p>
           </div>
 
-          <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-3 hover:border-sky-300 transition-colors">
-            <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center font-bold">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-3 hover:border-sky-300 dark:hover:border-sky-700 transition-colors">
+            <div className="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center font-bold">
               <ShieldCheck className="w-6 h-6" />
             </div>
-            <h4 className="text-base font-bold text-slate-900">Clinical Safety Triage</h4>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <h4 className="text-base font-bold text-slate-900 dark:text-white">Clinical Safety Triage</h4>
+            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
               Rigorous safety thresholds: predictions below 80% confidence or high-risk lesions automatically prompt a physician consultation directive.
             </p>
           </div>

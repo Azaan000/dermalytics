@@ -140,7 +140,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
       {/* KPI Stats Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between transition-colors">
+        <div className="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 border-t-2 border-t-sky-400 dark:border-t-sky-500 shadow-sm hover:shadow-[0_0_24px_rgba(14,165,233,0.22)] hover:border-sky-300 dark:hover:border-sky-700 flex items-center justify-between transition-all cursor-default">
           <div>
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Total Scans</span>
             <h3 className="text-2xl font-black text-slate-900 dark:text-white mt-1">{recentAssessments.length}</h3>
@@ -154,7 +154,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between transition-colors">
+        <div className="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 border-t-2 border-t-indigo-400 dark:border-t-indigo-500 shadow-sm hover:shadow-[0_0_24px_rgba(99,102,241,0.22)] hover:border-indigo-300 dark:hover:border-indigo-700 flex items-center justify-between transition-all cursor-default">
           <div>
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Skin Lesions</span>
             <h3 className="text-2xl font-black text-slate-900 dark:text-white mt-1">{skinCount}</h3>
@@ -165,7 +165,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between transition-colors">
+        <div className="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 border-t-2 border-t-teal-400 dark:border-t-teal-500 shadow-sm hover:shadow-[0_0_24px_rgba(20,184,166,0.22)] hover:border-teal-300 dark:hover:border-teal-700 flex items-center justify-between transition-all cursor-default">
           <div>
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Scalp Assessments</span>
             <h3 className="text-2xl font-black text-slate-900 dark:text-white mt-1">{hairCount}</h3>
@@ -176,7 +176,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between transition-colors">
+        <div className="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 border-t-2 border-t-rose-400 dark:border-t-rose-500 shadow-sm hover:shadow-[0_0_24px_rgba(244,63,94,0.22)] hover:border-rose-300 dark:hover:border-rose-700 flex items-center justify-between transition-all cursor-default">
           <div>
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Triage Flags</span>
             <h3 className="text-2xl font-black text-slate-900 dark:text-white mt-1">{highRiskCount}</h3>

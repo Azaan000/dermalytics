@@ -31,10 +31,10 @@ export const ImageQualityHelper: React.FC<ImageQualityHelperProps> = ({
   const isUrdu = language === 'ur';
 
   const tierColors = {
-    excellent: 'text-emerald-700 bg-emerald-50 border-emerald-300 ring-emerald-400',
-    good: 'text-sky-700 bg-sky-50 border-sky-300 ring-sky-400',
-    fair: 'text-amber-700 bg-amber-50 border-amber-300 ring-amber-400',
-    poor: 'text-rose-700 bg-rose-50 border-rose-300 ring-rose-400',
+    excellent: 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border-emerald-300 dark:border-emerald-800 ring-emerald-400',
+    good: 'text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/60 border-sky-300 dark:border-sky-800 ring-sky-400',
+    fair: 'text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 border-amber-300 dark:border-amber-800 ring-amber-400',
+    poor: 'text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60 border-rose-300 dark:border-rose-800 ring-rose-400',
   }[report.tier];
 
   const scoreBadgeBg = {
@@ -45,19 +45,19 @@ export const ImageQualityHelper: React.FC<ImageQualityHelperProps> = ({
   }[report.tier];
 
   return (
-    <div className="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4 animate-fadeIn text-sm">
+    <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4 animate-fadeIn text-sm transition-colors">
       
       {/* Top Header & Quality Score */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold">
+          <div className="w-10 h-10 rounded-2xl bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 flex items-center justify-center font-bold">
             <Camera className="w-5 h-5" />
           </div>
           <div>
-            <h3 className={`text-base font-black text-slate-900 ${isUrdu ? 'font-urdu' : ''}`}>
+            <h3 className={`text-base font-black text-slate-900 dark:text-white ${isUrdu ? 'font-urdu' : ''}`}>
               {isUrdu ? 'تصویر کا کوالٹی اور فوکس ٹیسٹ' : 'Smart Photo Quality & Distance Check'}
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               {isUrdu ? 'مصنوعی ذہانت کے درست نتیجے کے لیے کوالٹی کی جانچ' : 'Pre-flight check for clear focus, lighting & framing'}
             </p>
           </div>
@@ -79,66 +79,66 @@ export const ImageQualityHelper: React.FC<ImageQualityHelperProps> = ({
         
         {/* Sharpness Card */}
         <div className={`p-3.5 rounded-2xl border text-xs space-y-1 ${
-          report.sharpness.passed ? 'bg-emerald-50/60 border-emerald-200' : 'bg-amber-50/70 border-amber-200'
+          report.sharpness.passed ? 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/60' : 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800/60'
         }`}>
           <div className="flex items-center justify-between font-bold">
-            <div className="flex items-center space-x-1.5 text-slate-800">
-              <Focus className="w-3.5 h-3.5 text-sky-600" />
+            <div className="flex items-center space-x-1.5 text-slate-800 dark:text-slate-200">
+              <Focus className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
               <span className={isUrdu ? 'font-urdu' : ''}>
                 {isUrdu ? report.sharpness.nameUr : report.sharpness.name}
               </span>
             </div>
             {report.sharpness.passed ? (
-              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             ) : (
-              <AlertTriangle className="w-4 h-4 text-amber-600" />
+              <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400" />
             )}
           </div>
-          <p className={`text-[11px] text-slate-600 leading-snug ${isUrdu ? 'font-urdu' : ''}`}>
+          <p className={`text-[11px] text-slate-600 dark:text-slate-400 leading-snug ${isUrdu ? 'font-urdu' : ''}`}>
             {isUrdu ? report.sharpness.detailUr : report.sharpness.detail}
           </p>
         </div>
 
         {/* Lighting Card */}
         <div className={`p-3.5 rounded-2xl border text-xs space-y-1 ${
-          report.lighting.passed ? 'bg-emerald-50/60 border-emerald-200' : 'bg-amber-50/70 border-amber-200'
+          report.lighting.passed ? 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/60' : 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800/60'
         }`}>
           <div className="flex items-center justify-between font-bold">
-            <div className="flex items-center space-x-1.5 text-slate-800">
-              <Sun className="w-3.5 h-3.5 text-amber-500" />
+            <div className="flex items-center space-x-1.5 text-slate-800 dark:text-slate-200">
+              <Sun className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" />
               <span className={isUrdu ? 'font-urdu' : ''}>
                 {isUrdu ? report.lighting.nameUr : report.lighting.name}
               </span>
             </div>
             {report.lighting.passed ? (
-              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             ) : (
-              <AlertTriangle className="w-4 h-4 text-amber-600" />
+              <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400" />
             )}
           </div>
-          <p className={`text-[11px] text-slate-600 leading-snug ${isUrdu ? 'font-urdu' : ''}`}>
+          <p className={`text-[11px] text-slate-600 dark:text-slate-400 leading-snug ${isUrdu ? 'font-urdu' : ''}`}>
             {isUrdu ? report.lighting.detailUr : report.lighting.detail}
           </p>
         </div>
 
         {/* Glare Card */}
         <div className={`p-3.5 rounded-2xl border text-xs space-y-1 ${
-          report.glare.passed ? 'bg-emerald-50/60 border-emerald-200' : 'bg-amber-50/70 border-amber-200'
+          report.glare.passed ? 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/60' : 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800/60'
         }`}>
           <div className="flex items-center justify-between font-bold">
-            <div className="flex items-center space-x-1.5 text-slate-800">
-              <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
+            <div className="flex items-center space-x-1.5 text-slate-800 dark:text-slate-200">
+              <Sparkles className="w-3.5 h-3.5 text-indigo-500 dark:text-indigo-400" />
               <span className={isUrdu ? 'font-urdu' : ''}>
                 {isUrdu ? report.glare.nameUr : report.glare.name}
               </span>
             </div>
             {report.glare.passed ? (
-              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             ) : (
-              <AlertTriangle className="w-4 h-4 text-amber-600" />
+              <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400" />
             )}
           </div>
-          <p className={`text-[11px] text-slate-600 leading-snug ${isUrdu ? 'font-urdu' : ''}`}>
+          <p className={`text-[11px] text-slate-600 dark:text-slate-400 leading-snug ${isUrdu ? 'font-urdu' : ''}`}>
             {isUrdu ? report.glare.detailUr : report.glare.detail}
           </p>
         </div>
@@ -146,13 +146,13 @@ export const ImageQualityHelper: React.FC<ImageQualityHelperProps> = ({
       </div>
 
       {/* Distance & Advice Box */}
-      <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex items-start space-x-3 text-xs">
-        <ShieldCheck className="w-5 h-5 text-sky-600 flex-shrink-0 mt-0.5" />
+      <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 flex items-start space-x-3 text-xs">
+        <ShieldCheck className="w-5 h-5 text-sky-600 dark:text-sky-400 flex-shrink-0 mt-0.5" />
         <div className="space-y-0.5">
-          <span className="font-bold text-slate-800 block">
+          <span className="font-bold text-slate-800 dark:text-slate-200 block">
             {isUrdu ? 'کیمرے کے فاصلے اور اینگل کی رہنمائی:' : 'Camera Distance & Framing Guide:'}
           </span>
-          <p className={`text-slate-600 leading-relaxed ${isUrdu ? 'font-urdu' : ''}`}>
+          <p className={`text-slate-600 dark:text-slate-400 leading-relaxed ${isUrdu ? 'font-urdu' : ''}`}>
             {isUrdu ? report.recommendationUr : report.recommendationEn}
           </p>
         </div>
@@ -163,7 +163,7 @@ export const ImageQualityHelper: React.FC<ImageQualityHelperProps> = ({
         <button
           onClick={onRetake}
           disabled={isAnalyzing}
-          className="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl hover:bg-slate-100 transition-colors flex items-center space-x-1.5"
+          className="text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center space-x-1.5"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           <span className={isUrdu ? 'font-urdu' : ''}>

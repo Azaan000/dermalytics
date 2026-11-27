@@ -199,7 +199,7 @@ export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
             className={`px-4 py-2.5 rounded-2xl text-xs font-black transition-all flex items-center space-x-2 shadow-sm ${
               isSpeaking
                 ? 'bg-rose-600 hover:bg-rose-700 text-white animate-pulse'
-                : 'bg-white hover:bg-slate-50 text-slate-800 border border-slate-300'
+                : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700'
             }`}
           >
             {isSpeaking ? (
@@ -209,7 +209,7 @@ export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
               </>
             ) : (
               <>
-                <Volume2 className="w-4 h-4 text-sky-600" />
+                <Volume2 className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                 <span className={language === 'ur' ? 'font-urdu' : ''}>{t('common.listen')}</span>
               </>
             )}
@@ -221,31 +221,31 @@ export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         
         {/* Card 1: Primary Finding */}
-        <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-4">
-          <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between space-y-4 transition-colors">
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
             {language === 'ur' 
               ? (isSkin ? 'بنیادی تشخیص' : 'بالوں کی کثافت') 
               : (isSkin ? 'Most Likely Condition' : 'Hair Fullness Rating')}
           </span>
           <div>
-            <h3 className="text-2xl font-black text-slate-900 tracking-tight">
+            <h3 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">
               {isSkin ? prediction.class : `${prediction.density_score || 85} / 100`}
             </h3>
-            <p className={`text-sm text-slate-600 font-bold mt-1 ${language === 'ur' ? 'font-urdu' : ''}`}>
+            <p className={`text-sm text-slate-600 dark:text-slate-300 font-bold mt-1 ${language === 'ur' ? 'font-urdu' : ''}`}>
               {activeInfo.name}
             </p>
           </div>
-          <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
-            <span className="text-slate-500">{t('common.accuracy')}:</span>
-            <span className="font-extrabold text-sky-600 text-base">
+          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-sm">
+            <span className="text-slate-500 dark:text-slate-400">{t('common.accuracy')}:</span>
+            <span className="font-extrabold text-sky-600 dark:text-sky-400 text-base">
               {isSkin ? `${prediction.confidence || 94.8}%` : `${prediction.density_score || 85}%`}
             </span>
           </div>
         </div>
 
         {/* Card 2: Risk / Safety Level */}
-        <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-4">
-          <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between space-y-4 transition-colors">
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
             {language === 'ur' ? 'خطرے کا درجہ' : (isSkin ? 'Safety & Urgency Level' : 'Hair Loss Stage')}
           </span>
           <div>
@@ -254,47 +254,47 @@ export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
                 {riskInfo.label}
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-slate-500 font-medium mt-2">
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-2">
               {isSkin 
                 ? (prediction.risk_level === 'high' ? 'Doctor checkup strongly advised' : 'Normal, benign-looking pattern') 
                 : (prediction.hairline_type || 'Hairline symmetry check')}
             </p>
           </div>
-          <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
-            <span className="text-slate-500">Status:</span>
-            <span className="font-bold text-slate-700">Verified</span>
+          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-sm">
+            <span className="text-slate-500 dark:text-slate-400">Status:</span>
+            <span className="font-bold text-slate-700 dark:text-slate-200">Verified</span>
           </div>
         </div>
 
         {/* Card 3: What You Should Do */}
-        <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-4">
-          <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between space-y-4 transition-colors">
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
             {language === 'ur' ? 'تجویز کردہ احتیاط' : 'What You Should Do'}
           </span>
           <div>
-            <p className={`text-sm text-slate-700 leading-relaxed font-medium ${language === 'ur' ? 'font-urdu' : ''}`}>
+            <p className={`text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-medium ${language === 'ur' ? 'font-urdu' : ''}`}>
               {activeInfo.advice}
             </p>
           </div>
-          <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
-            <span className="text-slate-500">{language === 'ur' ? 'اگلا معائنہ:' : 'Next check:'}</span>
-            <span className="font-bold text-slate-700">{language === 'ur' ? '30 دن بعد' : 'In 30 days'}</span>
+          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-sm">
+            <span className="text-slate-500 dark:text-slate-400">{language === 'ur' ? 'اگلا معائنہ:' : 'Next check:'}</span>
+            <span className="font-bold text-slate-700 dark:text-slate-200">{language === 'ur' ? '30 دن بعد' : 'In 30 days'}</span>
           </div>
         </div>
 
       </div>
 
       {/* Easy-to-Understand Breakdown Section */}
-      <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
-        <div className="flex items-center space-x-3 pb-3 border-b border-slate-100">
-          <Activity className="w-6 h-6 text-sky-600" />
+      <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-5 transition-colors">
+        <div className="flex items-center space-x-3 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <Activity className="w-6 h-6 text-sky-600 dark:text-sky-400" />
           <div>
-            <h3 className={`text-lg font-bold text-slate-900 ${language === 'ur' ? 'font-urdu' : ''}`}>
+            <h3 className={`text-lg font-bold text-slate-900 dark:text-white ${language === 'ur' ? 'font-urdu' : ''}`}>
               {language === 'ur' 
                 ? (isSkin ? 'کمپیوٹر کے چیک کردہ تمام امکانی نشانات' : 'بالوں کی صحت کے پیمانے')
                 : (isSkin ? 'All Skin Conditions Checked by the AI' : 'Your Hair & Scalp Health Measurements')}
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               {isSkin ? 'Detailed confidence breakdown across HAM10000 benchmark categories:' : 'Simple breakdown of what was measured in your photo:'}
             </p>
           </div>
@@ -306,22 +306,22 @@ export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
               const code = (cls.type || '').toLowerCase();
               const clsInfo = getSkinInfo(code);
               return (
-                <div key={i} className="space-y-1.5 bg-slate-50/70 p-3.5 rounded-2xl border border-slate-100">
+                <div key={i} className="space-y-1.5 bg-slate-50/70 dark:bg-slate-800/60 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-700/60">
                   <div className="flex justify-between items-center text-sm font-bold">
                     <div className="space-x-2">
-                      <span className="text-slate-900">{cls.class}</span>
-                      <span className={`text-slate-500 font-normal text-xs ${language === 'ur' ? 'font-urdu' : ''}`}>
+                      <span className="text-slate-900 dark:text-white">{cls.class}</span>
+                      <span className={`text-slate-500 dark:text-slate-400 font-normal text-xs ${language === 'ur' ? 'font-urdu' : ''}`}>
                         — {clsInfo.name}
                       </span>
                     </div>
-                    <span className="text-slate-900 font-extrabold text-base">{cls.confidence}%</span>
+                    <span className="text-slate-900 dark:text-white font-extrabold text-base">{cls.confidence}%</span>
                   </div>
-                  <div className="h-3 bg-slate-200 rounded-full overflow-hidden">
+                  <div className="h-3 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
                     <div
                       className={`h-full rounded-full transition-all duration-500 ${
                         i === 0
                           ? cls.risk_level === 'high' ? 'bg-rose-500' : 'bg-sky-600'
-                          : 'bg-slate-300'
+                          : 'bg-slate-300 dark:bg-slate-600'
                       }`}
                       style={{ width: `${Math.max(2, cls.confidence)}%` }}
                     />
@@ -332,25 +332,25 @@ export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
           </div>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div className="bg-slate-50 p-5 rounded-2xl text-center border border-slate-200">
-              <span className="text-xs text-slate-500 font-bold block">Hair Coverage</span>
-              <span className="text-2xl font-black text-slate-900 my-1 block">{prediction.metrics?.coverage_percentage || 85}%</span>
-              <span className="text-[11px] text-slate-500 block">How much scalp is covered</span>
+            <div className="bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl text-center border border-slate-200 dark:border-slate-700">
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-bold block">Hair Coverage</span>
+              <span className="text-2xl font-black text-slate-900 dark:text-white my-1 block">{prediction.metrics?.coverage_percentage || 85}%</span>
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 block">How much scalp is covered</span>
             </div>
-            <div className="bg-slate-50 p-5 rounded-2xl text-center border border-slate-200">
-              <span className="text-xs text-slate-500 font-bold block">Hair Fullness</span>
-              <span className="text-2xl font-black text-teal-600 my-1 block">{prediction.metrics?.follicle_density || 78}</span>
-              <span className="text-[11px] text-slate-500 block">Hairs per square area</span>
+            <div className="bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl text-center border border-slate-200 dark:border-slate-700">
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-bold block">Hair Fullness</span>
+              <span className="text-2xl font-black text-teal-600 dark:text-teal-400 my-1 block">{prediction.metrics?.follicle_density || 78}</span>
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 block">Hairs per square area</span>
             </div>
-            <div className="bg-slate-50 p-5 rounded-2xl text-center border border-slate-200">
-              <span className="text-xs text-slate-500 font-bold block">Hair Strand Thickness</span>
-              <span className="text-2xl font-black text-slate-900 my-1 block">{prediction.metrics?.hair_diameter || 0.065} mm</span>
-              <span className="text-[11px] text-slate-500 block">Average strand width</span>
+            <div className="bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl text-center border border-slate-200 dark:border-slate-700">
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-bold block">Hair Strand Thickness</span>
+              <span className="text-2xl font-black text-slate-900 dark:text-white my-1 block">{prediction.metrics?.hair_diameter || 0.065} mm</span>
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 block">Average strand width</span>
             </div>
-            <div className="bg-slate-50 p-5 rounded-2xl text-center border border-slate-200">
-              <span className="text-xs text-slate-500 font-bold block">Visible Scalp Skin</span>
-              <span className="text-2xl font-black text-amber-600 my-1 block">{prediction.metrics?.scalp_visibility || 15}%</span>
-              <span className="text-[11px] text-slate-500 block">Skin showing through hair</span>
+            <div className="bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl text-center border border-slate-200 dark:border-slate-700">
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-bold block">Visible Scalp Skin</span>
+              <span className="text-2xl font-black text-amber-600 dark:text-amber-400 my-1 block">{prediction.metrics?.scalp_visibility || 15}%</span>
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 block">Skin showing through hair</span>
             </div>
           </div>
         )}

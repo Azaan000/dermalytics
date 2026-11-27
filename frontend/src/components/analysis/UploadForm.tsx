@@ -280,10 +280,10 @@ export const UploadForm: React.FC<UploadFormProps> = ({ initialType = 'skin', on
                   <UploadCloud className="w-8 h-8" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-slate-800">
+                  <h3 className="text-base font-bold text-slate-800 dark:text-slate-100">
                     Upload {assessmentType === 'skin' ? 'Skin Lesion Photo' : 'Scalp Trichoscopy Image'}
                   </h3>
-                  <p className="text-xs text-slate-500 mt-1">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                     Drag and drop your dermoscopic photo, or browse from your device.
                   </p>
                 </div>
@@ -298,13 +298,13 @@ export const UploadForm: React.FC<UploadFormProps> = ({ initialType = 'skin', on
                   <button
                     type="button"
                     onClick={() => cameraInputRef.current?.click()}
-                    className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold border border-slate-200 transition-all flex items-center space-x-1.5"
+                    className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 transition-all flex items-center space-x-1.5"
                   >
                     <Camera className="w-3.5 h-3.5" />
                     <span>Camera</span>
                   </button>
                 </div>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-slate-400 dark:text-slate-500">
                   Supports JPEG, PNG, WebP up to 10MB. Automatically stripped of EXIF metadata.
                 </p>
               </div>
@@ -314,8 +314,8 @@ export const UploadForm: React.FC<UploadFormProps> = ({ initialType = 'skin', on
 
           {/* Pre-Analysis Smart Photo Quality & Distance Check */}
           {previewUrl && checkingQuality && (
-            <div className="bg-white rounded-2xl border border-sky-200 p-5 flex items-center justify-center space-x-3 text-sky-700 animate-pulse text-xs font-bold shadow-sm">
-              <Sparkles className="w-5 h-5 animate-spin text-sky-600" />
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-800 p-5 flex items-center justify-center space-x-3 text-sky-700 dark:text-sky-300 animate-pulse text-xs font-bold shadow-sm">
+              <Sparkles className="w-5 h-5 animate-spin text-sky-600 dark:text-sky-400" />
               <span className={isUrdu ? 'font-urdu text-sm' : ''}>
                 {isUrdu ? 'تصویر کا کوالٹی، فوکس اور روشنی کا ٹیسٹ جاری ہے...' : 'Testing image sharpness, lighting & camera distance...'}
               </span>
@@ -337,13 +337,13 @@ export const UploadForm: React.FC<UploadFormProps> = ({ initialType = 'skin', on
           )}
 
           {!previewUrl && (
-            <div className="bg-sky-50/80 border border-sky-200 rounded-2xl p-4 flex items-start space-x-3 text-xs text-sky-900 shadow-sm">
-              <Camera className="w-5 h-5 text-sky-600 flex-shrink-0 mt-0.5" />
+            <div className="bg-sky-50/80 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70 rounded-2xl p-4 flex items-start space-x-3 text-xs text-sky-900 dark:text-sky-200 shadow-sm">
+              <Camera className="w-5 h-5 text-sky-600 dark:text-sky-400 flex-shrink-0 mt-0.5" />
               <div className="space-y-0.5">
                 <span className={`font-bold block text-sm ${isUrdu ? 'font-urdu' : ''}`}>
                   {isUrdu ? 'کیمرے سے تصویر لینے کی اہم ہدایات:' : 'Clinical Camera Distance Guidance:'}
                 </span>
-                <p className={`text-slate-600 leading-relaxed ${isUrdu ? 'font-urdu' : ''}`}>
+                <p className={`text-slate-600 dark:text-slate-300 leading-relaxed ${isUrdu ? 'font-urdu' : ''}`}>
                   {isUrdu 
                     ? 'بہترین اور درست ترین نتائج کے لیے فون کے کیمرے کو جلد یا تل سے 10 سے 15 سینٹی میٹر فاصلے پر رکھیں۔ عام کمرے کی روشنی میں تصویر بنائیں اور براہ راست فلیش کی تیز چمک سے گریز کریں۔'
                     : 'For maximum AI diagnostic precision, hold your phone camera 10–15 cm from the skin lesion under natural, bright room lighting. Avoid direct flash glare.'}
@@ -354,12 +354,12 @@ export const UploadForm: React.FC<UploadFormProps> = ({ initialType = 'skin', on
 
           {/* Progress Modal Bar */}
           {isAnalyzing && (
-            <div className="bg-white rounded-2xl border border-sky-200 p-5 shadow-md space-y-3 animate-pulse">
-              <div className="flex justify-between text-xs font-bold text-slate-700">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-800 p-5 shadow-md space-y-3 animate-pulse">
+              <div className="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-200">
                 <span>{progressPhase}</span>
-                <span className="text-sky-600">{progressPercent}%</span>
+                <span className="text-sky-600 dark:text-sky-400">{progressPercent}%</span>
               </div>
-              <div className="h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+              <div className="h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700">
                 <div
                   className="h-full bg-gradient-to-r from-sky-500 to-teal-500 transition-all duration-300 rounded-full"
                   style={{ width: `${progressPercent}%` }}
@@ -371,14 +371,14 @@ export const UploadForm: React.FC<UploadFormProps> = ({ initialType = 'skin', on
 
         {/* Right Column: Benchmark Sample Library */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="bg-slate-50/80 rounded-3xl border border-slate-200 p-6 space-y-4">
+          <div className="bg-slate-50/80 dark:bg-slate-900/90 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 space-y-4 transition-colors">
             <div className="flex items-center space-x-2">
-              <Sparkles className="w-4 h-4 text-sky-600" />
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800">
+              <Sparkles className="w-4 h-4 text-sky-600 dark:text-sky-400" />
+              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-100">
                 Benchmark Sample Presets
               </h4>
             </div>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
               Don't have an image ready? Test immediately with verified benchmark clinical samples:
             </p>
 
@@ -389,27 +389,27 @@ export const UploadForm: React.FC<UploadFormProps> = ({ initialType = 'skin', on
                   onClick={() => handleSelectSample(sample)}
                   className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex items-center space-x-3 ${
                     selectedSample?.id === sample.id
-                      ? 'bg-sky-50 border-sky-400 shadow-sm ring-1 ring-sky-400'
-                      : 'bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50/80'
+                      ? 'bg-sky-50 dark:bg-sky-950/50 border-sky-400 dark:border-sky-500 shadow-sm ring-1 ring-sky-400'
+                      : 'bg-white dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50/80 dark:hover:bg-slate-800'
                   }`}
                 >
                   <img
                     src={sample.image_url}
                     alt={sample.name}
-                    className="w-14 h-14 rounded-xl object-cover border border-slate-200 flex-shrink-0"
+                    className="w-14 h-14 rounded-xl object-cover border border-slate-200 dark:border-slate-700 flex-shrink-0"
                   />
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between">
-                      <h5 className="text-xs font-bold text-slate-900 truncate">
+                    <div className="flex items-center justify-between gap-2">
+                      <h5 className="text-xs font-bold text-slate-900 dark:text-white truncate">
                         {sample.name}
                       </h5>
-                      <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded uppercase ${
-                        sample.risk === 'high' ? 'bg-rose-100 text-rose-700' : sample.risk === 'medium' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'
+                      <span className={`text-xs font-bold px-2 py-0.5 rounded-md uppercase flex-shrink-0 ${
+                        sample.risk === 'high' ? 'bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300' : sample.risk === 'medium' ? 'bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300' : 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
                       }`}>
                         {sample.risk} risk
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-500 truncate mt-0.5">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                       {sample.description}
                     </p>
                   </div>
@@ -417,8 +417,8 @@ export const UploadForm: React.FC<UploadFormProps> = ({ initialType = 'skin', on
               ))}
             </div>
 
-            <div className="bg-sky-100/60 rounded-xl p-3 text-[11px] text-sky-900 border border-sky-200 flex items-start space-x-2">
-              <CheckCircle2 className="w-4 h-4 text-sky-600 flex-shrink-0 mt-0.5" />
+            <div className="bg-sky-100/60 dark:bg-sky-950/50 rounded-xl p-3 text-[11px] text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-sky-800/60 flex items-start space-x-2">
+              <CheckCircle2 className="w-4 h-4 text-sky-600 dark:text-sky-400 flex-shrink-0 mt-0.5" />
               <span>
                 Clicking any preset loads verified dataset specimens and runs full 7-class or trichology inference with Grad-CAM overlays.
               </span>
