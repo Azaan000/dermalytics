@@ -111,23 +111,18 @@ export const RoutineCoachWidget: React.FC = () => {
       {!isOpen && (
         <button
           onClick={() => { setIsOpen(true); setHasUnread(false); }}
-          className="group flex items-center space-x-3 bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-white px-4 py-3.5 sm:px-5 sm:py-4 rounded-full shadow-2xl hover:shadow-orange-500/40 hover:scale-105 transition-all duration-300 border-2 border-white/30 backdrop-blur-md"
+          className="group flex items-center space-x-2 bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-white p-3.5 sm:px-4 sm:py-3 rounded-full shadow-2xl hover:shadow-orange-500/40 hover:scale-105 transition-all duration-300 border-2 border-white/30 backdrop-blur-md"
           title="Open Daily Routine Coach"
         >
-          <div className="relative">
-            <Sun className="w-6 h-6 sm:w-7 sm:h-7" />
+          <div className="relative flex-shrink-0">
+            <Sun className="w-5 h-5 sm:w-6 sm:h-6" />
             {hasUnread && (
-              <span className="absolute -top-1 -right-1 w-3 h-3 bg-emerald-400 border-2 border-white rounded-full animate-ping" />
+              <span className="absolute -top-1 -right-1 w-2 h-2 bg-emerald-400 border border-white rounded-full animate-ping" />
             )}
           </div>
-          <div className="hidden sm:block text-left">
-            <span className={`text-sm font-black tracking-wide block ${language === 'ur' ? 'font-urdu' : ''}`}>
-              {language === 'ur' ? 'روزمرہ سن کیئر اسسٹنٹ' : 'Daily Routine Coach'}
-            </span>
-            <span className="text-xs text-amber-100 font-bold block">
-              {weather ? `Sun Level: ${weather.uv_level} (UV ${weather.uv_index})` : (language === 'ur' ? 'صحت کے آسان مشورے' : 'Daily Health Tips')}
-            </span>
-          </div>
+          <span className={`text-xs font-black tracking-wide hidden sm:block whitespace-nowrap ${language === 'ur' ? 'font-urdu' : ''}`}>
+            {language === 'ur' ? 'سن کیئر' : 'Daily Coach'}
+          </span>
         </button>
       )}
 

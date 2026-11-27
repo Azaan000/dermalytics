@@ -185,19 +185,14 @@ export const AiChatWidget: React.FC = () => {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="group flex items-center space-x-2.5 bg-gradient-to-r from-sky-600 via-sky-700 to-teal-600 hover:from-sky-700 hover:to-teal-700 text-white px-4 py-3.5 rounded-full shadow-2xl hover:shadow-sky-500/30 hover:scale-105 transition-all duration-300 border border-white/20"
+          className="group flex items-center space-x-2 bg-gradient-to-r from-sky-600 via-sky-700 to-teal-600 hover:from-sky-700 hover:to-teal-700 text-white p-3.5 sm:px-4 sm:py-3 rounded-full shadow-2xl hover:shadow-sky-500/40 hover:scale-105 transition-all duration-300 border border-white/20"
           title="Open Dermalytics AI Knowledge Assistant"
         >
-          <div className="relative">
-            <Bot className="w-6 h-6" />
-            <span className={`absolute -top-1 -right-1 w-2.5 h-2.5 border-2 border-slate-900 rounded-full animate-pulse ${hasActiveKey ? 'bg-emerald-400' : 'bg-sky-400'}`} />
+          <div className="relative flex-shrink-0">
+            <Bot className="w-5 h-5 sm:w-6 sm:h-6" />
+            <span className={`absolute -top-1 -right-1 w-2 h-2 border border-white rounded-full animate-pulse ${hasActiveKey ? 'bg-emerald-400' : 'bg-sky-300'}`} />
           </div>
-          <div className="text-left hidden sm:block">
-            <span className="text-xs font-black tracking-wide block">Dermalytics AI</span>
-            <span className="text-[10px] text-sky-100 font-medium block">
-              {hasActiveKey ? 'Server AI Connected' : 'Clinical Knowledge Base'}
-            </span>
-          </div>
+          <span className="text-xs font-black tracking-wide hidden sm:block whitespace-nowrap">Dermalytics AI</span>
         </button>
       )}
 

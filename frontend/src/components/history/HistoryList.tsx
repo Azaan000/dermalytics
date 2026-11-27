@@ -62,30 +62,30 @@ export const HistoryList: React.FC<HistoryListProps> = ({
     <div className="max-w-6xl mx-auto space-y-8">
       
       {/* Header & Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
         <div>
           <div className="flex items-center space-x-2">
-            <Clock className="w-6 h-6 text-sky-600" />
-            <h2 className="text-xl font-black text-slate-900 tracking-tight">
+            <Clock className="w-6 h-6 text-sky-600 dark:text-sky-400" />
+            <h2 className="text-xl font-black text-slate-900 dark:text-white tracking-tight">
               Longitudinal Assessment Timeline
             </h2>
           </div>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Track condition stability, hair density trends, and compare dermatoscopic scans across visits.
           </p>
         </div>
 
         {/* Filter Pills */}
         <div className="flex items-center space-x-2">
-          <div className="bg-slate-100 p-1 rounded-xl flex space-x-1 text-xs font-semibold">
+          <div className="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex space-x-1 text-xs font-semibold">
             {(['all', 'skin', 'hair'] as const).map((t) => (
               <button
                 key={t}
                 onClick={() => setFilterType(t)}
                 className={`px-3 py-1.5 rounded-lg capitalize transition-all ${
                   filterType === t
-                    ? 'bg-white text-sky-700 shadow-sm font-bold'
-                    : 'text-slate-500 hover:text-slate-900'
+                    ? 'bg-white dark:bg-slate-700 text-sky-700 dark:text-sky-300 shadow-sm font-bold'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {t === 'all' ? 'All Scans' : t === 'skin' ? 'Skin Lesions' : 'Scalp & Hair'}
@@ -139,10 +139,10 @@ export const HistoryList: React.FC<HistoryListProps> = ({
 
       {/* History Cards Grid */}
       {filtered.length === 0 ? (
-        <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-3">
-          <Clock className="w-12 h-12 text-slate-300 mx-auto" />
-          <h3 className="text-base font-bold text-slate-700">No Assessment Records Found</h3>
-          <p className="text-xs text-slate-400 max-w-sm mx-auto">
+        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-12 text-center space-y-3">
+          <Clock className="w-12 h-12 text-slate-300 dark:text-slate-600 mx-auto" />
+          <h3 className="text-base font-bold text-slate-700 dark:text-slate-300">No Assessment Records Found</h3>
+          <p className="text-xs text-slate-400 dark:text-slate-500 max-w-sm mx-auto">
             Upload your first skin lesion or scalp image to start tracking your longitudinal health metrics.
           </p>
         </div>
@@ -156,8 +156,8 @@ export const HistoryList: React.FC<HistoryListProps> = ({
             return (
               <div
                 key={item.id}
-                className={`bg-white rounded-2xl border transition-all p-5 shadow-sm space-y-4 hover:shadow-md ${
-                  isSelected ? 'border-sky-500 ring-2 ring-sky-400' : 'border-slate-200'
+                className={`bg-white dark:bg-slate-900 rounded-2xl border transition-all p-5 shadow-sm space-y-4 hover:shadow-md dark:hover:shadow-slate-800/50 ${
+                  isSelected ? 'border-sky-500 ring-2 ring-sky-400' : 'border-slate-200 dark:border-slate-800'
                 }`}
               >
                 {/* Top Row */}
@@ -174,7 +174,7 @@ export const HistoryList: React.FC<HistoryListProps> = ({
                         <span>Hair</span>
                       </span>
                     )}
-                    <span className="text-[11px] text-slate-400 font-medium">
+                    <span className="text-[11px] text-slate-400 dark:text-slate-500 font-medium">
                       {formatDate(item.created_at)}
                     </span>
                   </div>
@@ -200,11 +200,11 @@ export const HistoryList: React.FC<HistoryListProps> = ({
                     className="w-16 h-16 rounded-xl object-cover border border-slate-200 flex-shrink-0"
                   />
                   <div className="flex-1 min-w-0">
-                    <h4 className="text-sm font-bold text-slate-900 truncate">
+                    <h4 className="text-sm font-bold text-slate-900 dark:text-white truncate">
                       {isSkin ? (pred.class || 'Skin Lesion') : (pred.thinning_stage || 'Scalp Assessment')}
                     </h4>
-                    <p className="text-xs text-slate-500 mt-0.5">
-                      Confidence: <span className="font-bold text-sky-600">{pred.confidence || pred.density_score || 90}%</span>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                      Confidence: <span className="font-bold text-sky-600 dark:text-sky-400">{pred.confidence || pred.density_score || 90}%</span>
                     </p>
                     <span className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-full uppercase mt-1 ${getRiskBadgeColor(pred.risk_level || pred.severity)}`}>
                       {pred.risk_level || pred.severity || 'Normal'}
@@ -213,7 +213,7 @@ export const HistoryList: React.FC<HistoryListProps> = ({
                 </div>
 
                 {/* Bottom Actions */}
-                <div className="flex items-center justify-between pt-3 border-t border-slate-100">
+                <div className="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
                   <div className="flex items-center space-x-2">
                     <button
                       onClick={() => onSelectAssessment(item)}

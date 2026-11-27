@@ -6,8 +6,8 @@
 
 @layer base {
   html {
-    /* Scale base font from standard 16px to 17.5px so all text across the app is noticeably bigger, comfortable, and easy to read */
-    font-size: 17.5px;
+    /* Standard comfortable base font size for crisp, uncrowded clinical typography */
+    font-size: 15px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }

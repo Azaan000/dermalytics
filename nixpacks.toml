@@ -6,8 +6,9 @@ nixPkgs = ["python311", "stdenv.cc.lib", "glib"]
 cmds = [
     "python3 -m venv /opt/venv",
     "/opt/venv/bin/pip install --upgrade pip",
-    "/opt/venv/bin/pip install -r backend/requirements.txt"
+    "/opt/venv/bin/pip install -r backend/requirements.txt",
+    "/opt/venv/bin/pip install uvicorn"
 ]
 
 [start]
-cmd = "/opt/venv/bin/python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT --app-dir backend"
+cmd = "sh -c 'export PATH=/opt/venv/bin:$PATH; /opt/venv/bin/python -m uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --app-dir backend'"

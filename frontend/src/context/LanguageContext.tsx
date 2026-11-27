@@ -98,15 +98,16 @@ export const SKIN_DIAGNOSES: Record<string, SkinDiagnosisDetail> = {
 const TRANSLATIONS: Record<string, { en: string; ur: string }> = {
   // Navigation
   'nav.dashboard': { en: 'Dashboard', ur: 'ڈیش بورڈ' },
-  'nav.skinAnalysis': { en: 'Skin Lesion AI', ur: 'جلد کا معائنہ' },
-  'nav.hairAnalysis': { en: 'Scalp & Hair AI', ur: 'بالوں کا معائنہ' },
-  'nav.doctors': { en: 'Find Specialists', ur: 'ڈاکٹرز تلاش کریں' },
+  'nav.skinAnalysis': { en: 'Skin Scan', ur: 'جلد کا اسکین' },
+  'nav.hairAnalysis': { en: 'Hair Scan', ur: 'بالوں کا اسکین' },
+  'nav.doctors': { en: 'Specialists', ur: 'ڈاکٹرز' },
   'nav.doctorPortal': { en: 'Doctor Portal', ur: 'ڈاکٹر پورٹل' },
-  'nav.history': { en: 'Timeline History', ur: 'سابقہ ریکارڈ' },
-  'nav.progress': { en: 'Track Progress', ur: 'ترقی اور موازنہ' },
-  'nav.admin': { en: 'Admin Panel', ur: 'ایڈمن پینل' },
-  'nav.profile': { en: 'My Profile', ur: 'میری پروفائل' },
-  'nav.brandSubtitle': { en: 'Skin & Hair Health Assessment Platform', ur: 'جلد اور بالوں کی مصنوعی ذہانت سے تشخیص کا پلیٹ فارم' },
+  'nav.history': { en: 'History', ur: 'ہسٹری' },
+  'nav.calendar': { en: 'Calendar', ur: 'کیلنڈر' },
+  'nav.progress': { en: 'Progress', ur: 'ترقی' },
+  'nav.admin': { en: 'Admin', ur: 'ایڈمن' },
+  'nav.profile': { en: 'Profile', ur: 'پروفائل' },
+  'nav.brandSubtitle': { en: 'Skin & Hair Health AI', ur: 'جلد اور بالوں کی تشخیص' },
 
   // Auth & Actions
   'auth.signIn': { en: 'Sign In / Register', ur: 'لاگ ان / نیا اکاؤنٹ' },

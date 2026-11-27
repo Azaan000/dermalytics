@@ -200,19 +200,19 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onOpe
                   AI-XAI
                 </span>
               </div>
-              <p className={`text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden sm:block ${language === 'ur' ? 'font-urdu' : ''}`}>
+              <p className={`text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden xl:block ${language === 'ur' ? 'font-urdu' : ''}`}>
                 {t('nav.brandSubtitle')}
               </p>
             </div>
           </div>
 
-          {/* Desktop Navigation Tabs (Glowing & Spaced) */}
-          <nav className="hidden md:flex items-center space-x-1.5 bg-slate-100/90 dark:bg-slate-800/90 p-1 rounded-2xl border border-slate-200/90 dark:border-slate-700 shadow-inner">
+          {/* Desktop Navigation Tabs (Streamlined, Spaced, No Wrapping) */}
+          <nav className="hidden lg:flex items-center space-x-1 bg-slate-100/90 dark:bg-slate-800/90 p-1 rounded-2xl border border-slate-200/90 dark:border-slate-700 shadow-inner">
             <button
               onClick={() => setCurrentTab('dashboard')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 whitespace-nowrap ${
                 currentTab === 'dashboard'
-                  ? 'bg-gradient-to-r from-sky-600 to-teal-600 text-white shadow-[0_0_15px_rgba(14,165,233,0.4)] scale-[1.02]'
+                  ? 'bg-gradient-to-r from-sky-600 to-teal-600 text-white shadow-sm shadow-sky-600/30 font-extrabold'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-700/60'
               } ${language === 'ur' ? 'font-urdu' : ''}`}
             >
@@ -222,9 +222,9 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onOpe
 
             <button
               onClick={() => setCurrentTab('skin-analysis')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 whitespace-nowrap ${
                 currentTab === 'skin-analysis'
-                  ? 'bg-gradient-to-r from-sky-600 to-teal-600 text-white shadow-[0_0_15px_rgba(14,165,233,0.4)] scale-[1.02]'
+                  ? 'bg-gradient-to-r from-sky-600 to-teal-600 text-white shadow-sm shadow-sky-600/30 font-extrabold'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-700/60'
               } ${language === 'ur' ? 'font-urdu' : ''}`}
             >
@@ -234,9 +234,9 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onOpe
 
             <button
               onClick={() => setCurrentTab('hair-analysis')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 whitespace-nowrap ${
                 currentTab === 'hair-analysis'
-                  ? 'bg-gradient-to-r from-teal-500 to-emerald-600 text-white shadow-[0_0_15px_rgba(20,184,166,0.4)] scale-[1.02]'
+                  ? 'bg-gradient-to-r from-teal-500 to-emerald-600 text-white shadow-sm shadow-teal-600/30 font-extrabold'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-700/60'
               } ${language === 'ur' ? 'font-urdu' : ''}`}
             >
@@ -246,9 +246,9 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onOpe
 
             <button
               onClick={() => setCurrentTab('history')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 whitespace-nowrap ${
                 currentTab === 'history'
-                  ? 'bg-gradient-to-r from-sky-600 to-teal-600 text-white shadow-[0_0_15px_rgba(14,165,233,0.4)] scale-[1.02]'
+                  ? 'bg-gradient-to-r from-sky-600 to-teal-600 text-white shadow-sm shadow-sky-600/30 font-extrabold'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-700/60'
               } ${language === 'ur' ? 'font-urdu' : ''}`}
             >
@@ -256,23 +256,23 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onOpe
               <span>{t('nav.history')}</span>
             </button>
 
-            {/* Glowing Calendar Quick Trigger Button */}
+            {/* Calendar Pill */}
             {onOpenCalendar && (
               <button
                 onClick={onOpenCalendar}
-                className="px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 border border-indigo-200/80 dark:border-indigo-800/60 hover:shadow-[0_0_15px_rgba(99,102,241,0.35)] hover:scale-[1.02]"
+                className="px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 whitespace-nowrap text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 border border-indigo-200/80 dark:border-indigo-800/60"
                 title="Open Scan Timeline Calendar"
               >
                 <Calendar className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                <span>{language === 'ur' ? 'کیلنڈر' : 'Calendar'}</span>
+                <span>{t('nav.calendar', 'Calendar')}</span>
               </button>
             )}
 
             <button
               onClick={() => setCurrentTab('progress')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 whitespace-nowrap ${
                 currentTab === 'progress'
-                  ? 'bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-[0_0_15px_rgba(16,185,129,0.4)] scale-[1.02]'
+                  ? 'bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-sm shadow-emerald-600/30 font-extrabold'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-700/60'
               } ${language === 'ur' ? 'font-urdu' : ''}`}
             >
@@ -282,35 +282,37 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onOpe
 
             <button
               onClick={() => setCurrentTab('doctors')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 whitespace-nowrap ${
                 currentTab === 'doctors'
-                  ? 'bg-gradient-to-r from-sky-600 to-teal-600 text-white shadow-[0_0_15px_rgba(14,165,233,0.4)] scale-[1.02]'
+                  ? 'bg-gradient-to-r from-sky-600 to-teal-600 text-white shadow-sm shadow-sky-600/30 font-extrabold'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-700/60'
               } ${language === 'ur' ? 'font-urdu' : ''}`}
             >
               <MapPin className="w-3.5 h-3.5 text-sky-500 dark:text-sky-400" />
-              <span>{t('nav.doctors', 'Find Specialists')}</span>
+              <span>{t('nav.doctors', 'Specialists')}</span>
             </button>
 
-            {/* Clinician Portal trigger */}
-            <button
-              onClick={() => setCurrentTab('doctor-portal')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 ${
-                currentTab === 'doctor-portal'
-                  ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-[0_0_15px_rgba(16,185,129,0.4)] scale-[1.02]'
-                  : 'text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60'
-              } ${language === 'ur' ? 'font-urdu' : ''}`}
-            >
-              <Stethoscope className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Clinician Portal</span>
-            </button>
+            {/* Clinician Portal trigger only for doctor users */}
+            {(user?.is_doctor || user?.role === 'doctor') && (
+              <button
+                onClick={() => setCurrentTab('doctor-portal')}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 whitespace-nowrap ${
+                  currentTab === 'doctor-portal'
+                    ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm shadow-emerald-600/30 font-extrabold'
+                    : 'text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60'
+                } ${language === 'ur' ? 'font-urdu' : ''}`}
+              >
+                <Stethoscope className="w-3.5 h-3.5 text-emerald-600" />
+                <span>Doctor Portal</span>
+              </button>
+            )}
 
             {user?.is_admin && (
               <button
                 onClick={() => setCurrentTab('admin')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 whitespace-nowrap ${
                   currentTab === 'admin'
-                    ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-[0_0_15px_rgba(99,102,241,0.4)] scale-[1.02]'
+                    ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-sm shadow-indigo-600/30 font-extrabold'
                     : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-700/60'
                 } ${language === 'ur' ? 'font-urdu' : ''}`}
               >
