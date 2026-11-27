@@ -82,7 +82,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className={`bg-white rounded-3xl w-full shadow-2xl border border-slate-200 overflow-hidden animate-scaleUp transition-all ${
+      <div className={`bg-white dark:bg-slate-900 rounded-3xl w-full shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden animate-scaleUp transition-all ${
         mode === 'register' && regType === 'doctor' ? 'max-w-xl' : 'max-w-md'
       }`}>
         

@@ -256,18 +256,6 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onOpe
               <span>{t('nav.history')}</span>
             </button>
 
-            {/* Calendar Pill */}
-            {onOpenCalendar && (
-              <button
-                onClick={onOpenCalendar}
-                className="px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 whitespace-nowrap text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 border border-indigo-200/80 dark:border-indigo-800/60"
-                title="Open Scan Timeline Calendar"
-              >
-                <Calendar className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                <span>{t('nav.calendar', 'Calendar')}</span>
-              </button>
-            )}
-
             <button
               onClick={() => setCurrentTab('progress')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 whitespace-nowrap ${
@@ -324,7 +312,18 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onOpe
 
           {/* Right Action Area */}
           <div className="hidden md:flex items-center space-x-2.5">
-            
+
+            {/* Calendar Quick-Access Pill */}
+            {onOpenCalendar && (
+              <button
+                onClick={onOpenCalendar}
+                title="Scan Timeline Calendar"
+                className="relative p-2 rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/80 dark:bg-indigo-950/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 transition-all hover:shadow-[0_0_14px_rgba(99,102,241,0.4)] group"
+              >
+                <Calendar className="w-4 h-4 group-hover:scale-110 transition-transform" />
+              </button>
+            )}
+
             {/* Dark Theme Switcher Button */}
             <button
               onClick={toggleTheme}

@@ -186,7 +186,7 @@ export const AdminDashboard: React.FC = () => {
         <div className="space-y-6">
           
           {/* Microservices Health Status */}
-          <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
             <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
               Core Microservice Cluster Status
             </h3>
@@ -233,22 +233,22 @@ export const AdminDashboard: React.FC = () => {
 
           {/* Performance Telemetry */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-1">
+            <div className="bg-white p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
               <span className="text-[11px] font-bold text-slate-400 uppercase">API p50 / p95 Latency</span>
               <h4 className="text-2xl font-black text-slate-900">120ms / 280ms</h4>
               <p className="text-xs text-emerald-600 font-semibold">Well within 500ms SLA</p>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-1">
+            <div className="bg-white p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
               <span className="text-[11px] font-bold text-slate-400 uppercase">Model Inference Speed</span>
               <h4 className="text-2xl font-black text-sky-600">1.35s avg</h4>
-              <p className="text-xs text-slate-500">Threshold target &lt; 3.0s</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Threshold target &lt; 3.0s</p>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-1">
+            <div className="bg-white p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
               <span className="text-[11px] font-bold text-slate-400 uppercase">Cache Hit Ratio</span>
               <h4 className="text-2xl font-black text-teal-600">88.4%</h4>
-              <p className="text-xs text-slate-500">Redis prediction caching</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Redis prediction caching</p>
             </div>
           </div>
 
@@ -257,7 +257,7 @@ export const AdminDashboard: React.FC = () => {
 
       {/* Tab 2: User Management */}
       {activeTab === 'users' && (
-        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
           <div className="p-5 border-b border-slate-100 flex justify-between items-center">
             <h3 className="text-sm font-bold text-slate-900">Registered Patient & Clinician Accounts</h3>
             <span className="text-xs text-slate-500 font-medium">{users.length} Total Users</span>
@@ -320,7 +320,7 @@ export const AdminDashboard: React.FC = () => {
 
       {/* Tab: Doctor Credential Verification */}
       {activeTab === 'doctors' && (
-        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden space-y-4 p-6">
+        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden space-y-4 p-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
             <div>
               <h3 className="text-base font-black text-slate-900 flex items-center space-x-2">
@@ -347,7 +347,7 @@ export const AdminDashboard: React.FC = () => {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
               {pendingDoctors.map((doc) => (
-                <div key={doc.id} className="bg-slate-50 rounded-2xl border border-slate-200 p-5 space-y-4 hover:shadow-md transition">
+                <div key={doc.id} className="bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-4 hover:shadow-md transition">
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center space-x-2">
@@ -404,7 +404,7 @@ export const AdminDashboard: React.FC = () => {
 
       {/* Tab 3: Audit Logs */}
       {activeTab === 'logs' && (
-        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
+        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 space-y-4">
           <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
             Security & Diagnostic Audit Trail
           </h3>
@@ -416,7 +416,7 @@ export const AdminDashboard: React.FC = () => {
               { time: '2026-08-14 18:15:22', action: 'GRADCAM_GENERATE', user: 'admin@dermalytics.com', status: '200 OK', ip: '127.0.0.1', details: 'Jet Colormap Saliency Overlay blended' },
               { time: '2026-08-14 18:00:10', action: 'SYSTEM_STARTUP', user: 'SYSTEM', status: '200 OK', ip: 'localhost', details: 'FastAPI DB Migration & Model Services Online' }
             ].map((log, idx) => (
-              <div key={idx} className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div key={idx} className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <span className="text-sky-700 font-bold">[{log.time}]</span>{' '}
                   <span className="text-indigo-700 font-bold">{log.action}</span>{' '}

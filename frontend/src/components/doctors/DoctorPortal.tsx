@@ -184,7 +184,7 @@ export const DoctorPortal: React.FC = () => {
   if (isDoctor && !user?.is_verified) {
     return (
       <div className="min-h-[70vh] flex items-center justify-center px-4">
-        <div className="max-w-lg w-full text-center space-y-6 bg-white p-8 rounded-3xl border border-slate-200 shadow-xl">
+        <div className="max-w-lg w-full text-center space-y-6 bg-white p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl">
           <div className="w-20 h-20 mx-auto rounded-3xl bg-amber-500/10 border-2 border-amber-300 flex items-center justify-center shadow-lg">
             <ShieldCheck className="w-10 h-10 text-amber-600 animate-pulse" />
           </div>
@@ -202,7 +202,7 @@ export const DoctorPortal: React.FC = () => {
           </div>
 
           {/* Verification Progress Checklist */}
-          <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200 text-left space-y-2.5">
+          <div className="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-4 border border-slate-200 text-left space-y-2.5">
             <div className="flex items-center justify-between text-xs font-bold text-slate-700">
               <span className="flex items-center space-x-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />
@@ -260,7 +260,7 @@ export const DoctorPortal: React.FC = () => {
 
       {/* Loading state */}
       {loading && (
-        <div className="bg-white rounded-3xl p-16 text-center border border-slate-200 shadow-sm space-y-3">
+        <div className="bg-white dark:bg-slate-900 rounded-3xl p-16 text-center border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
           <RefreshCw className="w-10 h-10 text-emerald-500 mx-auto animate-spin" />
           <p className="text-sm font-semibold text-slate-500">Loading clinical review queue...</p>
         </div>
@@ -268,7 +268,7 @@ export const DoctorPortal: React.FC = () => {
 
       {/* Empty state */}
       {!loading && pendingReviews.length === 0 && (
-        <div className="bg-white rounded-3xl p-16 text-center border border-slate-200 shadow-sm space-y-4">
+        <div className="bg-white dark:bg-slate-900 rounded-3xl p-16 text-center border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
           <CheckCircle2 className="w-16 h-16 text-emerald-500 mx-auto" />
           <h3 className="text-xl font-black text-slate-900">Review Queue Clear</h3>
           <p className="text-sm text-slate-500 max-w-md mx-auto">
@@ -286,7 +286,7 @@ export const DoctorPortal: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
           {/* ── LEFT: Review Queue ─────────────────────────── */}
-          <div className="lg:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="lg:col-span-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
             <div className="bg-slate-900 px-4 py-3 flex items-center justify-between">
               <h3 className="text-xs font-bold text-white flex items-center space-x-2">
                 <Clock className="w-4 h-4 text-amber-400" />
@@ -372,7 +372,7 @@ export const DoctorPortal: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
 
                 {/* Image panel */}
-                <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
                   <div className="flex items-center bg-slate-50 border-b border-slate-200 p-2 space-x-1">
                     <button
                       onClick={() => setActiveImageView('original')}
@@ -414,7 +414,7 @@ export const DoctorPortal: React.FC = () => {
                 </div>
 
                 {/* Patient info panel */}
-                <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 space-y-4">
                   <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider border-b border-slate-100 pb-2">
                     Patient Submission
                   </h4>
@@ -453,7 +453,7 @@ export const DoctorPortal: React.FC = () => {
               </div>
 
               {/* Clinical Evaluation Form */}
-              <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <form onSubmit={handleSubmit} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
                 <div className="bg-gradient-to-r from-emerald-900 to-teal-900 px-6 py-4">
                   <h3 className="text-sm font-black text-white flex items-center space-x-2">
                     <ShieldCheck className="w-5 h-5 text-emerald-300" />

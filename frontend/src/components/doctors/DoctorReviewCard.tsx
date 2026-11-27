@@ -50,7 +50,7 @@ export const DoctorReviewCard: React.FC<DoctorReviewCardProps> = ({
 
   if (loading) {
     return (
-      <div className="bg-slate-50 rounded-3xl p-6 border border-slate-200 animate-pulse space-y-3">
+      <div className="bg-slate-50 dark:bg-slate-800/60 rounded-3xl p-6 border border-slate-200 animate-pulse space-y-3">
         <div className="h-4 bg-slate-200 rounded w-1/4" />
         <div className="h-8 bg-slate-200 rounded" />
       </div>
@@ -77,7 +77,7 @@ export const DoctorReviewCard: React.FC<DoctorReviewCardProps> = ({
                   Completed & Certified
                 </span>
               </div>
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-slate-600 dark:text-slate-300">
                 Examined by <strong>{review.doctor?.full_name || 'Specialist Dermatologist'}</strong> (PMDC #{review.doctor?.pmdc_number})
               </p>
             </div>
@@ -127,7 +127,7 @@ export const DoctorReviewCard: React.FC<DoctorReviewCardProps> = ({
 
         {/* Doctor Clinical Notes / Treatment Advice */}
         {review.doctor_notes && (
-          <div className="p-4 bg-white rounded-2xl border border-slate-200 space-y-1">
+          <div className="p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 space-y-1">
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
               Doctor's Personalized Clinical Instructions:
             </span>
@@ -154,7 +154,7 @@ export const DoctorReviewCard: React.FC<DoctorReviewCardProps> = ({
               <h4 className="font-bold text-slate-900 text-sm">
                 Doctor Second-Opinion Review in Progress
               </h4>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Assigned to <strong>{review.doctor?.full_name || 'Assigned Specialist'}</strong> • Submitted on {new Date(review.created_at).toLocaleDateString()}
               </p>
             </div>

@@ -184,7 +184,7 @@ export const RoutineCoachWidget: React.FC = () => {
             {weather && (
               <div className="mt-2.5 h-2 bg-white/25 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-white rounded-full transition-all duration-700"
+                  className="h-full bg-white dark:bg-slate-900 rounded-full transition-all duration-700"
                   style={{ width: `${Math.min(100, (weather.uv_index / 12) * 100)}%` }}
                 />
               </div>
@@ -192,7 +192,7 @@ export const RoutineCoachWidget: React.FC = () => {
           </div>
 
           {/* Tabs */}
-          <div className="flex border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60">
+          <div className="flex border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 dark:bg-slate-800/60">
             <button
               onClick={() => setActiveTab('nudges')}
               className={`flex-1 flex items-center justify-center space-x-2 py-3 text-sm font-extrabold transition-all ${
@@ -237,7 +237,7 @@ export const RoutineCoachWidget: React.FC = () => {
 
                 {/* Error notice */}
                 {error && (
-                  <div className="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs text-slate-600 flex items-center space-x-2">
+                  <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs text-slate-600 flex items-center space-x-2">
                     <Info className="w-4 h-4 flex-shrink-0 text-slate-400" />
                     <span>{error}</span>
                   </div>
@@ -273,7 +273,7 @@ export const RoutineCoachWidget: React.FC = () => {
                 ))}
 
                 {/* Weekly schedule */}
-                <div className="bg-slate-50 border border-slate-200 rounded-3xl p-4">
+                <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 rounded-3xl p-4">
                   <p className="text-xs font-black uppercase tracking-wider text-slate-700 mb-3 flex items-center space-x-2">
                     <Sparkles className="w-4 h-4 text-sky-600" />
                     <span>7-Day Simple Habit Guide</span>
@@ -319,7 +319,7 @@ export const RoutineCoachWidget: React.FC = () => {
                 {FAQS.map((faq, i) => (
                   <div
                     key={i}
-                    className="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden transition-all"
+                    className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 rounded-2xl overflow-hidden transition-all"
                   >
                     <button
                       onClick={() => setOpenFaq(openFaq === i ? null : i)}

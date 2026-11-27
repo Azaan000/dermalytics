@@ -201,13 +201,13 @@ export const UploadForm: React.FC<UploadFormProps> = ({ initialType = 'skin', on
       
       {/* Assessment Type Selector Tabs */}
       <div className="flex justify-center">
-        <div className="bg-slate-200/80 p-1.5 rounded-2xl flex space-x-2 max-w-md w-full shadow-inner border border-slate-300">
+        <div className="bg-slate-200/80 dark:bg-slate-800 p-1.5 rounded-2xl flex space-x-2 max-w-md w-full shadow-inner border border-slate-300 dark:border-slate-700">
           <button
             onClick={() => { setAssessmentType('skin'); setPreviewUrl(null); setSelectedSample(null); }}
             className={`flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center space-x-2 transition-all ${
               assessmentType === 'skin'
-                ? 'bg-white text-sky-700 shadow-md scale-[1.02]'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white dark:bg-slate-700 text-sky-700 dark:text-sky-300 shadow-md scale-[1.02]'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
             } ${isUrdu ? 'font-urdu' : ''}`}
           >
             <Stethoscope className="w-4 h-4 text-sky-600" />
@@ -218,8 +218,8 @@ export const UploadForm: React.FC<UploadFormProps> = ({ initialType = 'skin', on
             onClick={() => { setAssessmentType('hair'); setPreviewUrl(null); setSelectedSample(null); }}
             className={`flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center space-x-2 transition-all ${
               assessmentType === 'hair'
-                ? 'bg-white text-teal-700 shadow-md scale-[1.02]'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white dark:bg-slate-700 text-teal-700 dark:text-teal-300 shadow-md scale-[1.02]'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
             } ${isUrdu ? 'font-urdu' : ''}`}
           >
             <Sparkles className="w-4 h-4 text-teal-600" />
@@ -233,7 +233,7 @@ export const UploadForm: React.FC<UploadFormProps> = ({ initialType = 'skin', on
         
         {/* Left Column: Dropzone & Camera */}
         <div className="lg:col-span-7 space-y-5">
-          <div className="bg-white rounded-3xl border-2 border-dashed border-slate-300 hover:border-sky-500 transition-colors p-8 shadow-sm text-center relative flex flex-col items-center justify-center min-h-[340px]">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-sky-500 dark:hover:border-sky-500 transition-colors p-8 shadow-sm text-center relative flex flex-col items-center justify-center min-h-[340px]">
             
             <input
               type="file"

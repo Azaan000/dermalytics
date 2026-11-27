@@ -85,7 +85,7 @@ export const ProfileForm: React.FC = () => {
     <div className="max-w-4xl mx-auto space-y-8 animate-fadeIn">
       
       {/* Header */}
-      <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex items-center justify-between">
+      <div className="bg-white p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
         <div className="flex items-center space-x-3">
           <div className="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold text-lg">
             {firstName ? firstName[0] : 'U'}
@@ -94,7 +94,7 @@ export const ProfileForm: React.FC = () => {
             <h2 className="text-xl font-black text-slate-900 tracking-tight">
               {firstName} {lastName}
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               {user?.email} • {user?.is_admin ? 'Administrator Role' : 'Patient Role'}
             </p>
           </div>
@@ -108,7 +108,7 @@ export const ProfileForm: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         
         {/* Col 1: Profile Form */}
-        <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-5">
+        <div className="bg-white p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
           <div className="flex items-center space-x-2 pb-3 border-b border-slate-100">
             <UserIcon className="w-5 h-5 text-sky-600" />
             <h3 className="text-base font-bold text-slate-900">Personal Information</h3>
@@ -172,7 +172,7 @@ export const ProfileForm: React.FC = () => {
         <div className="space-y-6">
           
           {/* Data Governance / GDPR */}
-          <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+          <div className="bg-white p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
             <div className="flex items-center space-x-2 pb-3 border-b border-slate-100">
               <ShieldCheck className="w-5 h-5 text-teal-600" />
               <h3 className="text-base font-bold text-slate-900">Privacy & Data Governance</h3>
@@ -194,7 +194,7 @@ export const ProfileForm: React.FC = () => {
           </div>
 
           {/* User Feedback Form */}
-          <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+          <div className="bg-white p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
             <div className="flex items-center space-x-2 pb-2 border-b border-slate-100">
               <MessageSquare className="w-5 h-5 text-sky-600" />
               <h3 className="text-base font-bold text-slate-900">Platform Feedback</h3>

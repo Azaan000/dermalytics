@@ -165,7 +165,7 @@ export const ScanCalendarModal: React.FC<ScanCalendarModalProps> = ({
         </div>
 
         {/* Monthly Metrics Summary Bar */}
-        <div className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 px-6 py-3.5 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+        <div className="bg-slate-50 dark:bg-slate-800/60 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 px-6 py-3.5 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
           <div className="flex items-center space-x-2.5">
             <div className="w-8 h-8 rounded-lg bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-400 flex items-center justify-center font-bold">
               <CalendarCheck className="w-4 h-4" />
@@ -389,7 +389,7 @@ export const ScanCalendarModal: React.FC<ScanCalendarModalProps> = ({
                   return (
                     <div 
                       key={scan.id}
-                      className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 rounded-2xl p-3.5 space-y-3 hover:border-sky-400 dark:hover:border-sky-600 transition-all shadow-xs"
+                      className="bg-slate-50 dark:bg-slate-800/60 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 rounded-2xl p-3.5 space-y-3 hover:border-sky-400 dark:hover:border-sky-600 transition-all shadow-xs"
                     >
                       <div className="flex items-start justify-between">
                         <div className="flex items-center space-x-2.5">

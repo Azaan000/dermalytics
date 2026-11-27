@@ -134,7 +134,7 @@ interface BarChartProps {
 const HorizBar: React.FC<BarChartProps> = ({ label, value, max = 100, color }) => (
   <div className="flex items-center space-x-2 text-xs">
     <span className="w-24 text-slate-600 truncate">{label}</span>
-    <div className="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+    <div className="flex-1 bg-slate-100 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
       <div
         className="h-full rounded-full transition-all duration-700"
         style={{ width: `${Math.min(100, (value / max) * 100)}%`, backgroundColor: color }}
@@ -275,7 +275,7 @@ const CompareCard: React.FC<{ a: Assessment; onDeselect: () => void }> = ({ a, o
           </>
         )}
         {pred?.diagnostic_rationale && (
-          <p className="text-[10px] text-slate-500 italic leading-relaxed border-t border-slate-100 pt-2">
+          <p className="text-[10px] text-slate-500 italic leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-2">
             "{pred.diagnostic_rationale}"
           </p>
         )}
@@ -724,7 +724,7 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
                             </td>
                             <td className="px-4 py-3">
                               <div className="flex items-center space-x-2">
-                                <div className="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div className="w-16 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                                   <div
                                     className="h-full rounded-full bg-sky-500"
                                     style={{ width: `${conf}%` }}
@@ -878,7 +878,7 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
                             </td>
                             <td className="px-4 py-3">
                               <div className="flex items-center space-x-2">
-                                <div className="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div className="w-16 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                                   <div
                                     className="h-full rounded-full bg-teal-500"
                                     style={{ width: `${dens}%` }}
@@ -1118,7 +1118,7 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
               </div>
               <span className="text-sm font-extrabold text-emerald-700">{consistency}%</span>
             </div>
-            <div className="h-3 bg-slate-100 rounded-full overflow-hidden">
+            <div className="h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
               <div
                 className={`h-full rounded-full transition-all duration-700 ${
                   consistency >= 90 ? 'bg-emerald-500' : consistency >= 60 ? 'bg-amber-500' : 'bg-rose-400'
@@ -1251,7 +1251,7 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
                   <span className="text-slate-600 font-medium">{timelapseProgress.stage}</span>
                   <span className="text-indigo-700 font-bold">{timelapseProgress.percent}%</span>
                 </div>
-                <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div className="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                   <div
                     className="h-full bg-indigo-500 rounded-full transition-all duration-300"
                     style={{ width: `${timelapseProgress.percent}%` }}

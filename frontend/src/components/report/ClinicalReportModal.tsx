@@ -91,7 +91,7 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
-      <div className="bg-white rounded-3xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[94vh]">
+      <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[94vh]">
         
         {/* Top Control Toolbar (Hidden in Print) */}
         <div className="p-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3 print:hidden">
@@ -185,7 +185,7 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
           </div>
 
           {/* Patient & Exam Metadata Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 text-xs">
             <div>
               <span className="text-slate-400 font-bold block text-[10px] uppercase tracking-wider">
                 {isUrdu ? 'مریض کا نام (Patient)' : 'Patient Name'}
@@ -272,7 +272,7 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <div className="border border-slate-300 rounded-2xl overflow-hidden p-2.5 bg-slate-50 text-center">
+              <div className="border border-slate-300 rounded-2xl overflow-hidden p-2.5 bg-slate-50 dark:bg-slate-800/60 text-center">
                 <img
                   src={assessment.image_url}
                   alt="Original Clinical Scan"
@@ -284,7 +284,7 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
                 <span className="text-[9px] text-slate-400 block">Raw Capture (Standardized Lighting)</span>
               </div>
 
-              <div className="border border-slate-300 rounded-2xl overflow-hidden p-2.5 bg-slate-50 text-center">
+              <div className="border border-slate-300 rounded-2xl overflow-hidden p-2.5 bg-slate-50 dark:bg-slate-800/60 text-center">
                 <img
                   src={assessment.grad_cam_url || assessment.image_url}
                   alt="Grad-CAM Activation Heatmap"
@@ -350,7 +350,7 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
               <h4 className="text-xs font-black uppercase tracking-wider text-slate-800">
                 Trichological Quantitative Follicular Assessment
               </h4>
-              <div className="grid grid-cols-3 gap-3 border border-slate-200 rounded-2xl p-3 bg-slate-50 text-xs text-center">
+              <div className="grid grid-cols-3 gap-3 border border-slate-200 rounded-2xl p-3 bg-slate-50 dark:bg-slate-800/60 text-xs text-center">
                 <div>
                   <span className="text-slate-400 font-semibold block text-[10px]">Follicle Density</span>
                   <span className="text-lg font-black text-slate-800">{prediction.metrics?.follicle_density || 82} / cm²</span>
@@ -368,7 +368,7 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
           )}
 
           {/* Plain-Language Patient Summary (English & Urdu) */}
-          <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1.5 print:break-inside-avoid">
+          <div className="p-4 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 space-y-1.5 print:break-inside-avoid">
             <span className="text-[10px] font-black uppercase tracking-wider text-slate-500 block">
               {isUrdu ? 'مریض اور اہل خانہ کے لیے آسان وضاحت:' : 'Plain-Language Patient Understanding Summary:'}
             </span>

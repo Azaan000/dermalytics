@@ -249,7 +249,7 @@ export const HistoryList: React.FC<HistoryListProps> = ({
       {/* Comparison Modal */}
       {showCompareModal && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-4xl w-full shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[90vh]">
             <div className="p-4 bg-slate-900 text-white flex items-center justify-between">
               <div className="flex items-center space-x-2">
                 <SplitSquareVertical className="w-5 h-5 text-sky-400" />
@@ -265,7 +265,7 @@ export const HistoryList: React.FC<HistoryListProps> = ({
 
             <div className="p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {compareAssessments.map((ca, idx) => (
-                <div key={ca.id} className="border border-slate-200 rounded-2xl p-4 space-y-3 bg-slate-50">
+                <div key={ca.id} className="border border-slate-200 dark:border-slate-700 rounded-2xl p-4 space-y-3 bg-slate-50 dark:bg-slate-800/60">
                   <div className="flex justify-between items-center text-xs">
                     <span className="font-bold text-sky-700 bg-sky-100 px-2 py-0.5 rounded">
                       Scan #{idx + 1}
@@ -280,13 +280,13 @@ export const HistoryList: React.FC<HistoryListProps> = ({
                     className="w-full h-40 object-cover rounded-xl border border-slate-200"
                   />
                   <div className="space-y-1">
-                    <h5 className="text-sm font-bold text-slate-900">
+                    <h5 className="text-sm font-bold text-slate-900 dark:text-white">
                       {ca.prediction?.class || ca.prediction?.thinning_stage}
                     </h5>
-                    <p className="text-xs text-slate-600">
+                    <p className="text-xs text-slate-600 dark:text-slate-300">
                       Confidence: <strong>{ca.prediction?.confidence || ca.prediction?.density_score}%</strong>
                     </p>
-                    <p className="text-xs text-slate-500 leading-snug pt-1">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 leading-snug pt-1">
                       {ca.prediction?.diagnostic_rationale || ca.prediction?.recommendation}
                     </p>
                   </div>
