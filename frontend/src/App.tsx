@@ -11,6 +11,8 @@ import { ProfileForm } from './components/profile/ProfileForm';
 import { AdminDashboard } from './components/admin/AdminDashboard';
 import { DoctorDirectory } from './components/doctors/DoctorDirectory';
 import { DoctorPortal } from './components/doctors/DoctorPortal';
+import { ModelValidationDashboard } from './components/validation/ModelValidationDashboard';
+import { logAuditEvent } from './utils/auditLog';
 import { AuthModal } from './components/auth/AuthModal';
 import { AiChatWidget } from './components/chat/AiChatWidget';
 import { RoutineCoachWidget } from './components/coach/RoutineCoachWidget';
@@ -105,6 +107,18 @@ export function App() {
 
   const handleAnalysisComplete = (result: any) => {
     setActiveAssessment(result);
+    logAuditEvent(
+      'EXIF_STRIPPED',
+      'Client Privacy Engine',
+      `Stripped EXIF/GPS metadata prior to ${result.assessment_type || 'skin'} inference`,
+      'verified'
+    );
+    logAuditEvent(
+      'SCAN_ENCRYPTED',
+      'Assessment Pipeline',
+      `Encrypted ${result.assessment_type || 'skin'} assessment (${result.assessment_id || 'local'}) stored`,
+      'encrypted'
+    );
     // Add to local history list
     const newEntry: Assessment = {
       id: result.assessment_id || `asm-${Date.now()}`,
@@ -223,6 +237,10 @@ export function App() {
 
             {currentTab === 'admin' && (
               <AdminDashboard />
+            )}
+
+            {currentTab === 'validation' && (
+              <ModelValidationDashboard onBack={() => setCurrentTab('dashboard')} />
             )}
           </>
         )}

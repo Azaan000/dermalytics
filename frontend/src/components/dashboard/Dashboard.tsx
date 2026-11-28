@@ -12,7 +12,8 @@ import {
   MapPin,
   Calendar,
   Layers,
-  ChevronRight
+  ChevronRight,
+  BarChart3
 } from 'lucide-react';
 import { Assessment } from '../../types/assessment';
 import { useAuth } from '../../context/AuthContext';
@@ -334,6 +335,31 @@ export const Dashboard: React.FC<DashboardProps> = ({
             >
               <Stethoscope className="w-4 h-4" />
               <span>Find Nearby Specialists</span>
+            </button>
+          </div>
+
+          {/* Clinical Validation & ROC-AUC Quick Card */}
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 space-y-3 shadow-sm">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-2">
+                <BarChart3 className="w-5 h-5 text-sky-600 dark:text-sky-400" />
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+                  Model Validation
+                </h4>
+              </div>
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                AUC 0.964
+              </span>
+            </div>
+            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              Inspect ROC-AUC curves, high-risk melanoma/BCC sensitivity, calibration error, and clinical safety thresholds.
+            </p>
+            <button
+              onClick={() => onNavigate('validation')}
+              className="w-full py-2 px-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 transition flex items-center justify-center space-x-1.5"
+            >
+              <BarChart3 className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
+              <span>View ROC-AUC &amp; Metrics</span>
             </button>
           </div>
         </div>

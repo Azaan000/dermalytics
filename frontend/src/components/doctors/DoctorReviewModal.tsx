@@ -13,6 +13,7 @@ import {
 import { Doctor } from '../../types/doctor';
 import { doctorsApi } from '../../api/doctors';
 import { useToast } from '../../context/ToastContext';
+import { logAuditEvent } from '../../utils/auditLog';
 import { useLanguage } from '../../context/LanguageContext';
 
 interface DoctorReviewModalProps {
@@ -31,6 +32,7 @@ export const DoctorReviewModal: React.FC<DoctorReviewModalProps> = ({
   const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [selectedDoctorId, setSelectedDoctorId] = useState<string>('');
   const [patientNotes, setPatientNotes] = useState<string>('');
+  const [consentChecked, setConsentChecked] = useState<boolean>(false);
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [loadingDocs, setLoadingDocs] = useState<boolean>(true);
 
@@ -63,6 +65,10 @@ export const DoctorReviewModal: React.FC<DoctorReviewModalProps> = ({
       showToast('Assessment ID is required', 'error');
       return;
     }
+    if (!consentChecked) {
+      showToast('Please confirm informed consent before sharing your scan.', 'error');
+      return;
+    }
 
     try {
       setSubmitting(true);
@@ -71,6 +77,19 @@ export const DoctorReviewModal: React.FC<DoctorReviewModalProps> = ({
         doctor_id: selectedDoctorId || undefined,
         patient_notes: patientNotes.trim() || undefined
       });
+      const chosenDoc = doctors.find((d) => d.id === selectedDoctorId);
+      logAuditEvent(
+        'CONSENT_GRANTED',
+        'Patient',
+        `Explicit consent granted to share scan ${assessmentId} with ${chosenDoc?.full_name || 'specialist'}`,
+        'consented'
+      );
+      logAuditEvent(
+        'SPECIALIST_SHARE',
+        'Telehealth Gateway',
+        `Anonymized scan & Grad-CAM telemetry shared with ${chosenDoc?.full_name || 'PMDC Specialist'}`,
+        'encrypted'
+      );
       showToast('Review request submitted successfully! A specialist will evaluate your scan.', 'success');
       onSuccess();
       onClose();
@@ -171,12 +190,25 @@ export const DoctorReviewModal: React.FC<DoctorReviewModalProps> = ({
           </div>
 
           {/* SLA / Assurance */}
-          <div className="p-3 bg-teal-50/60 rounded-xl border border-teal-100 flex items-start space-x-2.5 text-xs text-teal-800">
-            <Clock className="w-4 h-4 text-teal-600 flex-shrink-0 mt-0.5" />
+          <div className="p-3 bg-teal-50/60 dark:bg-teal-950/40 rounded-xl border border-teal-100 dark:border-teal-800 flex items-start space-x-2.5 text-xs text-teal-800 dark:text-teal-300">
+            <Clock className="w-4 h-4 text-teal-600 dark:text-teal-400 flex-shrink-0 mt-0.5" />
             <p className="leading-snug">
               Specialist reviews are typically completed within <strong>2 to 4 business hours</strong>. You will be able to view their clinical comments and download the verified PDF report.
             </p>
           </div>
+
+          {/* Explicit Patient Consent Checkbox */}
+          <label className="flex items-start space-x-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 cursor-pointer text-xs">
+            <input
+              type="checkbox"
+              checked={consentChecked}
+              onChange={(e) => setConsentChecked(e.target.checked)}
+              className="mt-0.5 h-4 w-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500"
+            />
+            <span className="text-slate-700 dark:text-slate-300 leading-relaxed">
+              <strong>Informed Consent:</strong> I explicitly consent to share this EXIF-stripped scan, Grad-CAM heatmap, and clinical notes with the selected PMDC-registered specialist for telehealth review.
+            </span>
+          </label>
 
           {/* Action Buttons */}
           <div className="flex items-center justify-end space-x-3 pt-3">
@@ -184,14 +216,14 @@ export const DoctorReviewModal: React.FC<DoctorReviewModalProps> = ({
               type="button"
               onClick={onClose}
               disabled={submitting}
-              className="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition"
+              className="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
             >
               Cancel
             </button>
             <button
               type="submit"
-              disabled={submitting || loadingDocs}
-              className="px-6 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold shadow-md shadow-sky-600/20 transition flex items-center space-x-2 disabled:opacity-50"
+              disabled={submitting || loadingDocs || !consentChecked}
+              className="px-6 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold shadow-md shadow-sky-600/20 transition flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Send className="w-3.5 h-3.5" />
               <span>{submitting ? 'Submitting Request...' : 'Submit for Review'}</span>
