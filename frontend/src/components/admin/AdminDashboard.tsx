@@ -192,7 +192,7 @@ export const AdminDashboard: React.FC = () => {
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               
-              <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1">
+              <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 space-y-1">
                 <div className="flex justify-between items-center text-xs font-bold text-emerald-900">
                   <span>FastAPI Gateway</span>
                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
@@ -201,7 +201,7 @@ export const AdminDashboard: React.FC = () => {
                 <span className="text-[10px] text-emerald-600 font-medium">Uptime: 99.98%</span>
               </div>
 
-              <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1">
+              <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 space-y-1">
                 <div className="flex justify-between items-center text-xs font-bold text-emerald-900">
                   <span>EfficientNetB3 (Skin)</span>
                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
@@ -210,7 +210,7 @@ export const AdminDashboard: React.FC = () => {
                 <span className="text-[10px] text-emerald-600 font-medium">Latency: ~1.4s</span>
               </div>
 
-              <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1">
+              <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 space-y-1">
                 <div className="flex justify-between items-center text-xs font-bold text-emerald-900">
                   <span>MobileNetV3 (Scalp)</span>
                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
@@ -219,7 +219,7 @@ export const AdminDashboard: React.FC = () => {
                 <span className="text-[10px] text-emerald-600 font-medium">Latency: ~1.2s</span>
               </div>
 
-              <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1">
+              <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 space-y-1">
                 <div className="flex justify-between items-center text-xs font-bold text-emerald-900">
                   <span>Grad-CAM Saliency Engine</span>
                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
@@ -290,7 +290,7 @@ export const AdminDashboard: React.FC = () => {
                     </td>
                     <td className="p-4">
                       <span className={`px-2 py-0.5 rounded font-bold uppercase text-[10px] ${
-                        u.is_active ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'
+                        u.is_active ? 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700' : 'bg-rose-100 text-rose-700'
                       }`}>
                         {u.is_active ? 'Active' : 'Disabled'}
                       </span>
@@ -303,8 +303,8 @@ export const AdminDashboard: React.FC = () => {
                         onClick={() => handleToggleUser(u.id, u.is_active)}
                         className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
                           u.is_active
-                            ? 'bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200'
-                            : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200'
+                            ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 hover:bg-rose-100 border border-rose-200 dark:border-rose-800'
+                            : 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 dark:border-emerald-800'
                         }`}
                       >
                         {u.is_active ? 'Suspend' : 'Activate'}
@@ -331,7 +331,7 @@ export const AdminDashboard: React.FC = () => {
                 Review self-registered healthcare practitioners and authorize access to clinical diagnostic review queue.
               </p>
             </div>
-            <span className="text-xs font-bold px-3 py-1 bg-amber-50 text-amber-800 border border-amber-200 rounded-full w-fit">
+            <span className="text-xs font-bold px-3 py-1 bg-amber-50 dark:bg-amber-950/50 text-amber-800 border border-amber-200 dark:border-amber-800 rounded-full w-fit">
               {pendingDoctors.length} Pending Approval
             </span>
           </div>
@@ -352,14 +352,14 @@ export const AdminDashboard: React.FC = () => {
                     <div>
                       <div className="flex items-center space-x-2">
                         <h4 className="font-extrabold text-slate-900 dark:text-white text-sm">{doc.full_name}</h4>
-                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded border border-emerald-300">
+                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 rounded border border-emerald-300">
                           {doc.pmdc_number}
                         </span>
                       </div>
                       <p className="text-xs text-emerald-700 font-semibold mt-0.5">{doc.specialty}</p>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400">{doc.qualification}</p>
                     </div>
-                    <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300">
+                    <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-800 border border-amber-300">
                       Pending Audit
                     </span>
                   </div>
@@ -382,7 +382,7 @@ export const AdminDashboard: React.FC = () => {
                   <div className="flex items-center justify-end space-x-2 pt-2 border-t border-slate-200/60">
                     <button
                       onClick={() => handleRejectDoctor(doc.id, doc.full_name)}
-                      className="px-3.5 py-1.5 bg-white dark:bg-slate-900 hover:bg-rose-50 text-rose-700 rounded-xl text-xs font-bold border border-rose-200 transition flex items-center space-x-1"
+                      className="px-3.5 py-1.5 bg-white dark:bg-slate-900 hover:bg-rose-50 text-rose-700 rounded-xl text-xs font-bold border border-rose-200 dark:border-rose-800 transition flex items-center space-x-1"
                     >
                       <XCircle className="w-3.5 h-3.5" />
                       <span>Reject</span>
@@ -423,7 +423,7 @@ export const AdminDashboard: React.FC = () => {
                   <span className="text-slate-600 dark:text-slate-300">({log.user})</span>
                   <div className="text-[11px] text-slate-500 dark:text-slate-400 font-sans mt-0.5">{log.details}</div>
                 </div>
-                <span className="text-emerald-700 font-bold text-[11px] bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 self-start sm:self-auto">
+                <span className="text-emerald-700 font-bold text-[11px] bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800 self-start sm:self-auto">
                   {log.status}
                 </span>
               </div>

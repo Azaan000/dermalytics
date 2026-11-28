@@ -262,13 +262,13 @@ export const UploadForm: React.FC<UploadFormProps> = ({ initialType = 'skin', on
                 <div className="flex items-center space-x-3">
                   <button
                     onClick={() => fileInputRef.current?.click()}
-                    className="text-xs font-semibold text-sky-600 hover:text-sky-800 bg-sky-50 px-3 py-1.5 rounded-lg border border-sky-200"
+                    className="text-xs font-semibold text-sky-600 hover:text-sky-800 bg-sky-50 dark:bg-sky-950/50 px-3 py-1.5 rounded-lg border border-sky-200 dark:border-sky-800"
                   >
                     Change Image
                   </button>
                   <button
                     onClick={() => { setPreviewUrl(null); setSelectedFile(null); setSelectedSample(null); }}
-                    className="text-xs font-semibold text-rose-600 hover:text-rose-800 bg-rose-50 px-3 py-1.5 rounded-lg border border-rose-200"
+                    className="text-xs font-semibold text-rose-600 hover:text-rose-800 bg-rose-50 dark:bg-rose-950/50 px-3 py-1.5 rounded-lg border border-rose-200 dark:border-rose-800"
                   >
                     Remove
                   </button>
@@ -276,7 +276,7 @@ export const UploadForm: React.FC<UploadFormProps> = ({ initialType = 'skin', on
               </div>
             ) : (
               <div className="space-y-4 max-w-sm">
-                <div className="w-16 h-16 rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600 mx-auto shadow-sm">
+                <div className="w-16 h-16 rounded-2xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 flex items-center justify-center text-sky-600 mx-auto shadow-sm">
                   <UploadCloud className="w-8 h-8" />
                 </div>
                 <div>

@@ -129,21 +129,21 @@ export const AiChatWidget: React.FC = () => {
     showToast('Message copied to clipboard', 'info');
   };
 
-  // Simple clean markdown formatter
+  // Simple clean markdown formatter (inherits bubble text color for light/dark & user/bot contrast)
   const renderFormattedText = (text: string) => {
     return text.split('\n').map((line, idx) => {
       // Headers
       if (line.startsWith('### ')) {
-        return <h4 key={idx} className="font-extrabold text-base text-slate-900 mt-2.5 mb-1.5">{line.replace('### ', '')}</h4>;
+        return <h4 key={idx} className="font-extrabold text-base text-inherit mt-2.5 mb-1.5">{line.replace('### ', '')}</h4>;
       }
       if (line.startsWith('## ')) {
-        return <h3 key={idx} className="font-black text-lg text-slate-900 mt-3 mb-1.5">{line.replace('## ', '')}</h3>;
+        return <h3 key={idx} className="font-black text-lg text-inherit mt-3 mb-1.5">{line.replace('## ', '')}</h3>;
       }
       // Bullet points
       if (line.trim().startsWith('- ') || line.trim().startsWith('* ')) {
         const clean = line.trim().substring(2);
         return (
-          <li key={idx} className="ml-3.5 list-disc text-sm leading-relaxed my-1 text-slate-800">
+          <li key={idx} className="ml-3.5 list-disc text-sm leading-relaxed my-1 text-inherit">
             {renderInlineMarkdown(clean)}
           </li>
         );
@@ -152,7 +152,7 @@ export const AiChatWidget: React.FC = () => {
         return <div key={idx} className="h-2" />;
       }
       return (
-        <p key={idx} className="text-sm leading-relaxed text-slate-800">
+        <p key={idx} className="text-sm leading-relaxed text-inherit">
           {renderInlineMarkdown(line)}
         </p>
       );
@@ -163,10 +163,10 @@ export const AiChatWidget: React.FC = () => {
     const parts = text.split(/(\*\*.*?\*\*|\`.*?\`)/g);
     return parts.map((part, i) => {
       if (part.startsWith('**') && part.endsWith('**')) {
-        return <strong key={i} className="font-bold text-slate-900">{part.slice(2, -2)}</strong>;
+        return <strong key={i} className="font-bold text-inherit">{part.slice(2, -2)}</strong>;
       }
       if (part.startsWith('`') && part.endsWith('`')) {
-        return <code key={i} className="px-1.5 py-0.5 bg-slate-100 text-sky-700 rounded text-xs font-mono font-semibold">{part.slice(1, -1)}</code>;
+        return <code key={i} className="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-700 text-sky-700 dark:text-sky-300 rounded text-xs font-mono font-semibold">{part.slice(1, -1)}</code>;
       }
       return part;
     });

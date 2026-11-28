@@ -50,7 +50,7 @@ export const DoctorReviewCard: React.FC<DoctorReviewCardProps> = ({
 
   if (loading) {
     return (
-      <div className="bg-slate-50 dark:bg-slate-800/60 rounded-3xl p-6 border border-slate-200 animate-pulse space-y-3">
+      <div className="bg-slate-50 dark:bg-slate-800/60 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 animate-pulse space-y-3">
         <div className="h-4 bg-slate-200 rounded w-1/4" />
         <div className="h-8 bg-slate-200 rounded" />
       </div>
@@ -70,10 +70,10 @@ export const DoctorReviewCard: React.FC<DoctorReviewCardProps> = ({
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <h4 className="font-extrabold text-slate-900 text-base">
+                <h4 className="font-extrabold text-slate-900 dark:text-white text-base">
                   Verified Doctor Second Opinion
                 </h4>
-                <span className="bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase px-2 py-0.5 rounded-full border border-emerald-300">
+                <span className="bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 text-[10px] font-black uppercase px-2 py-0.5 rounded-full border border-emerald-300">
                   Completed & Certified
                 </span>
               </div>
@@ -96,13 +96,13 @@ export const DoctorReviewCard: React.FC<DoctorReviewCardProps> = ({
 
         {/* Doctor Impression and AI Agreement */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="p-4 bg-white/80 rounded-2xl border border-emerald-200 space-y-1">
+          <div className="p-4 bg-white/80 rounded-2xl border border-emerald-200 dark:border-emerald-800 space-y-1">
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
               AI Prediction Concordance
             </span>
             <div className="flex items-center space-x-2">
               <CheckCircle2 className={`w-4 h-4 ${review.agreed_with_ai ? 'text-emerald-600' : 'text-amber-500'}`} />
-              <span className="font-extrabold text-slate-900 text-sm">
+              <span className="font-extrabold text-slate-900 dark:text-white text-sm">
                 {review.agreed_with_ai ? 'Doctor Confirmed AI Assessment' : 'Doctor Provided Adjusted Clinical Diagnosis'}
               </span>
             </div>
@@ -111,11 +111,11 @@ export const DoctorReviewCard: React.FC<DoctorReviewCardProps> = ({
             </p>
           </div>
 
-          <div className="p-4 bg-white/80 rounded-2xl border border-emerald-200 space-y-1">
+          <div className="p-4 bg-white/80 rounded-2xl border border-emerald-200 dark:border-emerald-800 space-y-1">
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
               Triage & Follow-up Timeline
             </span>
-            <div className="flex items-center space-x-2 text-sm font-bold text-slate-800">
+            <div className="flex items-center space-x-2 text-sm font-bold text-slate-800 dark:text-slate-100">
               <Clock className="w-4 h-4 text-emerald-600" />
               <span>Recommended Follow-up: <strong>{review.follow_up_days ? `${review.follow_up_days} Days` : 'Routine Check'}</strong></span>
             </div>
@@ -127,7 +127,7 @@ export const DoctorReviewCard: React.FC<DoctorReviewCardProps> = ({
 
         {/* Doctor Clinical Notes / Treatment Advice */}
         {review.doctor_notes && (
-          <div className="p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 space-y-1">
+          <div className="p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-1">
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
               Doctor's Personalized Clinical Instructions:
             </span>
@@ -151,7 +151,7 @@ export const DoctorReviewCard: React.FC<DoctorReviewCardProps> = ({
               <Clock className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="font-bold text-slate-900 text-sm">
+              <h4 className="font-bold text-slate-900 dark:text-white text-sm">
                 Doctor Second-Opinion Review in Progress
               </h4>
               <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -159,7 +159,7 @@ export const DoctorReviewCard: React.FC<DoctorReviewCardProps> = ({
               </p>
             </div>
           </div>
-          <span className="bg-amber-100 text-amber-800 text-[10px] font-bold px-2.5 py-1 rounded-full border border-amber-200">
+          <span className="bg-amber-100 dark:bg-amber-900/50 text-amber-800 text-[10px] font-bold px-2.5 py-1 rounded-full border border-amber-200 dark:border-amber-800">
             Pending Doctor Sign-off
           </span>
         </div>
@@ -192,9 +192,9 @@ export const DoctorReviewCard: React.FC<DoctorReviewCardProps> = ({
             onClick={() => setShowModal(true)}
             className="px-6 py-3.5 bg-gradient-to-r from-amber-400 via-amber-300 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 rounded-2xl text-xs sm:text-sm font-black shadow-[0_0_20px_rgba(251,191,36,0.45)] hover:shadow-[0_0_30px_rgba(251,191,36,0.7)] transition-all flex items-center space-x-2 flex-shrink-0 hover:scale-105 active:scale-95 border border-amber-200/60"
           >
-            <Sparkles className="w-4 h-4 text-slate-900" />
+            <Sparkles className="w-4 h-4 text-slate-900 dark:text-white" />
             <span>Request Specialist Review</span>
-            <ChevronRight className="w-4 h-4 text-slate-900" />
+            <ChevronRight className="w-4 h-4 text-slate-900 dark:text-white" />
           </button>
         </div>
 

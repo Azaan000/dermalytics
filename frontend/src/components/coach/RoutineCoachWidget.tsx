@@ -29,17 +29,17 @@ import { useLanguage } from '../../context/LanguageContext';
 
 // UV Level Color Map
 const UV_COLORS: Record<string, { bg: string; text: string; bar: string }> = {
-  Low:       { bg: 'bg-emerald-50 border-emerald-200', text: 'text-emerald-800', bar: 'bg-emerald-500' },
+  Low:       { bg: 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800', text: 'text-emerald-800', bar: 'bg-emerald-500' },
   Moderate:  { bg: 'bg-yellow-50 border-yellow-200',  text: 'text-yellow-800',  bar: 'bg-yellow-500' },
   High:      { bg: 'bg-orange-50 border-orange-200',  text: 'text-orange-800',  bar: 'bg-orange-500' },
-  'Very High': { bg: 'bg-rose-50 border-rose-200',    text: 'text-rose-800',    bar: 'bg-rose-500' },
-  Extreme:   { bg: 'bg-purple-50 border-purple-200',  text: 'text-purple-800',  bar: 'bg-purple-500' },
+  'Very High': { bg: 'bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800',    text: 'text-rose-800',    bar: 'bg-rose-500' },
+  Extreme:   { bg: 'bg-purple-50 dark:bg-purple-950/50 border-purple-200 dark:border-purple-800',  text: 'text-purple-800',  bar: 'bg-purple-500' },
 };
 
 const URGENCY_STYLE: Record<string, string> = {
-  info:    'bg-sky-50 border-sky-200 text-sky-950',
-  warning: 'bg-amber-50 border-amber-200 text-amber-950',
-  danger:  'bg-rose-50 border-rose-200 text-rose-950',
+  info:    'bg-sky-50 dark:bg-sky-950/50 border-sky-200 dark:border-sky-800 text-sky-950',
+  warning: 'bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800 text-amber-950',
+  danger:  'bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800 text-rose-950',
 };
 
 type Tab = 'nudges' | 'faq';
@@ -222,7 +222,7 @@ export const RoutineCoachWidget: React.FC = () => {
               <div className="p-5 space-y-4">
 
                 {/* Today's routine tip */}
-                <div className="bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-200 rounded-3xl p-4">
+                <div className="bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-200 dark:border-amber-800 rounded-3xl p-4">
                   <div className="flex items-center space-x-2 mb-2">
                     <Zap className="w-4 h-4 text-amber-600" />
                     <span className="text-xs font-black uppercase tracking-wider text-amber-800">
@@ -234,7 +234,7 @@ export const RoutineCoachWidget: React.FC = () => {
 
                 {/* Error notice */}
                 {error && (
-                  <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs text-slate-600 flex items-center space-x-2">
+                  <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-2xl px-4 py-2.5 text-xs text-slate-600 flex items-center space-x-2">
                     <Info className="w-4 h-4 flex-shrink-0 text-slate-400" />
                     <span>{error}</span>
                   </div>
@@ -270,7 +270,7 @@ export const RoutineCoachWidget: React.FC = () => {
                 ))}
 
                 {/* Weekly schedule */}
-                <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 rounded-3xl p-4">
+                <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-3xl p-4">
                   <p className="text-xs font-black uppercase tracking-wider text-slate-700 mb-3 flex items-center space-x-2">
                     <Sparkles className="w-4 h-4 text-sky-600" />
                     <span>7-Day Simple Habit Guide</span>
@@ -316,11 +316,11 @@ export const RoutineCoachWidget: React.FC = () => {
                 {FAQS.map((faq, i) => (
                   <div
                     key={i}
-                    className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 rounded-2xl overflow-hidden transition-all"
+                    className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden transition-all"
                   >
                     <button
                       onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                      className="w-full flex items-center justify-between px-4 py-3.5 text-left font-bold text-slate-900 text-sm hover:bg-slate-100"
+                      className="w-full flex items-center justify-between px-4 py-3.5 text-left font-bold text-slate-900 dark:text-white text-sm hover:bg-slate-100"
                     >
                       <span className="pr-3 leading-snug">{faq.q}</span>
                       {openFaq === i ? (
@@ -330,7 +330,7 @@ export const RoutineCoachWidget: React.FC = () => {
                       )}
                     </button>
                     {openFaq === i && (
-                      <div className="px-4 pb-4 pt-1 border-t border-slate-200 bg-white">
+                      <div className="px-4 pb-4 pt-1 border-t border-slate-200 dark:border-slate-800 bg-white">
                         <p className="text-sm text-slate-700 leading-relaxed mt-2 font-medium">{faq.a}</p>
                       </div>
                     )}

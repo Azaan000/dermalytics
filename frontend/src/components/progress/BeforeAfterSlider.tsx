@@ -290,10 +290,10 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
         </div>
 
         {/* Delta stats */}
-        <div className="flex items-center space-x-4 self-end sm:self-center border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-200 text-xs">
+        <div className="flex items-center space-x-4 self-end sm:self-center border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-200 dark:border-slate-800 text-xs">
           <div className="text-center">
             <span className="text-[10px] text-slate-500 font-bold uppercase block">Time Apart</span>
-            <span className="font-black text-sm text-slate-900">{daysDiff} Days</span>
+            <span className="font-black text-sm text-slate-900 dark:text-white">{daysDiff} Days</span>
           </div>
           <div className="h-6 w-px bg-slate-300" />
           <div className="text-center">

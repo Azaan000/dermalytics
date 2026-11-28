@@ -125,7 +125,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
           <div className="flex items-center space-x-1.5">
             <button
               onClick={() => handleDemoLogin('patient')}
-              className="px-2.5 py-1 bg-white hover:bg-sky-100 text-sky-700 rounded-lg text-xs font-bold border border-sky-200 shadow-xs"
+              className="px-2.5 py-1 bg-white hover:bg-sky-100 text-sky-700 rounded-lg text-xs font-bold border border-sky-200 dark:border-sky-800 shadow-xs"
             >
               Patient
             </button>
@@ -147,13 +147,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
 
         {/* Register Role Selector Tabs */}
         {mode === 'register' && (
-          <div className="p-3 bg-slate-50 border-b border-slate-200 flex items-center justify-center space-x-2">
+          <div className="p-3 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-center space-x-2">
             <button
               type="button"
               onClick={() => setRegType('patient')}
               className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center space-x-1.5 ${
                 regType === 'patient'
-                  ? 'bg-white text-sky-700 shadow-sm border border-slate-200'
+                  ? 'bg-white text-sky-700 shadow-sm border border-slate-200 dark:border-slate-800'
                   : 'text-slate-500 hover:text-slate-900'
               }`}
             >
@@ -177,7 +177,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
 
         {/* Doctor Verification Notice Banner */}
         {mode === 'register' && regType === 'doctor' && (
-          <div className="mx-6 mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-start space-x-2">
+          <div className="mx-6 mt-4 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-900 text-xs flex items-start space-x-2">
             <ShieldCheck className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
             <p className="leading-snug">
               <strong>Medical Credentialing Notice:</strong> Under PMDC regulations, self-registered doctor accounts undergo administrative license validation before clinical queue access is granted.

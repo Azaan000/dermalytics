@@ -145,7 +145,7 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
                 <span className="text-2xl font-black tracking-tight text-slate-900 dark:text-white uppercase">
                   DERMALYTICS
                 </span>
-                <span className="text-xs font-bold uppercase tracking-widest text-sky-700 bg-sky-100 border border-sky-200 px-2 py-0.5 rounded">
+                <span className="text-xs font-bold uppercase tracking-widest text-sky-700 bg-sky-100 dark:bg-sky-900/50 border border-sky-200 dark:border-sky-800 px-2 py-0.5 rounded">
                   Clinical Telemetry
                 </span>
               </div>
@@ -226,10 +226,10 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
               </span>
               <span className={`font-black text-sm uppercase px-2.5 py-0.5 rounded-lg inline-block mt-0.5 ${
                 (prediction.risk_level === 'high' || prediction.severity === 'High')
-                  ? 'bg-rose-100 text-rose-800 border border-rose-300'
+                  ? 'bg-rose-100 dark:bg-rose-900/50 text-rose-800 border border-rose-300'
                   : (prediction.risk_level === 'medium' || prediction.severity === 'Moderate')
-                  ? 'bg-amber-100 text-amber-800 border border-amber-300'
-                  : 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                  ? 'bg-amber-100 dark:bg-amber-900/50 text-amber-800 border border-amber-300'
+                  : 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 border border-emerald-300'
               }`}>
                 {prediction.risk_level || prediction.severity || 'Low Risk'}
               </span>
@@ -237,7 +237,7 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
           </div>
 
           {/* Primary Quantitative Findings */}
-          <div className="bg-sky-50/70 border border-sky-200 rounded-2xl p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+          <div className="bg-sky-50/70 border border-sky-200 dark:border-sky-800 rounded-2xl p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
             <div>
               <span className="text-[10px] font-black uppercase tracking-widest text-sky-800 block">
                 {isUrdu ? 'بنیادی نتیجہ (Primary Classification)' : 'Primary Algorithmic Classification'}
@@ -252,7 +252,7 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
               </p>
             </div>
 
-            <div className="text-right flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-sky-200">
+            <div className="text-right flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-sky-200 dark:border-sky-800">
               <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 Statistical Confidence
               </span>
@@ -415,7 +415,7 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
                 Doctor’s Diagnostic Notes / Clinical Impression:
               </span>
               {doctorReview?.status === 'completed' || doctorReview?.status === 'reviewed' ? (
-                <div className="p-3 bg-emerald-50/60 rounded-xl border border-emerald-200 text-xs text-slate-800 dark:text-slate-100 space-y-1">
+                <div className="p-3 bg-emerald-50/60 rounded-xl border border-emerald-200 dark:border-emerald-800 text-xs text-slate-800 dark:text-slate-100 space-y-1">
                   <p className="font-bold text-emerald-950">
                     Impression: {doctorReview.clinical_impression}
                   </p>
@@ -460,7 +460,7 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
               </div>
               <div className={`border rounded-xl p-2 text-center flex flex-col items-center justify-center text-[10px] ${
                 (doctorReview?.status === 'completed' || doctorReview?.status === 'reviewed')
-                  ? 'border-emerald-400 bg-emerald-50 text-emerald-800 font-bold'
+                  ? 'border-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 font-bold'
                   : 'border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-400'
               }`}>
                 {doctorReview?.status === 'completed' || doctorReview?.status === 'reviewed' ? (

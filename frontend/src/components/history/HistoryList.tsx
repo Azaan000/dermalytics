@@ -164,12 +164,12 @@ export const HistoryList: React.FC<HistoryListProps> = ({
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-2">
                     {isSkin ? (
-                      <span className="p-1.5 bg-sky-50 text-sky-700 rounded-lg text-xs font-bold flex items-center space-x-1">
+                      <span className="p-1.5 bg-sky-50 dark:bg-sky-950/50 text-sky-700 rounded-lg text-xs font-bold flex items-center space-x-1">
                         <Stethoscope className="w-3.5 h-3.5" />
                         <span>Skin</span>
                       </span>
                     ) : (
-                      <span className="p-1.5 bg-teal-50 text-teal-700 rounded-lg text-xs font-bold flex items-center space-x-1">
+                      <span className="p-1.5 bg-teal-50 dark:bg-teal-950/50 text-teal-700 rounded-lg text-xs font-bold flex items-center space-x-1">
                         <Sparkles className="w-3.5 h-3.5" />
                         <span>Hair</span>
                       </span>
@@ -183,7 +183,7 @@ export const HistoryList: React.FC<HistoryListProps> = ({
                     onClick={() => toggleCompare(item.id)}
                     className={`p-1.5 rounded-lg text-xs transition-colors flex items-center space-x-1 ${
                       isSelected
-                        ? 'bg-sky-100 text-sky-700 font-bold'
+                        ? 'bg-sky-100 dark:bg-sky-900/50 text-sky-700 font-bold'
                         : 'text-slate-400 hover:text-slate-600 hover:bg-slate-50'
                     }`}
                   >
@@ -197,7 +197,7 @@ export const HistoryList: React.FC<HistoryListProps> = ({
                   <img
                     src={item.thumbnail_url || item.thumbnail || item.image_url}
                     alt="Thumbnail"
-                    className="w-16 h-16 rounded-xl object-cover border border-slate-200 flex-shrink-0"
+                    className="w-16 h-16 rounded-xl object-cover border border-slate-200 dark:border-slate-800 flex-shrink-0"
                   />
                   <div className="flex-1 min-w-0">
                     <h4 className="text-sm font-bold text-slate-900 dark:text-white truncate">
@@ -224,7 +224,7 @@ export const HistoryList: React.FC<HistoryListProps> = ({
                     </button>
                     <button
                       onClick={() => setReportAssessment(item)}
-                      className="text-xs font-bold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded-lg flex items-center space-x-1 transition-colors"
+                      className="text-xs font-bold text-slate-700 hover:text-slate-900 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 px-2 py-1 rounded-lg flex items-center space-x-1 transition-colors"
                       title="Generate Clinical PDF Report"
                     >
                       <FileText className="w-3.5 h-3.5 text-sky-600" />
@@ -267,7 +267,7 @@ export const HistoryList: React.FC<HistoryListProps> = ({
               {compareAssessments.map((ca, idx) => (
                 <div key={ca.id} className="border border-slate-200 dark:border-slate-700 rounded-2xl p-4 space-y-3 bg-slate-50 dark:bg-slate-800/60">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="font-bold text-sky-700 bg-sky-100 px-2 py-0.5 rounded">
+                    <span className="font-bold text-sky-700 bg-sky-100 dark:bg-sky-900/50 px-2 py-0.5 rounded">
                       Scan #{idx + 1}
                     </span>
                     <span className="text-slate-500 font-medium">
@@ -277,7 +277,7 @@ export const HistoryList: React.FC<HistoryListProps> = ({
                   <img
                     src={ca.image_url}
                     alt="Scan"
-                    className="w-full h-40 object-cover rounded-xl border border-slate-200"
+                    className="w-full h-40 object-cover rounded-xl border border-slate-200 dark:border-slate-800"
                   />
                   <div className="space-y-1">
                     <h5 className="text-sm font-bold text-slate-900 dark:text-white">

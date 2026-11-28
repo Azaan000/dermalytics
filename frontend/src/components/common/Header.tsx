@@ -487,7 +487,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onOpe
           {(user?.is_doctor || user?.role === 'doctor') && (
             <button
               onClick={() => { setCurrentTab('doctor-portal'); setIsMobileMenuOpen(false); }}
-              className={`w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 flex items-center space-x-2 ${language === 'ur' ? 'font-urdu' : ''}`}
+              className={`w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-emerald-700 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 flex items-center space-x-2 ${language === 'ur' ? 'font-urdu' : ''}`}
             >
               <Stethoscope className="w-4 h-4" />
               <span>{t('nav.doctorPortal', 'Doctor Portal')}</span>

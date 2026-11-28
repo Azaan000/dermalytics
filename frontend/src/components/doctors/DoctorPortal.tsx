@@ -137,7 +137,7 @@ export const DoctorPortal: React.FC = () => {
           {/* Credentials badge row */}
           <div className="flex items-center justify-center space-x-4 py-2">
             {['PMDC Verified', 'IEEE 830', 'Telehealth'].map(label => (
-              <span key={label} className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span key={label} className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 border border-emerald-200 dark:border-emerald-800">
                 {label}
               </span>
             ))}
@@ -190,7 +190,7 @@ export const DoctorPortal: React.FC = () => {
           </div>
 
           <div className="space-y-2">
-            <span className="text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
+            <span className="text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 border border-amber-300">
               PMDC Credential Audit in Progress
             </span>
             <h2 className="text-2xl font-black text-slate-900 dark:text-white pt-2">
@@ -226,7 +226,7 @@ export const DoctorPortal: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-3 bg-sky-50 rounded-xl border border-sky-200 text-sky-900 text-xs text-left">
+          <div className="p-3 bg-sky-50 dark:bg-sky-950/50 rounded-xl border border-sky-200 dark:border-sky-800 text-sky-900 text-xs text-left">
             💡 <strong>Evaluation Tip:</strong> You can log in with the administrator account (<code>admin@dermalytics.com</code> / <code>Admin@123</code>) to approve pending specialist applications in the Admin Dashboard.
           </div>
         </div>
@@ -304,7 +304,7 @@ export const DoctorPortal: React.FC = () => {
                     key={rev.id}
                     onClick={() => handleSelectReview(rev)}
                     className={`p-3.5 cursor-pointer transition-all flex items-center space-x-3 ${
-                      isSelected ? 'bg-emerald-50 border-l-2 border-emerald-500' : 'hover:bg-slate-50 dark:hover:bg-slate-800/80 border-l-2 border-transparent'
+                      isSelected ? 'bg-emerald-50 dark:bg-emerald-950/50 border-l-2 border-emerald-500' : 'hover:bg-slate-50 dark:hover:bg-slate-800/80 border-l-2 border-transparent'
                     }`}
                   >
                     <div className="w-12 h-12 rounded-xl bg-slate-200 overflow-hidden flex-shrink-0">
@@ -319,7 +319,7 @@ export const DoctorPortal: React.FC = () => {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between">
                         <span className={`text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full ${
-                          rev.status === 'pending' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'
+                          rev.status === 'pending' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700'
                         }`}>
                           {rev.status}
                         </span>
@@ -444,7 +444,7 @@ export const DoctorPortal: React.FC = () => {
                     </div>
                     <div>
                       <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Patient Notes</span>
-                      <div className="mt-1 p-2.5 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-900 italic">
+                      <div className="mt-1 p-2.5 bg-amber-50 dark:bg-amber-950/50 rounded-xl border border-amber-200 dark:border-amber-800 text-xs text-amber-900 italic">
                         "{selectedReview.patient_notes || 'No specific clinical history provided.'}"
                       </div>
                     </div>
@@ -471,9 +471,9 @@ export const DoctorPortal: React.FC = () => {
                     <label className="text-xs font-bold text-slate-700 dark:text-slate-200 block">AI Concordance Assessment:</label>
                     <div className="grid grid-cols-3 gap-3">
                       {([
-                        { value: 'agree', label: 'Agree', icon: CheckCircle2, colors: 'border-emerald-400 bg-emerald-50 text-emerald-800', iconColor: 'text-emerald-600' },
-                        { value: 'partial', label: 'Partial', icon: AlertTriangle, colors: 'border-amber-400 bg-amber-50 text-amber-800', iconColor: 'text-amber-600' },
-                        { value: 'disagree', label: 'Override', icon: XCircle, colors: 'border-rose-400 bg-rose-50 text-rose-800', iconColor: 'text-rose-600' },
+                        { value: 'agree', label: 'Agree', icon: CheckCircle2, colors: 'border-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800', iconColor: 'text-emerald-600' },
+                        { value: 'partial', label: 'Partial', icon: AlertTriangle, colors: 'border-amber-400 bg-amber-50 dark:bg-amber-950/50 text-amber-800', iconColor: 'text-amber-600' },
+                        { value: 'disagree', label: 'Override', icon: XCircle, colors: 'border-rose-400 bg-rose-50 dark:bg-rose-950/50 text-rose-800', iconColor: 'text-rose-600' },
                       ] as const).map(({ value, label, icon: Icon, colors, iconColor }) => (
                         <button
                           key={value}

@@ -87,7 +87,7 @@ export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
       {/* Top Banner Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
         <div className="flex items-center space-x-4">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold shadow-sm">
+          <div className="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 flex items-center justify-center font-bold shadow-sm">
             <CheckCircle2 className="w-7 h-7" />
           </div>
           <div>
@@ -130,7 +130,7 @@ export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
             disabled={saved}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 ${
               saved
-                ? 'bg-emerald-100 text-emerald-800 cursor-default'
+                ? 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 cursor-default'
                 : 'bg-sky-600 hover:bg-sky-700 text-white shadow-sm shadow-sky-600/20'
             }`}
           >
@@ -146,7 +146,7 @@ export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
 
       {/* Doctor Checkup Reassurance Alert (If high risk) */}
       {isHighRisk && (
-        <div className="bg-rose-50 border-2 border-rose-300 rounded-3xl p-6 shadow-sm space-y-3">
+        <div className="bg-rose-50 dark:bg-rose-950/50 border-2 border-rose-300 rounded-3xl p-6 shadow-sm space-y-3">
           <div className="flex items-center space-x-3 text-rose-900 font-black text-lg">
             <ShieldAlert className="w-7 h-7 text-rose-600 flex-shrink-0" />
             <span className={language === 'ur' ? 'font-urdu' : ''}>
@@ -187,7 +187,7 @@ export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
             </p>
             <div className="pt-2 text-xs sm:text-sm font-bold text-slate-700 flex items-center space-x-1.5">
               <span className="text-slate-500">{language === 'ur' ? 'مشورہ:' : 'Advice:'}</span>
-              <span className={language === 'ur' ? 'font-urdu text-slate-800' : 'text-slate-800'}>{activeInfo.advice}</span>
+              <span className={language === 'ur' ? 'font-urdu text-slate-800 dark:text-slate-100' : 'text-slate-800'}>{activeInfo.advice}</span>
             </div>
           </div>
         </div>

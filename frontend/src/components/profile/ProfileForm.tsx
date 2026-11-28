@@ -87,11 +87,11 @@ export const ProfileForm: React.FC = () => {
       {/* Header */}
       <div className="bg-white p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
         <div className="flex items-center space-x-3">
-          <div className="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold text-lg">
+          <div className="w-12 h-12 rounded-2xl bg-sky-100 dark:bg-sky-900/50 text-sky-700 flex items-center justify-center font-bold text-lg">
             {firstName ? firstName[0] : 'U'}
           </div>
           <div>
-            <h2 className="text-xl font-black text-slate-900 tracking-tight">
+            <h2 className="text-xl font-black text-slate-900 dark:text-white tracking-tight">
               {firstName} {lastName}
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -100,7 +100,7 @@ export const ProfileForm: React.FC = () => {
           </div>
         </div>
 
-        <span className="text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full border border-emerald-200">
+        <span className="text-xs font-bold bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 px-3 py-1 rounded-full border border-emerald-200 dark:border-emerald-800">
           Account Verified
         </span>
       </div>
@@ -109,9 +109,9 @@ export const ProfileForm: React.FC = () => {
         
         {/* Col 1: Profile Form */}
         <div className="bg-white p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
-          <div className="flex items-center space-x-2 pb-3 border-b border-slate-100">
+          <div className="flex items-center space-x-2 pb-3 border-b border-slate-100 dark:border-slate-800">
             <UserIcon className="w-5 h-5 text-sky-600" />
-            <h3 className="text-base font-bold text-slate-900">Personal Information</h3>
+            <h3 className="text-base font-bold text-slate-900 dark:text-white">Personal Information</h3>
           </div>
 
           <form onSubmit={handleSaveProfile} className="space-y-4">
@@ -173,9 +173,9 @@ export const ProfileForm: React.FC = () => {
           
           {/* Data Governance / GDPR */}
           <div className="bg-white p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-            <div className="flex items-center space-x-2 pb-3 border-b border-slate-100">
+            <div className="flex items-center space-x-2 pb-3 border-b border-slate-100 dark:border-slate-800">
               <ShieldCheck className="w-5 h-5 text-teal-600" />
-              <h3 className="text-base font-bold text-slate-900">Privacy & Data Governance</h3>
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">Privacy & Data Governance</h3>
             </div>
 
             <p className="text-xs text-slate-500 leading-relaxed">
@@ -185,7 +185,7 @@ export const ProfileForm: React.FC = () => {
             <div className="space-y-2">
               <button
                 onClick={handleExportData}
-                className="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold border border-slate-200 transition-all flex items-center justify-center space-x-2"
+                className="w-full py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-800 dark:text-slate-100 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-800 transition-all flex items-center justify-center space-x-2"
               >
                 <Download className="w-4 h-4" />
                 <span>Export Assessment History (JSON)</span>
@@ -195,9 +195,9 @@ export const ProfileForm: React.FC = () => {
 
           {/* User Feedback Form */}
           <div className="bg-white p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-            <div className="flex items-center space-x-2 pb-2 border-b border-slate-100">
+            <div className="flex items-center space-x-2 pb-2 border-b border-slate-100 dark:border-slate-800">
               <MessageSquare className="w-5 h-5 text-sky-600" />
-              <h3 className="text-base font-bold text-slate-900">Platform Feedback</h3>
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">Platform Feedback</h3>
             </div>
 
             <form onSubmit={handleSubmitFeedback} className="space-y-3">

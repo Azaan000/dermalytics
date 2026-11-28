@@ -166,7 +166,7 @@ export const DoctorReviewModal: React.FC<DoctorReviewModalProps> = ({
               value={patientNotes}
               onChange={(e) => setPatientNotes(e.target.value)}
               placeholder="e.g. The spot started getting darker 3 weeks ago, feels itchy when exposed to sun. No personal history of melanoma."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 text-slate-800 placeholder-slate-400 resize-none"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 text-slate-800 dark:text-slate-100 placeholder-slate-400 resize-none"
             />
           </div>
 

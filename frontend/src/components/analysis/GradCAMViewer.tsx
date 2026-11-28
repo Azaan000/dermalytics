@@ -94,7 +94,7 @@ export const GradCAMViewer: React.FC<GradCAMViewerProps> = ({
         {/* Visualizer Frame */}
         <div className="lg:col-span-7 flex flex-col items-center">
           <div 
-            className="relative rounded-3xl overflow-hidden shadow-md border-2 border-slate-200 bg-slate-950 w-full max-w-[440px] aspect-square flex items-center justify-center cursor-ew-resize group"
+            className="relative rounded-3xl overflow-hidden shadow-md border-2 border-slate-200 dark:border-slate-800 bg-slate-950 w-full max-w-[440px] aspect-square flex items-center justify-center cursor-ew-resize group"
             onMouseMove={(e) => {
               if (e.buttons === 1) {
                 const rect = e.currentTarget.getBoundingClientRect();

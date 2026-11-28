@@ -57,9 +57,9 @@ const hairDensity = (a: Assessment): number =>
   typeof a.prediction?.density_score === 'number' ? a.prediction.density_score : 0;
 
 const RISK_COLOR: Record<string, string> = {
-  low: 'text-emerald-700 bg-emerald-50 border-emerald-200',
-  medium: 'text-amber-700 bg-amber-50 border-amber-200',
-  high: 'text-rose-700 bg-rose-50 border-rose-200',
+  low: 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800',
+  medium: 'text-amber-700 bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800',
+  high: 'text-rose-700 bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800',
 };
 
 // ─────────────────────────────────────────────
@@ -158,7 +158,7 @@ const TrendBadge: React.FC<{ delta: number; unit?: string }> = ({ delta, unit = 
   return (
     <span
       className={`inline-flex items-center space-x-1 text-[11px] font-semibold px-2 py-0.5 rounded-full ${
-        up ? 'text-emerald-700 bg-emerald-50' : 'text-rose-700 bg-rose-50'
+        up ? 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950/50' : 'text-rose-700 bg-rose-50'
       }`}
     >
       {up ? <ArrowUp className="w-3 h-3" /> : <ArrowDown className="w-3 h-3" />}
@@ -239,7 +239,7 @@ const CompareCard: React.FC<{ a: Assessment; onDeselect: () => void }> = ({ a, o
               </span>
             </div>
             {pred?.requires_consultation && (
-              <div className="flex items-center space-x-1.5 bg-rose-50 border border-rose-200 rounded-xl p-2 text-[10px] text-rose-800">
+              <div className="flex items-center space-x-1.5 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 rounded-xl p-2 text-[10px] text-rose-800">
                 <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0" />
                 <span>Consultation Recommended</span>
               </div>
@@ -447,30 +447,30 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
           {
             label: 'Total Checks Done',
             value: history.length,
-            icon: <Layers className="w-6 h-6 text-sky-600" />,
-            bg: 'bg-sky-50',
-            border: 'border-sky-200',
+            icon: <Layers className="w-6 h-6 text-sky-600 dark:text-sky-400" />,
+            bg: 'bg-sky-50 dark:bg-sky-950/50',
+            border: 'border-sky-200 dark:border-sky-800',
           },
           {
             label: 'Skin Checks',
             value: skinItems.length,
-            icon: <Stethoscope className="w-6 h-6 text-indigo-600" />,
-            bg: 'bg-indigo-50',
-            border: 'border-indigo-200',
+            icon: <Stethoscope className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />,
+            bg: 'bg-indigo-50 dark:bg-indigo-950/50',
+            border: 'border-indigo-200 dark:border-indigo-800',
           },
           {
             label: 'Hair & Scalp Checks',
             value: hairItems.length,
-            icon: <Sparkles className="w-6 h-6 text-teal-600" />,
-            bg: 'bg-teal-50',
-            border: 'border-teal-200',
+            icon: <Sparkles className="w-6 h-6 text-teal-600 dark:text-teal-400" />,
+            bg: 'bg-teal-50 dark:bg-teal-950/50',
+            border: 'border-teal-200 dark:border-teal-800',
           },
           {
             label: 'Doctor Review Alerts',
             value: highRiskCount,
-            icon: <AlertTriangle className="w-6 h-6 text-rose-600" />,
-            bg: 'bg-rose-50',
-            border: 'border-rose-200',
+            icon: <AlertTriangle className="w-6 h-6 text-rose-600 dark:text-rose-400" />,
+            bg: 'bg-rose-50 dark:bg-rose-950/50',
+            border: 'border-rose-200 dark:border-rose-800',
           },
         ].map((c) => (
           <div
@@ -596,7 +596,7 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
                 >
                   <div
                     className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${
-                      isSkin(a) ? 'bg-sky-100' : 'bg-teal-100'
+                      isSkin(a) ? 'bg-sky-100 dark:bg-sky-900/50' : 'bg-teal-100'
                     }`}
                   >
                     {isSkin(a) ? (
@@ -624,7 +624,7 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
                       </span>
                     )}
                     {isHair(a) && (
-                      <span className="text-[10px] font-bold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded-full border border-teal-200">
+                      <span className="text-[10px] font-bold text-teal-700 bg-teal-50 dark:bg-teal-950/50 px-1.5 py-0.5 rounded-full border border-teal-200 dark:border-teal-800">
                         {a.prediction?.density_score?.toFixed(0) ?? '—'} pts
                       </span>
                     )}
@@ -909,7 +909,7 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
       {activeTab === 'compare' && (
         <div className="space-y-5">
           {/* Instructions & 1-Click Compare Action */}
-          <div className="bg-sky-50 border border-sky-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-sky-900">
+          <div className="bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-sky-900">
             <div className="flex items-start space-x-3">
               <Info className="w-4 h-4 text-sky-600 flex-shrink-0 mt-0.5" />
               <div>
@@ -989,7 +989,7 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
                     disabled={disabled}
                     className={`w-full flex items-center space-x-4 px-5 py-3.5 text-left transition-all ${
                       selected
-                        ? 'bg-sky-50 border-l-4 border-sky-500'
+                        ? 'bg-sky-50 dark:bg-sky-950/50 border-l-4 border-sky-500'
                         : disabled
                         ? 'opacity-40 cursor-not-allowed'
                         : 'hover:bg-slate-50 dark:hover:bg-slate-800/80 border-l-4 border-transparent'
@@ -1009,7 +1009,7 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
                     {/* Type icon */}
                     <div
                       className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${
-                        skin ? 'bg-sky-100' : 'bg-teal-100'
+                        skin ? 'bg-sky-100 dark:bg-sky-900/50' : 'bg-teal-100'
                       }`}
                     >
                       {skin ? (
@@ -1034,11 +1034,11 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
                     {/* Score badge */}
                     <div className="flex-shrink-0">
                       {skin ? (
-                        <span className="text-xs font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-200">
+                        <span className="text-xs font-bold text-sky-700 bg-sky-50 dark:bg-sky-950/50 px-2 py-0.5 rounded-full border border-sky-200 dark:border-sky-800">
                           {a.prediction?.confidence?.toFixed(1) ?? '—'}% conf
                         </span>
                       ) : (
-                        <span className="text-xs font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full border border-teal-200">
+                        <span className="text-xs font-bold text-teal-700 bg-teal-50 dark:bg-teal-950/50 px-2 py-0.5 rounded-full border border-teal-200 dark:border-teal-800">
                           {a.prediction?.density_score?.toFixed(0) ?? '—'} density
                         </span>
                       )}
@@ -1078,14 +1078,14 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
             </div>
 
             {/* Longest Streak */}
-            <div className="bg-gradient-to-br from-rose-50 to-pink-50 border border-rose-200 rounded-2xl p-4 flex flex-col items-center text-center space-y-1">
+            <div className="bg-gradient-to-br from-rose-50 to-pink-50 border border-rose-200 dark:border-rose-800 rounded-2xl p-4 flex flex-col items-center text-center space-y-1">
               <Trophy className="w-7 h-7 text-rose-500" />
               <p className="text-3xl font-black text-rose-700">{streak.longestStreak}</p>
               <p className="text-[11px] text-rose-600 font-bold uppercase tracking-wide">Best Streak</p>
             </div>
 
             {/* Consistency Score */}
-            <div className="bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200 rounded-2xl p-4 flex flex-col items-center text-center space-y-1">
+            <div className="bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200 dark:border-emerald-800 rounded-2xl p-4 flex flex-col items-center text-center space-y-1">
               <Target className="w-7 h-7 text-emerald-500" />
               <p className="text-3xl font-black text-emerald-700">{consistency}%</p>
               <p className="text-[11px] text-emerald-600 font-bold uppercase tracking-wide">Consistency</p>
@@ -1094,10 +1094,10 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
             {/* Days Since Last Scan */}
             <div className={`rounded-2xl p-4 flex flex-col items-center text-center space-y-1 border ${
               streak.daysSinceLastScan === 0
-                ? 'bg-sky-50 border-sky-200'
+                ? 'bg-sky-50 dark:bg-sky-950/50 border-sky-200 dark:border-sky-800'
                 : streak.daysSinceLastScan <= 7
                 ? 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-800'
-                : 'bg-rose-50 border-rose-200'
+                : 'bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800'
             }`}>
               <Calendar className={`w-7 h-7 ${streak.daysSinceLastScan === 0 ? 'text-sky-500' : streak.daysSinceLastScan <= 7 ? 'text-slate-500 dark:text-slate-400' : 'text-rose-500'}`} />
               <p className={`text-3xl font-black ${streak.daysSinceLastScan === 0 ? 'text-sky-700' : streak.daysSinceLastScan <= 7 ? 'text-slate-700 dark:text-slate-200' : 'text-rose-700'}`}>
@@ -1137,9 +1137,9 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
 
           {/* Next Scan Reminder */}
           {streak.lastScanDate && (
-            <div className="bg-sky-50 border border-sky-200 rounded-2xl p-4 flex items-center justify-between">
+            <div className="bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 rounded-2xl p-4 flex items-center justify-between">
               <div className="flex items-center space-x-3">
-                <div className="w-9 h-9 rounded-xl bg-sky-100 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-sky-100 dark:bg-sky-900/50 flex items-center justify-center">
                   <Calendar className="w-5 h-5 text-sky-600" />
                 </div>
                 <div>
@@ -1151,8 +1151,8 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
               </div>
               <span className={`text-[11px] font-bold px-2.5 py-1 rounded-xl border ${
                 new Date(streak.nextScanDue) <= new Date()
-                  ? 'bg-rose-50 border-rose-200 text-rose-700'
-                  : 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                  ? 'bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800 text-rose-700'
+                  : 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800 text-emerald-700'
               }`}>
                 {new Date(streak.nextScanDue) <= new Date() ? '⚠️ Overdue' : '✓ Upcoming'}
               </span>
@@ -1171,10 +1171,10 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {badges.map((badge) => {
                 const TIER_RING: Record<string, string> = {
-                  bronze:   'border-amber-300 bg-amber-50',
+                  bronze:   'border-amber-300 bg-amber-50 dark:bg-amber-950/50',
                   silver:   'border-slate-400 bg-slate-50 dark:bg-slate-800/60',
                   gold:     'border-yellow-400 bg-yellow-50',
-                  platinum: 'border-sky-400 bg-sky-50',
+                  platinum: 'border-sky-400 bg-sky-50 dark:bg-sky-950/50',
                 };
                 const TIER_LABEL: Record<string, string> = {
                   bronze: 'text-amber-700', silver: 'text-slate-600 dark:text-slate-300', gold: 'text-yellow-700', platinum: 'text-sky-700',
@@ -1213,7 +1213,7 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
               Compile your chronological assessments into a smooth 5-second timelapse video with
-              crossfade transitions. Downloads as a <code className="text-indigo-700 bg-indigo-50 px-1 rounded text-[11px]">.webm</code> file.
+              crossfade transitions. Downloads as a <code className="text-indigo-700 bg-indigo-50 dark:bg-indigo-950/50 px-1 rounded text-[11px]">.webm</code> file.
             </p>
 
             <div className="flex items-center space-x-2">
@@ -1261,7 +1261,7 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({ history, onSel
             )}
 
             {timelapseError && (
-              <div className="text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-3 flex items-center space-x-2">
+              <div className="text-xs text-rose-700 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 rounded-xl p-3 flex items-center space-x-2">
                 <AlertTriangle className="w-4 h-4 flex-shrink-0" />
                 <span>{timelapseError}</span>
               </div>
