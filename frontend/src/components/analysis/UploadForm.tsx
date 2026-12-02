@@ -42,15 +42,27 @@ export const UploadForm: React.FC<UploadFormProps> = ({ initialType = 'skin', on
   const filteredSamples = SAMPLE_CASES.filter((s) => s.category === assessmentType);
 
   useEffect(() => {
+    let cancelled = false;
     if (previewUrl) {
+      setQualityReport(null);
       setCheckingQuality(true);
       analyzeImageQuality(previewUrl)
-        .then((rep) => setQualityReport(rep))
-        .catch(() => setQualityReport(null))
-        .finally(() => setCheckingQuality(false));
+        .then((rep) => {
+          if (!cancelled) setQualityReport(rep);
+        })
+        .catch(() => {
+          if (!cancelled) setQualityReport(null);
+        })
+        .finally(() => {
+          if (!cancelled) setCheckingQuality(false);
+        });
     } else {
       setQualityReport(null);
+      setCheckingQuality(false);
     }
+    return () => {
+      cancelled = true;
+    };
   }, [previewUrl]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {

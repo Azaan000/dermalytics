@@ -27,8 +27,22 @@ export interface ImageQualityReport {
 
 export async function analyzeImageQuality(imageSource: string | File): Promise<ImageQualityReport> {
   return new Promise((resolve) => {
+    let settled = false;
+    const finish = (report: ImageQualityReport) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(safetyTimer);
+      resolve(report);
+    };
+
+    const safetyTimer = setTimeout(() => {
+      finish(getDefaultReport());
+    }, 2500);
+
     const img = new Image();
-    img.crossOrigin = 'anonymous';
+    if (typeof imageSource === 'string' && imageSource.startsWith('http')) {
+      img.crossOrigin = 'anonymous';
+    }
 
     const handleLoad = () => {
       try {
@@ -40,7 +54,7 @@ export async function analyzeImageQuality(imageSource: string | File): Promise<I
         const ctx = canvas.getContext('2d', { willReadFrequently: true });
 
         if (!ctx) {
-          resolve(getDefaultReport());
+          finish(getDefaultReport());
           return;
         }
 
@@ -165,7 +179,7 @@ export async function analyzeImageQuality(imageSource: string | File): Promise<I
           recUr = 'دوبارہ تصویر لینے کا مشورہ دیا جاتا ہے۔ فون کو 10-15 سینٹی میٹر فاصلے پر رکھیں اور اسکرین پر ٹیپ کر کے فوکس کریں۔';
         }
 
-        resolve({
+        finish({
           overallScore,
           tier,
           tierLabelEn,
@@ -201,18 +215,23 @@ export async function analyzeImageQuality(imageSource: string | File): Promise<I
 
       } catch (err) {
         console.error('Image quality analysis failed, falling back to default:', err);
-        resolve(getDefaultReport());
+        finish(getDefaultReport());
       }
     };
 
+    img.onload = handleLoad;
     img.onerror = () => {
-      resolve(getDefaultReport());
+      finish(getDefaultReport());
     };
 
     if (typeof imageSource === 'string') {
       img.src = imageSource;
     } else {
       img.src = URL.createObjectURL(imageSource);
+    }
+
+    if (img.complete && img.naturalWidth > 0) {
+      handleLoad();
     }
   });
 }
