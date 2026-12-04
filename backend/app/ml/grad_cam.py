@@ -52,16 +52,21 @@ class GradCAMGenerator:
             raw_cam = (mask * 0.7) + (magnitude * 0.3)
             
         else: # Hair/Scalp assessment
-            # Scalp saliency: focuses on thinning zones, part line, and follicle apertures
-            blurred = cv2.GaussianBlur(gray, (15, 15), 0)
-            laplacian = cv2.Laplacian(blurred, cv2.CV_64F)
-            laplacian = np.abs(laplacian)
-            laplacian = cv2.normalize(laplacian, None, 0, 1.0, cv2.NORM_MINMAX, dtype=cv2.CV_32F)
-            
-            # Central scalp apex focus
-            y, x = np.ogrid[:h, :w]
-            radial = np.exp(-((x - w/2)**2 + (y - h/3)**2) / (2 * (min(h, w)/2.5)**2))
-            raw_cam = (laplacian * 0.5) + (radial * 0.5)
+            from app.ml.hair_analyzer import hair_analyzer
+            real_cam = hair_analyzer.compute_gradcam_map(image_np)
+            if real_cam is not None:
+                raw_cam = real_cam
+            else:
+                # Fallback CV scalp saliency: focuses on thinning zones, part line, and follicle apertures
+                blurred = cv2.GaussianBlur(gray, (15, 15), 0)
+                laplacian = cv2.Laplacian(blurred, cv2.CV_64F)
+                laplacian = np.abs(laplacian)
+                laplacian = cv2.normalize(laplacian, None, 0, 1.0, cv2.NORM_MINMAX, dtype=cv2.CV_32F)
+                
+                # Central scalp apex focus
+                y, x = np.ogrid[:h, :w]
+                radial = np.exp(-((x - w/2)**2 + (y - h/3)**2) / (2 * (min(h, w)/2.5)**2))
+                raw_cam = (laplacian * 0.5) + (radial * 0.5)
 
         # Smooth and normalize to 0-255
         raw_cam = cv2.GaussianBlur(raw_cam, (25, 25), 0)
