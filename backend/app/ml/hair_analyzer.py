@@ -98,6 +98,8 @@ class HairScalpAnalyzer:
             import torch.nn as nn
             from torchvision import models
 
+            torch.set_num_threads(1)
+
             ckpt = torch.load(weights_path, map_location="cpu", weights_only=False)
             class_names = ckpt.get("class_names", [])
             if not class_names:
