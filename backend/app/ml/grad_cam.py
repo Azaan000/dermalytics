@@ -26,30 +26,31 @@ class GradCAMGenerator:
         gray = cv2.cvtColor(image_np, cv2.COLOR_RGB2GRAY)
         
         if assessment_type == "skin":
-            # Skin lesion saliency: focused on center of mass, color contrast, and borders
-            # Invert so dark lesions become high activation
-            inv_gray = 255 - gray
-            
-            # Distance transform from center of lesion
-            _, thresh = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
-            contours, _ = cv2.findContours(thresh, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-            
-            mask = np.zeros((h, w), dtype=np.float32)
-            if contours:
-                c = max(contours, key=cv2.contourArea)
-                cv2.drawContours(mask, [c], -1, 1.0, -1)
+            from app.ml.skin_classifier import skin_classifier
+            real_cam = skin_classifier.compute_gradcam_map(image_np)
+            if real_cam is not None:
+                raw_cam = real_cam
             else:
-                # Fallback central Gaussian
-                y, x = np.ogrid[:h, :w]
-                mask = np.exp(-((x - w/2)**2 + (y - h/2)**2) / (2 * (min(h, w)/4)**2))
+                # Fallback CV skin lesion saliency: focused on center of mass, color contrast, and borders
+                _, thresh = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+                contours, _ = cv2.findContours(thresh, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+                
+                mask = np.zeros((h, w), dtype=np.float32)
+                if contours:
+                    c = max(contours, key=cv2.contourArea)
+                    cv2.drawContours(mask, [c], -1, 1.0, -1)
+                else:
+                    # Fallback central Gaussian
+                    y, x = np.ogrid[:h, :w]
+                    mask = np.exp(-((x - w/2)**2 + (y - h/2)**2) / (2 * (min(h, w)/4)**2))
 
-            # Combine gradient edge with activation mask
-            sobelx = cv2.Sobel(gray, cv2.CV_64F, 1, 0, ksize=3)
-            sobely = cv2.Sobel(gray, cv2.CV_64F, 0, 1, ksize=3)
-            magnitude = np.sqrt(sobelx**2 + sobely**2)
-            magnitude = cv2.normalize(magnitude, None, 0, 1.0, cv2.NORM_MINMAX, dtype=cv2.CV_32F)
+                # Combine gradient edge with activation mask
+                sobelx = cv2.Sobel(gray, cv2.CV_64F, 1, 0, ksize=3)
+                sobely = cv2.Sobel(gray, cv2.CV_64F, 0, 1, ksize=3)
+                magnitude = np.sqrt(sobelx**2 + sobely**2)
+                magnitude = cv2.normalize(magnitude, None, 0, 1.0, cv2.NORM_MINMAX, dtype=cv2.CV_32F)
 
-            raw_cam = (mask * 0.7) + (magnitude * 0.3)
+                raw_cam = (mask * 0.7) + (magnitude * 0.3)
             
         else: # Hair/Scalp assessment
             from app.ml.hair_analyzer import hair_analyzer
