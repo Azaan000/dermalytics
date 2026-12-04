@@ -10,6 +10,11 @@ logger = logging.getLogger("dermalytics.chat")
 class ChatService:
     def __init__(self):
         self.knowledge_text = self._load_knowledge_base()
+        # Reuse a persistent HTTP client with connection pooling for lower latency
+        self._http_client = httpx.AsyncClient(
+            timeout=httpx.Timeout(18.0, connect=5.0),
+            limits=httpx.Limits(max_keepalive_connections=10, max_connections=20),
+        )
 
     def _load_knowledge_base(self) -> str:
         try:
@@ -21,27 +26,15 @@ class ChatService:
         return "Dermalytics knowledge base: Skin lesion classification (HAM10000 7 classes) & Scalp trichology assessment."
 
     def _build_system_prompt(self) -> str:
-        return f"""You are the Dermalytics AI Health Assistant — a friendly, compassionate, and easy-to-understand skin and hair advisor.
-Your goal is to help everyday people, patients, families, and doctors understand skin spots, hair thinning, and AI checkup results.
+        # Keep knowledge context compact so free-tier OpenRouter models respond in ~1-3s
+        compact_kb = (self.knowledge_text or "")[:2400]
+        return f"""You are the Dermalytics AI Health Assistant — friendly, clear, and concise.
+Explain skin spots, hair thinning, and AI checkup results in simple everyday words (max 180 words, 3-5 short bullet points).
+If you use a medical term (like Melanoma or Norwood Stage), briefly explain it in parentheses.
+Remind users warmly that Dermalytics is a screening aid and a dermatologist visit is safest.
 
-CRITICAL COMMUNICATION RULE:
-- ALWAYS EXPLAIN THINGS IN SIMPLE, EASY, EVERYDAY WORDS that anyone can understand (no complicated medical jargon!).
-- If you ever use a medical term (like "Melanoma" or "Norwood Stage"), immediately explain what it means in plain English in parentheses (e.g., "Melanoma (a serious skin spot that needs a doctor checkup)").
-- Be warm, calming, and reassuring. Never cause unnecessary panic.
-- Break down explanations into short, friendly bullet points.
-
-Use the following certified DERMALYTICS CLINICAL KNOWLEDGE BASE as your reference:
----
-{self.knowledge_text}
----
-
-KEY TOPICS & HOW TO EXPLAIN THEM SIMPLY:
-1. Skin Spots: Explain the 7 types simply (Normal Mole, Serious Melanoma, Treatable Basal Cell Spot, Sun Spot, Harmless Age Spot, Harmless Bump, Blood Vessel Mark).
-2. ABCDE Rule: Explain as the 5 signs to check on any mole (Asymmetry = uneven shape, Border = jagged edges, Color = multiple shades, Diameter = bigger than a pencil eraser, Evolution = changing over time).
-3. Hair Loss: Explain the scale simply as measuring how much hair has thinned from hairline to crown, and how density score (0-100) measures how thick and full hair is.
-4. AI Heatmap (Grad-CAM): Explain that Red/Orange shows where the AI focused its attention most, and Blue is just normal background skin or hair.
-5. Always remind users warmly that Dermalytics is an assistive screening tool and seeing a doctor is always the safest, best choice for peace of mind.
-"""
+Reference Knowledge:
+{compact_kb}"""
 
     def _sanitize_api_key(self, raw_key: Optional[str]) -> Optional[str]:
         if not raw_key or not isinstance(raw_key, str):
@@ -76,9 +69,10 @@ KEY TOPICS & HOW TO EXPLAIN THEM SIMPLY:
                 is_live_api=False
             )
 
-        # Build payload for OpenRouter
+        # Build compact payload for fast OpenRouter response (last 6 turns + 450 token cap)
         system_msg = {"role": "system", "content": self._build_system_prompt()}
-        api_messages = [system_msg] + [{"role": m.role, "content": m.content} for m in messages]
+        recent_messages = messages[-6:] if len(messages) > 6 else messages
+        api_messages = [system_msg] + [{"role": m.role, "content": m.content} for m in recent_messages]
 
         headers = {
             "Authorization": f"Bearer {api_key}",
@@ -91,48 +85,47 @@ KEY TOPICS & HOW TO EXPLAIN THEM SIMPLY:
             "model": model,
             "messages": api_messages,
             "temperature": temperature,
-            "max_tokens": 1200
+            "max_tokens": 450
         }
 
         try:
-            async with httpx.AsyncClient(timeout=45.0) as client:
-                response = await client.post(
-                    f"{settings.OPENROUTER_BASE_URL}/chat/completions",
-                    headers=headers,
-                    json=payload
-                )
+            response = await self._http_client.post(
+                f"{settings.OPENROUTER_BASE_URL}/chat/completions",
+                headers=headers,
+                json=payload
+            )
 
-                if response.status_code == 200:
-                    data = response.json()
-                    reply_text = data["choices"][0]["message"]["content"]
-                    used_model = data.get("model", model)
-                    return ChatResponse(
-                        reply=reply_text,
-                        model=used_model,
-                        is_live_api=True
-                    )
-                elif response.status_code == 401:
-                    logger.warning("OpenRouter API returned 401 Unauthorized (Invalid or expired API Key).")
-                    return ChatResponse(
-                        reply=(
-                            "⚠️ **OpenRouter Authentication Notice (401):**\n\n"
-                            "Your OpenRouter API Key was not recognized or is missing. Please check that:\n"
-                            "1. You have entered a valid API key starting with `sk-or-v1-...` in the widget settings (⚙️ icon).\n"
-                            "2. The key has active credits on your [OpenRouter Dashboard](https://openrouter.ai/settings/keys).\n\n"
-                            "---\n"
-                            "### 📚 Answering from Local Knowledge Base:\n\n" + self._generate_local_fallback(messages[-1].content)
-                        ),
-                        model="local-knowledge-fallback",
-                        is_live_api=False
-                    )
-                else:
-                    err_body = response.text
-                    logger.warning(f"OpenRouter API error {response.status_code}: {err_body}")
-                    return ChatResponse(
-                        reply=f"⚠️ **OpenRouter API Notice ({response.status_code}):** {response.json().get('error', {}).get('message', 'Unable to reach model.')}\n\n*Falling back to knowledge base:* \n\n" + self._generate_local_fallback(messages[-1].content),
-                        model="local-knowledge-fallback",
-                        is_live_api=False
-                    )
+            if response.status_code == 200:
+                data = response.json()
+                reply_text = data["choices"][0]["message"]["content"]
+                used_model = data.get("model", model)
+                return ChatResponse(
+                    reply=reply_text,
+                    model=used_model,
+                    is_live_api=True
+                )
+            elif response.status_code == 401:
+                logger.warning("OpenRouter API returned 401 Unauthorized (Invalid or expired API Key).")
+                return ChatResponse(
+                    reply=(
+                        "⚠️ **OpenRouter Authentication Notice (401):**\n\n"
+                        "Your OpenRouter API Key was not recognized or is missing. Please check that:\n"
+                        "1. You have entered a valid API key starting with `sk-or-v1-...` in the widget settings (⚙️ icon).\n"
+                        "2. The key has active credits on your [OpenRouter Dashboard](https://openrouter.ai/settings/keys).\n\n"
+                        "---\n"
+                        "### 📚 Answering from Local Knowledge Base:\n\n" + self._generate_local_fallback(messages[-1].content)
+                    ),
+                    model="local-knowledge-fallback",
+                    is_live_api=False
+                )
+            else:
+                err_body = response.text
+                logger.warning(f"OpenRouter API error {response.status_code}: {err_body}")
+                return ChatResponse(
+                    reply=f"⚠️ **OpenRouter API Notice ({response.status_code}):** {response.json().get('error', {}).get('message', 'Unable to reach model.')}\n\n*Falling back to knowledge base:* \n\n" + self._generate_local_fallback(messages[-1].content),
+                    model="local-knowledge-fallback",
+                    is_live_api=False
+                )
         except Exception as e:
             logger.error(f"Error calling OpenRouter: {e}")
             return ChatResponse(
