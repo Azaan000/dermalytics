@@ -74,11 +74,17 @@ class SkinLesionClassifier:
         self.version = "v2.1.0"
         self.model = None
         self.model_loaded = False
+        self._load_attempted = False
         self.class_names: List[str] = [c["code"] for c in SKIN_CLASSES]
         self.img_size: int = 224
         self.mean = [0.485, 0.456, 0.406]
         self.std = [0.229, 0.224, 0.225]
         self._torch = None
+
+    def _ensure_loaded(self) -> None:
+        if self._load_attempted:
+            return
+        self._load_attempted = True
         self._load_model()
 
     def _load_model(self) -> None:
@@ -132,6 +138,7 @@ class SkinLesionClassifier:
 
     def compute_gradcam_map(self, image_np: np.ndarray) -> Optional[np.ndarray]:
         """Computes a normalized (H, W) float32 Grad-CAM map from EfficientNet-B3 conv_head."""
+        self._ensure_loaded()
         if not self.model_loaded or self.model is None or self._torch is None:
             return None
 
@@ -176,6 +183,7 @@ class SkinLesionClassifier:
         Processes an RGB image array and returns 7-class prediction distribution,
         calibrated confidence, and risk evaluation.
         """
+        self._ensure_loaded()
         if self.model_loaded and self.model is not None and self._torch is not None:
             with self._torch.no_grad():
                 x = self._preprocess(image_np)
