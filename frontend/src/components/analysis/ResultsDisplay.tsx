@@ -23,6 +23,7 @@ import { GradCAMViewer } from './GradCAMViewer';
 import { ClinicalReportModal } from '../report/ClinicalReportModal';
 import { DoctorReviewCard } from '../doctors/DoctorReviewCard';
 import { useToast } from '../../context/ToastContext';
+import { getBackendAssetUrl } from '../../api/client';
 import { useLanguage } from '../../context/LanguageContext';
 
 interface ResultsDisplayProps {
@@ -358,8 +359,8 @@ export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
 
       {/* Embedded Explainable AI (Grad-CAM) Visualizer */}
       <GradCAMViewer
-        imageUrl={assessment.image_url}
-        gradCamUrl={assessment.grad_cam_url}
+        imageUrl={getBackendAssetUrl(assessment.image_url)}
+        gradCamUrl={getBackendAssetUrl(assessment.grad_cam_url)}
         assessmentType={assessment.assessment_type || assessment.type}
         predictedClass={prediction.class || prediction.thinning_stage}
         rationale={prediction.diagnostic_rationale}

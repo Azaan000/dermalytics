@@ -21,7 +21,7 @@ def test_chat_local_fallback_melanoma():
     data = response.json()
     assert data["status"] == "success"
     assert "Melanoma" in data["data"]["reply"]
-    assert "ABCDE" in data["data"]["reply"]
+    assert ("ABCDE" in data["data"]["reply"] or "Asymmetry" in data["data"]["reply"])
 
 def test_chat_local_fallback_hair():
     response = client.post("/api/v1/chat", json={

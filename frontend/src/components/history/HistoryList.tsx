@@ -20,6 +20,7 @@ import { useToast } from '../../context/ToastContext';
 import { SAMPLE_CASES } from '../../utils/sampleData';
 import { ClinicalReportModal } from '../report/ClinicalReportModal';
 import { useLanguage } from '../../context/LanguageContext';
+import { getBackendAssetUrl } from '../../api/client';
 
 interface HistoryListProps {
   history: Assessment[];
@@ -195,7 +196,7 @@ export const HistoryList: React.FC<HistoryListProps> = ({
                 {/* Thumbnail & Prediction */}
                 <div className="flex space-x-3 items-center">
                   <img
-                    src={item.thumbnail_url || item.thumbnail || item.image_url}
+                    src={getBackendAssetUrl(item.thumbnail_url || item.thumbnail || item.image_url)}
                     alt="Thumbnail"
                     className="w-16 h-16 rounded-xl object-cover border border-slate-200 dark:border-slate-800 flex-shrink-0"
                   />
@@ -275,7 +276,7 @@ export const HistoryList: React.FC<HistoryListProps> = ({
                     </span>
                   </div>
                   <img
-                    src={ca.image_url}
+                    src={getBackendAssetUrl(ca.image_url)}
                     alt="Scan"
                     className="w-full h-40 object-cover rounded-xl border border-slate-200 dark:border-slate-800"
                   />

@@ -14,6 +14,7 @@ import { Doctor } from '../../types/doctor';
 import { doctorsApi } from '../../api/doctors';
 import { useToast } from '../../context/ToastContext';
 import { logAuditEvent } from '../../utils/auditLog';
+import { getBackendAssetUrl } from '../../api/client';
 import { useLanguage } from '../../context/LanguageContext';
 
 interface DoctorReviewModalProps {
@@ -130,7 +131,7 @@ export const DoctorReviewModal: React.FC<DoctorReviewModalProps> = ({
         {/* Scan Summary Preview Card */}
         <div className="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 flex items-center space-x-4 mb-6">
           <img
-            src={assessment.image_url}
+            src={getBackendAssetUrl(assessment.image_url)}
             alt="Scan Thumbnail"
             className="w-16 h-16 rounded-xl object-cover border border-slate-200 dark:border-slate-700 flex-shrink-0"
           />

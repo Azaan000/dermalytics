@@ -19,6 +19,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { generateReportQRCode, generateVerificationHash } from '../../utils/qrGenerator';
 import { doctorsApi } from '../../api/doctors';
 import { ScanReview } from '../../types/doctor';
+import { getBackendAssetUrl } from '../../api/client';
 
 interface ClinicalReportModalProps {
   assessment: any;
@@ -274,7 +275,7 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
             <div className="grid grid-cols-2 gap-4">
               <div className="border border-slate-300 dark:border-slate-700 rounded-2xl overflow-hidden p-2.5 bg-slate-50 dark:bg-slate-800/60 text-center">
                 <img
-                  src={assessment.image_url}
+                  src={getBackendAssetUrl(assessment.image_url)}
                   alt="Original Clinical Scan"
                   className="w-full h-48 sm:h-52 object-cover rounded-xl mx-auto shadow-sm"
                 />
@@ -286,7 +287,7 @@ export const ClinicalReportModal: React.FC<ClinicalReportModalProps> = ({ assess
 
               <div className="border border-slate-300 dark:border-slate-700 rounded-2xl overflow-hidden p-2.5 bg-slate-50 dark:bg-slate-800/60 text-center">
                 <img
-                  src={assessment.grad_cam_url || assessment.image_url}
+                  src={getBackendAssetUrl(assessment.grad_cam_url || assessment.image_url)}
                   alt="Grad-CAM Activation Heatmap"
                   className="w-full h-48 sm:h-52 object-cover rounded-xl mx-auto shadow-sm"
                 />

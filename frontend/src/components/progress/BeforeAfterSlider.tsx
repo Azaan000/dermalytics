@@ -15,6 +15,7 @@ import {
 import { Assessment } from '../../types/assessment';
 import { formatDate } from '../../utils/formatters';
 import { useLanguage } from '../../context/LanguageContext';
+import { getBackendAssetUrl } from '../../api/client';
 
 interface BeforeAfterSliderProps {
   beforeAssessment: Assessment;
@@ -100,13 +101,17 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
     };
   }, [isDragging, handleMouseMove, handleMouseUp, handleTouchMove]);
 
-  const beforeImg = viewMode === 'gradcam' 
-    ? (primaryBefore.grad_cam_url || primaryBefore.image_url) 
-    : primaryBefore.image_url;
+  const beforeImg = getBackendAssetUrl(
+    viewMode === 'gradcam'
+      ? (primaryBefore.grad_cam_url || primaryBefore.image_url)
+      : primaryBefore.image_url
+  );
 
-  const afterImg = viewMode === 'gradcam' 
-    ? (primaryAfter.grad_cam_url || primaryAfter.image_url) 
-    : primaryAfter.image_url;
+  const afterImg = getBackendAssetUrl(
+    viewMode === 'gradcam'
+      ? (primaryAfter.grad_cam_url || primaryAfter.image_url)
+      : primaryAfter.image_url
+  );
 
   return (
     <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden space-y-5 p-6 animate-fadeIn text-base transition-colors">

@@ -384,7 +384,7 @@ export const ScanCalendarModal: React.FC<ScanCalendarModalProps> = ({
                   const conditionName = scan.prediction?.condition_name || scan.prediction?.diagnosis || (isSkin ? 'Skin Assessment' : 'Scalp Assessment');
                   const riskLevel = scan.prediction?.risk_level || scan.prediction?.severity || 'Normal';
                   const confidence = scan.prediction?.confidence ? Math.round(scan.prediction.confidence * 100) : null;
-                  const thumb = scan.thumbnail_url || scan.image_url;
+                  const thumb = getBackendAssetUrl(scan.thumbnail_url || scan.image_url || '');
 
                   return (
                     <div 

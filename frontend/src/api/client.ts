@@ -17,7 +17,14 @@ export const apiClient = axios.create({
 // Helper to resolve static asset / upload URLs from Railway backend
 export const getBackendAssetUrl = (path: string): string => {
   if (!path) return '';
-  if (path.startsWith('http://') || path.startsWith('https://')) return path;
+  if (
+    path.startsWith('http://') ||
+    path.startsWith('https://') ||
+    path.startsWith('blob:') ||
+    path.startsWith('data:')
+  ) {
+    return path;
+  }
   const baseUrl = import.meta.env.VITE_API_URL
     ? import.meta.env.VITE_API_URL.replace(/\/api\/v1\/?$/, '')
     : (isLocal ? 'http://127.0.0.1:8000' : '');

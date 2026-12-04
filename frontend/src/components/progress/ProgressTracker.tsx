@@ -40,6 +40,7 @@ import {
 } from '../../utils/gamification';
 import { generateTimelapse, downloadBlob } from '../../utils/timelapseGenerator';
 import { BeforeAfterSlider } from './BeforeAfterSlider';
+import { getBackendAssetUrl } from '../../api/client';
 
 
 // ─────────────────────────────────────────────
@@ -201,7 +202,7 @@ const CompareCard: React.FC<{ a: Assessment; onDeselect: () => void }> = ({ a, o
       {/* Scan preview */}
       <div className="w-full h-36 bg-slate-100 dark:bg-slate-800 overflow-hidden relative">
         {a.image_url ? (
-          <img src={a.image_url} alt="scan" className="w-full h-full object-cover" />
+          <img src={getBackendAssetUrl(a.image_url)} alt="scan" className="w-full h-full object-cover" />
         ) : (
           <div className="w-full h-full flex items-center justify-center text-slate-400">
             <Eye className="w-8 h-8" />

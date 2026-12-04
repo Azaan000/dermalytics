@@ -23,6 +23,7 @@ import {
 import { ScanReview, SubmitReviewPayload } from '../../types/doctor';
 import { doctorsApi } from '../../api/doctors';
 import { useAuth } from '../../context/AuthContext';
+import { getBackendAssetUrl } from '../../api/client';
 import { useToast } from '../../context/ToastContext';
 
 export const DoctorPortal: React.FC = () => {
@@ -309,7 +310,7 @@ export const DoctorPortal: React.FC = () => {
                   >
                     <div className="w-12 h-12 rounded-xl bg-slate-200 overflow-hidden flex-shrink-0">
                       {rev.assessment?.image_url ? (
-                        <img src={rev.assessment.image_url} alt="" className="w-full h-full object-cover" />
+                        <img src={getBackendAssetUrl(rev.assessment.image_url)} alt="" className="w-full h-full object-cover" />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center">
                           <Eye className="w-5 h-5 text-slate-400" />
@@ -394,11 +395,11 @@ export const DoctorPortal: React.FC = () => {
                   <div className="relative aspect-square bg-slate-900">
                     {selectedReview.assessment?.image_url ? (
                       <img
-                        src={
+                        src={getBackendAssetUrl(
                           activeImageView === 'gradcam' && selectedReview.assessment?.gradcam_url
                             ? selectedReview.assessment.gradcam_url
                             : selectedReview.assessment.image_url
-                        }
+                        )}
                         alt="Scan"
                         className="w-full h-full object-cover"
                       />
